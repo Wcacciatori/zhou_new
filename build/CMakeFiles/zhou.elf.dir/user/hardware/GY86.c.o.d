@@ -1,0 +1,32 @@
+CMakeFiles/zhou.elf.dir/user/hardware/GY86.c.o: \
+ /home/wjy/uestc/grade3/zhou/user/hardware/GY86.c \
+ /home/wjy/uestc/grade3/zhou/user/hardware/GY86.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/Startup/stm32f4xx.h \
+ /home/wjy/uestc/grade3/zhou/core/core_cm4.h \
+ /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+ /home/wjy/uestc/grade3/zhou/core/core_cmInstr.h \
+ /home/wjy/uestc/grade3/zhou/core/core_cmFunc.h \
+ /home/wjy/uestc/grade3/zhou/core/core_cm4_simd.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/Startup/system_stm32f4xx.h \
+ /home/wjy/uestc/grade3/zhou/user/User/stm32f4xx_conf.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_adc.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_crc.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_dbgmcu.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_dma.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_exti.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_flash.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_gpio.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_i2c.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_iwdg.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_pwr.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_rcc.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_rtc.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_sdio.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_spi.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_syscfg.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_tim.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_usart.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_wwdg.h \
+ /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/misc.h \
+ /home/wjy/uestc/grade3/zhou/user/hardware/MyIIC.h \
+ /home/wjy/uestc/grade3/zhou/user/system/Delay.h
