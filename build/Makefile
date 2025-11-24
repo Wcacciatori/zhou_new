@@ -156,17 +156,17 @@ flash/fast:
 .PHONY : flash/fast
 
 #=============================================================================
-# Target rules for targets named jlink_flash
+# Target rules for targets named stlink_flash
 
 # Build rule for target.
-jlink_flash: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 jlink_flash
-.PHONY : jlink_flash
+stlink_flash: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 stlink_flash
+.PHONY : stlink_flash
 
 # fast build rule for target.
-jlink_flash/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/jlink_flash.dir/build.make CMakeFiles/jlink_flash.dir/build
-.PHONY : jlink_flash/fast
+stlink_flash/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/stlink_flash.dir/build.make CMakeFiles/stlink_flash.dir/build
+.PHONY : stlink_flash/fast
 
 OS/os_core.o: OS/os_core.c.o
 .PHONY : OS/os_core.o
@@ -2121,7 +2121,7 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... flash"
-	@echo "... jlink_flash"
+	@echo "... stlink_flash"
 	@echo "... zhou.bin"
 	@echo "... zhou.elf"
 	@echo "... OS/os_core.o"

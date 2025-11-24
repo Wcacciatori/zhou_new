@@ -42,16 +42,16 @@
       "problemMatcher": ["$gcc"]
     },
     {
-      "label": "Flash with J-Link",
+      "label": "Flash with ST-Link",
       "type": "shell",
       "command": "cmake",
       "args": [
         "--build",
         "build",
         "--target",
-        "jlink_flash"
+        "stlink_flash"
       ],
-      "group": "test",
+      "group": "build",
       "presentation": {
         "echo": true,
         "reveal": "always",

@@ -45,5 +45,5 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/zhou.elf.dir/DependInfo.cmake"
   "CMakeFiles/zhou.bin.dir/DependInfo.cmake"
   "CMakeFiles/flash.dir/DependInfo.cmake"
-  "CMakeFiles/jlink_flash.dir/DependInfo.cmake"
+  "CMakeFiles/stlink_flash.dir/DependInfo.cmake"
   )

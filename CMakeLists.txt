@@ -75,11 +75,10 @@ target_link_libraries(${PROJECT_NAME}.elf -Wl,-Map=${PROJECT_NAME}.map -Wl,--gc-
 add_custom_target(${PROJECT_NAME}.bin ALL DEPENDS ${PROJECT_NAME}.elf COMMAND arm-none-eabi-objcopy -Obinary ${PROJECT_NAME}.elf ${PROJECT_NAME}.bin)
 # 烧录程序
 add_custom_target(flash COMMAND st-flash --reset write ${PROJECT_NAME}.bin 0x08000000 WORKING_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY})
-add_custom_target(jlink_flash 
-    COMMAND openocd 
-        -f interface/jlink.cfg 
+add_custom_target(stlink_flash 
+    COMMAND sudo openocd 
+        -f interface/stlink.cfg 
         -f target/stm32f4x.cfg 
-        -c "transport select swd" 
         -c "init" 
         -c "reset halt" 
         -c "flash write_image erase ${PROJECT_NAME}.bin 0x08000000" 
@@ -87,7 +86,7 @@ add_custom_target(jlink_flash
         -c "shutdown"
     WORKING_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
     DEPENDS ${PROJECT_NAME}.bin
-    COMMENT "Flashing with J-Link using OpenOCD"
+    COMMENT "Flashing with ST-Link using OpenOCD"
 )
 # # ST-Link/DAPLink 烧录
 # add_custom_target(openocd COMMAND openocd -f interface/stlink-v2.cfg -f target/stm32f4x.cfg -c init -c "reset halt" -c "flash write_image erase ${PROJECT_NAME}.bin 0x08000000" -c "reset" -c shutdown WORKING_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY})

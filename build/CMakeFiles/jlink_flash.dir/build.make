@@ -68,7 +68,7 @@ include CMakeFiles/jlink_flash.dir/progress.make
 
 CMakeFiles/jlink_flash:
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Flashing with J-Link using OpenOCD"
-	openocd -f interface/jlink.cfg -f target/stm32f4x.cfg -c transport\ select\ swd -c init -c reset\ halt -c flash\ write_image\ erase\ zhou.bin\ 0x08000000 -c reset -c shutdown
+	openocd -f interface/jlink.cfg -f target/stm32f4x.cfg -c init -c reset\ halt -c flash\ write_image\ erase\ zhou.bin\ 0x08000000 -c reset -c shutdown
 
 jlink_flash: CMakeFiles/jlink_flash
 jlink_flash: CMakeFiles/jlink_flash.dir/build.make

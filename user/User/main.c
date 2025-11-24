@@ -33,8 +33,30 @@ void SysTick_Init(void){
 	RCC_GetClocksFreq(&RCC_Clocks);
 	SysTick_Config(RCC_Clocks.SYSCLK_Frequency/OS_TICKS_PER_SEC);//para_In=�����ж�֮��ĵδ���
 }
+void Delay(__IO uint32_t nCount)
+{
+    for(; nCount != 0; nCount--);
+}
 
-
+void LED_Init(void)
+{
+    GPIO_InitTypeDef GPIO_InitStructure;
+    
+    // 使能GPIOA时钟
+    RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOA, ENABLE);
+    
+    // 配置PA5为推挽输出
+    GPIO_InitStructure.GPIO_Pin = GPIO_Pin_5;
+    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_OUT;
+    GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;
+    GPIO_InitStructure.GPIO_Speed = GPIO_Speed_100MHz;
+    GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_NOPULL;
+    
+    GPIO_Init(GPIOA, &GPIO_InitStructure);
+    
+    // 初始状态：LED熄灭
+    GPIO_ResetBits(GPIOA, GPIO_Pin_5);
+}
 
 
 int main(void)
@@ -47,6 +69,20 @@ int main(void)
 		GY86_Init();
 		Motor_Init();
 		Serial_Printf("ok");
+
+    // 初始化LED GPIO
+    LED_Init();
+    
+    while(1)
+    {
+        // LED点亮（高电平）
+        GPIO_SetBits(GPIOA, GPIO_Pin_5);
+        Delay(1000000);  // 延时
+        
+        // LED熄灭（低电平）
+        GPIO_ResetBits(GPIOA, GPIO_Pin_5);
+        Delay(1000000);  // 延时
+    }
 	
 //		//�����趨���
 //		PWM_SetDuty1(200);
