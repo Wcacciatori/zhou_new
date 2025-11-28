@@ -84,9 +84,9 @@ void MyIIC_SendByte(uint8_t Byte)
 	uint8_t i;
 	for(i = 0; i < 8; i++)
 	{
-	MyIIC_W_SDA(Byte & (0x80 >> i));
-	MyIIC_W_SCL(1);
-	MyIIC_W_SCL(0);
+		MyIIC_W_SDA(Byte & (0x80 >> i));
+		MyIIC_W_SCL(1);
+		MyIIC_W_SCL(0);
 	}
 }
 

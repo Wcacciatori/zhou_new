@@ -1824,6 +1824,102 @@ user/User/task.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/User/task.c.s
 .PHONY : user/User/task.c.s
 
+user/camera/main_bak.o: user/camera/main_bak.c.o
+.PHONY : user/camera/main_bak.o
+
+# target to build an object file
+user/camera/main_bak.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.o
+.PHONY : user/camera/main_bak.c.o
+
+user/camera/main_bak.i: user/camera/main_bak.c.i
+.PHONY : user/camera/main_bak.i
+
+# target to preprocess a source file
+user/camera/main_bak.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.i
+.PHONY : user/camera/main_bak.c.i
+
+user/camera/main_bak.s: user/camera/main_bak.c.s
+.PHONY : user/camera/main_bak.s
+
+# target to generate assembly for a file
+user/camera/main_bak.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.s
+.PHONY : user/camera/main_bak.c.s
+
+user/camera/ov7670.o: user/camera/ov7670.c.o
+.PHONY : user/camera/ov7670.o
+
+# target to build an object file
+user/camera/ov7670.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/camera/ov7670.c.o
+.PHONY : user/camera/ov7670.c.o
+
+user/camera/ov7670.i: user/camera/ov7670.c.i
+.PHONY : user/camera/ov7670.i
+
+# target to preprocess a source file
+user/camera/ov7670.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/camera/ov7670.c.i
+.PHONY : user/camera/ov7670.c.i
+
+user/camera/ov7670.s: user/camera/ov7670.c.s
+.PHONY : user/camera/ov7670.s
+
+# target to generate assembly for a file
+user/camera/ov7670.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/camera/ov7670.c.s
+.PHONY : user/camera/ov7670.c.s
+
+user/camera/sccb.o: user/camera/sccb.c.o
+.PHONY : user/camera/sccb.o
+
+# target to build an object file
+user/camera/sccb.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/camera/sccb.c.o
+.PHONY : user/camera/sccb.c.o
+
+user/camera/sccb.i: user/camera/sccb.c.i
+.PHONY : user/camera/sccb.i
+
+# target to preprocess a source file
+user/camera/sccb.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/camera/sccb.c.i
+.PHONY : user/camera/sccb.c.i
+
+user/camera/sccb.s: user/camera/sccb.c.s
+.PHONY : user/camera/sccb.s
+
+# target to generate assembly for a file
+user/camera/sccb.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/camera/sccb.c.s
+.PHONY : user/camera/sccb.c.s
+
+user/camera/sys.o: user/camera/sys.c.o
+.PHONY : user/camera/sys.o
+
+# target to build an object file
+user/camera/sys.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/camera/sys.c.o
+.PHONY : user/camera/sys.c.o
+
+user/camera/sys.i: user/camera/sys.c.i
+.PHONY : user/camera/sys.i
+
+# target to preprocess a source file
+user/camera/sys.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/camera/sys.c.i
+.PHONY : user/camera/sys.c.i
+
+user/camera/sys.s: user/camera/sys.c.s
+.PHONY : user/camera/sys.s
+
+# target to generate assembly for a file
+user/camera/sys.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/camera/sys.c.s
+.PHONY : user/camera/sys.c.s
+
 user/hardware/GY86.o: user/hardware/GY86.c.o
 .PHONY : user/hardware/GY86.o
 
@@ -2331,6 +2427,18 @@ help:
 	@echo "... user/User/task.o"
 	@echo "... user/User/task.i"
 	@echo "... user/User/task.s"
+	@echo "... user/camera/main_bak.o"
+	@echo "... user/camera/main_bak.i"
+	@echo "... user/camera/main_bak.s"
+	@echo "... user/camera/ov7670.o"
+	@echo "... user/camera/ov7670.i"
+	@echo "... user/camera/ov7670.s"
+	@echo "... user/camera/sccb.o"
+	@echo "... user/camera/sccb.i"
+	@echo "... user/camera/sccb.s"
+	@echo "... user/camera/sys.o"
+	@echo "... user/camera/sys.i"
+	@echo "... user/camera/sys.s"
 	@echo "... user/hardware/GY86.o"
 	@echo "... user/hardware/GY86.i"
 	@echo "... user/hardware/GY86.s"

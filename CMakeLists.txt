@@ -27,6 +27,7 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/SEGGER/Sys_View_Src)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/user/hardware)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/user/software)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/user/system)
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/user/camera)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/user/User)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/Script)
 
@@ -42,6 +43,7 @@ file(GLOB SOURCE_FILES
     "${CMAKE_CURRENT_SOURCE_DIR}/SEGGER/Sys_View_Config/*.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/SEGGER/Sys_View_Src/*.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/core/*.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/user/camera/*.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/Script/*.c")
     set(SOURCE_FILES ${SOURCE_FILES})
 # AUX_SOURCE_DIRECTORY(${CMAKE_CURRENT_SOURCE_DIR}/STM32F40x_FWLib/src SOURCE_LIB)

@@ -33,6 +33,7 @@ set(CMAKE_ASM_TARGET_INCLUDE_PATH
   "../user/hardware"
   "../user/software"
   "../user/system"
+  "../user/camera"
   "../user/User"
   "../Script"
   )
@@ -107,6 +108,10 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/wjy/uestc/grade3/zhou/user/User/main.c" "CMakeFiles/zhou.elf.dir/user/User/main.c.o" "gcc" "CMakeFiles/zhou.elf.dir/user/User/main.c.o.d"
   "/home/wjy/uestc/grade3/zhou/user/User/stm32f4xx_it.c" "CMakeFiles/zhou.elf.dir/user/User/stm32f4xx_it.c.o" "gcc" "CMakeFiles/zhou.elf.dir/user/User/stm32f4xx_it.c.o.d"
   "/home/wjy/uestc/grade3/zhou/user/User/task.c" "CMakeFiles/zhou.elf.dir/user/User/task.c.o" "gcc" "CMakeFiles/zhou.elf.dir/user/User/task.c.o.d"
+  "/home/wjy/uestc/grade3/zhou/user/camera/main_bak.c" "CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.o" "gcc" "CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.o.d"
+  "/home/wjy/uestc/grade3/zhou/user/camera/ov7670.c" "CMakeFiles/zhou.elf.dir/user/camera/ov7670.c.o" "gcc" "CMakeFiles/zhou.elf.dir/user/camera/ov7670.c.o.d"
+  "/home/wjy/uestc/grade3/zhou/user/camera/sccb.c" "CMakeFiles/zhou.elf.dir/user/camera/sccb.c.o" "gcc" "CMakeFiles/zhou.elf.dir/user/camera/sccb.c.o.d"
+  "/home/wjy/uestc/grade3/zhou/user/camera/sys.c" "CMakeFiles/zhou.elf.dir/user/camera/sys.c.o" "gcc" "CMakeFiles/zhou.elf.dir/user/camera/sys.c.o.d"
   "/home/wjy/uestc/grade3/zhou/user/hardware/GY86.c" "CMakeFiles/zhou.elf.dir/user/hardware/GY86.c.o" "gcc" "CMakeFiles/zhou.elf.dir/user/hardware/GY86.c.o.d"
   "/home/wjy/uestc/grade3/zhou/user/hardware/MyIIC.c" "CMakeFiles/zhou.elf.dir/user/hardware/MyIIC.c.o" "gcc" "CMakeFiles/zhou.elf.dir/user/hardware/MyIIC.c.o.d"
   "/home/wjy/uestc/grade3/zhou/user/hardware/OLED.c" "CMakeFiles/zhou.elf.dir/user/hardware/OLED.c.o" "gcc" "CMakeFiles/zhou.elf.dir/user/hardware/OLED.c.o.d"

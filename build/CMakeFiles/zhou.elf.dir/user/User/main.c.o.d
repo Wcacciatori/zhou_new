@@ -69,4 +69,6 @@ CMakeFiles/zhou.elf.dir/user/User/main.c.o: \
  /usr/include/newlib/math.h \
  /home/wjy/uestc/grade3/zhou/user/software/PoseCalculate.h \
  /home/wjy/uestc/grade3/zhou/user/software/PID.h \
+ /home/wjy/uestc/grade3/zhou/user/camera/sccb.h \
+ /home/wjy/uestc/grade3/zhou/user/camera/sys.h \
  /home/wjy/uestc/grade3/zhou/user/User/task.h
