@@ -73,16 +73,7 @@ int main(void)
 		SCCB_Init();
 
     // 初始化LED GPIO
-    LED_Init();
-    SCCB_WR_Reg(0x12,0x80);
-	delay_us(1000000);
-	int id_7670 = 0;
-	id_7670 = SCCB_RD_Reg(0x0B);
-	if (id_7670 == 0x73) {//0x76：0x0A寄存器
-		GPIO_SetBits(GPIOA, GPIO_Pin_5);
-	}else {
-		GPIO_ResetBits(GPIOA, GPIO_Pin_5);
-	}
+
 
 
     // while(1)
