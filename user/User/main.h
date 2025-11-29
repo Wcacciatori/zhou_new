@@ -45,6 +45,8 @@
 #include <math.h>
 #include "PoseCalculate.h"
 #include "PID.h"
+#include "ov7670.h"
+#include "camera.h"
 
 
 //typedef struct{

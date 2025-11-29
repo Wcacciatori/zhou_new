@@ -22,9 +22,10 @@ void OV7670_Color_Saturation(uint8_t sat);
 void OV7670_Brightness(uint8_t bright);
 void OV7670_Contrast(uint8_t contrast);
 void OV7670_Special_Effects(uint8_t eft);
-void OV7670_Window_Set(u16 sx,u16 sy,u16 width,u16 height);
+void OV7670_Window_Set(uint16_t sx,uint16_t sy,uint16_t width,uint16_t height);
 void OV7670_Effects_Set(void);
 
+void OV7670_ReadReset(void);
 void OV7670_WRST_Set(uint8_t state);
 void OV7670_WREN_Set(uint8_t state);
 void OV7670_RCK_Set(uint8_t state);

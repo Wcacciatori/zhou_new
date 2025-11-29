@@ -16,6 +16,7 @@ uint8_t OV7670_Init(void)
  	GPIO_InitTypeDef  GPIO_InitStructure;
  	//RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA|RCC_APB2Periph_AFIO, ENABLE);	 
 	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOA, ENABLE);
+	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOC, ENABLE);
 	// RCC_APB2PeriphClockCmd(RCC_APB2Periph_SYSCFG, ENABLE);    
 
  
@@ -77,13 +78,7 @@ uint8_t OV7670_Init(void)
  	SCCB_Init();        		
  	if(SCCB_WR_Reg(0x12,0x80))return 1;	
 	delay_ms(50);  
-	//读取型号
- 	temp=SCCB_RD_Reg(0x0b);  
-	//printf("TEMP1 = %u\r\n",temp);		
-	if(temp!=0x73)return 2;  
- 	temp=SCCB_RD_Reg(0x0a);  
-	//printf("TEMP2 = %u\r\n",temp);		
-	if(temp!=0x76)return 2;
+
 	//初始化序列
 	for(i=0;i<sizeof(ov7670_init_reg_tbl)/sizeof(ov7670_init_reg_tbl[0]);i++)
 	{
