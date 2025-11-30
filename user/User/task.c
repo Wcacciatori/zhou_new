@@ -192,8 +192,6 @@ void Task_GY86()
 
 void Task_BT(){
 	while(1){
-					Serial_Printf("roll:%f pitch:%f yaw:%f\r\n", roll, pitch, yaw);
-
 	OS_ENTER_CRITICAL();	
 			//���͵���λ��
 			ANODT_Send01(AX,AY,AZ,GX,GY,GZ,0);
