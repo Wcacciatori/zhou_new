@@ -1896,30 +1896,6 @@ user/camera/sccb.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/camera/sccb.c.s
 .PHONY : user/camera/sccb.c.s
 
-user/camera/sys.o: user/camera/sys.c.o
-.PHONY : user/camera/sys.o
-
-# target to build an object file
-user/camera/sys.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/camera/sys.c.o
-.PHONY : user/camera/sys.c.o
-
-user/camera/sys.i: user/camera/sys.c.i
-.PHONY : user/camera/sys.i
-
-# target to preprocess a source file
-user/camera/sys.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/camera/sys.c.i
-.PHONY : user/camera/sys.c.i
-
-user/camera/sys.s: user/camera/sys.c.s
-.PHONY : user/camera/sys.s
-
-# target to generate assembly for a file
-user/camera/sys.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/camera/sys.c.s
-.PHONY : user/camera/sys.c.s
-
 user/hardware/GY86.o: user/hardware/GY86.c.o
 .PHONY : user/hardware/GY86.o
 
@@ -2135,6 +2111,30 @@ user/software/PoseCalculate.s: user/software/PoseCalculate.c.s
 user/software/PoseCalculate.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.s
 .PHONY : user/software/PoseCalculate.c.s
+
+user/software/camera.o: user/software/camera.c.o
+.PHONY : user/software/camera.o
+
+# target to build an object file
+user/software/camera.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/software/camera.c.o
+.PHONY : user/software/camera.c.o
+
+user/software/camera.i: user/software/camera.c.i
+.PHONY : user/software/camera.i
+
+# target to preprocess a source file
+user/software/camera.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/software/camera.c.i
+.PHONY : user/software/camera.c.i
+
+user/software/camera.s: user/software/camera.c.s
+.PHONY : user/software/camera.s
+
+# target to generate assembly for a file
+user/software/camera.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/zhou.elf.dir/build.make CMakeFiles/zhou.elf.dir/user/software/camera.c.s
+.PHONY : user/software/camera.c.s
 
 user/software/gaussnewton.o: user/software/gaussnewton.c.o
 .PHONY : user/software/gaussnewton.o
@@ -2436,9 +2436,6 @@ help:
 	@echo "... user/camera/sccb.o"
 	@echo "... user/camera/sccb.i"
 	@echo "... user/camera/sccb.s"
-	@echo "... user/camera/sys.o"
-	@echo "... user/camera/sys.i"
-	@echo "... user/camera/sys.s"
 	@echo "... user/hardware/GY86.o"
 	@echo "... user/hardware/GY86.i"
 	@echo "... user/hardware/GY86.s"
@@ -2466,6 +2463,9 @@ help:
 	@echo "... user/software/PoseCalculate.o"
 	@echo "... user/software/PoseCalculate.i"
 	@echo "... user/software/PoseCalculate.s"
+	@echo "... user/software/camera.o"
+	@echo "... user/software/camera.i"
+	@echo "... user/software/camera.s"
 	@echo "... user/software/gaussnewton.o"
 	@echo "... user/software/gaussnewton.i"
 	@echo "... user/software/gaussnewton.s"

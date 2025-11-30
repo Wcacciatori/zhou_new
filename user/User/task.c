@@ -9,8 +9,8 @@
 #define BYTE3(dwTemp)	(*((char *)(&dwTemp)+3))
 
 extern volatile float q0,q1,q2,q3;
-extern float q0Acc,q1Acc,q2Acc,q3Acc;//³õÊ¼Öµ¿ÉÉèÎª1,0,0,0
-extern float q0gyro,q1gyro,q2gyro,q3gyro;//³õÊ¼Öµ¿ÉÉèÎª1,0,0,0
+extern float q0Acc,q1Acc,q2Acc,q3Acc;//ï¿½ï¿½Ê¼Öµï¿½ï¿½ï¿½ï¿½Îª1,0,0,0
+extern float q0gyro,q1gyro,q2gyro,q3gyro;//ï¿½ï¿½Ê¼Öµï¿½ï¿½ï¿½ï¿½Îª1,0,0,0
 extern float yaw,pitch,roll;
 extern gyro gyroData;
 extern volatile acc accData;
@@ -40,8 +40,8 @@ typedef struct{
 	int16_t gyro_y;
 	int16_t gyro_z;
 	uint8_t shock_sta;
-	uint8_t sc;//ºÍÐ£Ñé
-	uint8_t ac;//¸½¼ÓÐ£Ñé
+	uint8_t sc;//ï¿½ï¿½Ð£ï¿½ï¿½
+	uint8_t ac;//ï¿½ï¿½ï¿½ï¿½Ð£ï¿½ï¿½
 }Sensor_data;
 
 	
@@ -71,13 +71,13 @@ void Task_USART_test(){
 	}
 }
 
-//×ËÌ¬½âËã
+//ï¿½ï¿½Ì¬ï¿½ï¿½ï¿½ï¿½
 void Task_PoseCalcu(){
 	while(1)
 	{
-		MPU6050_GetData(&AX, &AY, &AZ, &GX, &GY, &GZ);//»ñÈ¡mpu6000Ô­Ê¼Êý¾Ý
+		MPU6050_GetData(&AX, &AY, &AZ, &GX, &GY, &GZ);//ï¿½ï¿½È¡mpu6000Ô­Ê¼ï¿½ï¿½ï¿½ï¿½
 		HMC_GetData(&MX, &MZ, &MY);
-			//ÉÔ¼Ó´¦Àí
+			//ï¿½Ô¼Ó´ï¿½ï¿½ï¿½
 		OS_ENTER_CRITICAL();
 			tmp = AX/16384.0;
 			//Serial_Printf("ax:%f\r\n", tmp);
@@ -100,9 +100,9 @@ void Task_PoseCalcu(){
 			accData.z = Azf/100;
 			gyroData.x = (GX/16.384);
 			gyroData.y = (GY/16.384);
-			gyroData.z = (GZ/16.384);//+0.0555¿ÉÒÔÏû³ýÒ»µãÆ«ÒÆ
+			gyroData.z = (GZ/16.384);//+0.0555ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½Æ«ï¿½ï¿½
 			
-			//»ñÈ¡´ÅÁ¦¼ÆÊý¾Ý			
+			//ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½			
 			MX = (int16_t)(MX/1090.0*100);
 			MY = (int16_t)(MY/1090.0*100);
 			MZ = (int16_t)(MZ/1090.0*100);
@@ -154,8 +154,8 @@ void Task_GY86()
 	
 	while(1){
 		
-//			MPU6050_GetData(&AX, &AY, &AZ, &GX, &GY, &GZ);//»ñÈ¡mpu6000Ô­Ê¼Êý¾Ý
-//			//ÉÔ¼Ó´¦Àí
+//			MPU6050_GetData(&AX, &AY, &AZ, &GX, &GY, &GZ);//ï¿½ï¿½È¡mpu6000Ô­Ê¼ï¿½ï¿½ï¿½ï¿½
+//			//ï¿½Ô¼Ó´ï¿½ï¿½ï¿½
 //			tmp = AX/16384.0;
 //			Serial_Printf("ax:%f\r\n");
 //			Axf=(AX/16384.0-acc_cali.Bx)*acc_cali.Kx;
@@ -172,8 +172,8 @@ void Task_GY86()
 //			accData.z = Azf;
 //			gyroData.x = (GX/16.384);
 //			gyroData.y = (GY/16.384);
-//			gyroData.z = (GZ/16.384);//+0.0555¿ÉÒÔÏû³ýÒ»µãÆ«ÒÆ
-			//»ñÈ¡´ÅÁ¦¼ÆÊý¾Ý
+//			gyroData.z = (GZ/16.384);//+0.0555ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½Æ«ï¿½ï¿½
+			//ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 			
 //			OS_ENTER_CRITICAL();
 //			HMC_GetData(&MX, &MZ, &MY);
@@ -192,8 +192,10 @@ void Task_GY86()
 
 void Task_BT(){
 	while(1){
+					Serial_Printf("roll:%f pitch:%f yaw:%f\r\n", roll, pitch, yaw);
+
 	OS_ENTER_CRITICAL();	
-			//·¢ËÍµ½ÉÏÎ»»ú
+			//ï¿½ï¿½ï¿½Íµï¿½ï¿½ï¿½Î»ï¿½ï¿½
 			ANODT_Send01(AX,AY,AZ,GX,GY,GZ,0);
 			ANODT_Send02(MX,MY,MZ,0,0,0,1);
 			ANODT_Send03(roll, pitch, yaw, 1);
@@ -379,21 +381,21 @@ void ANODT_Send20(uint16_t pwm1, uint16_t pwm2, uint16_t pwm3, uint16_t pwm4){
 	
 }
 
-//Ê§°Ü£¨´íÎó£©µÄÑùÀý
+//Ê§ï¿½Ü£ï¿½ï¿½ï¿½ï¿½ó£©µï¿½ï¿½ï¿½ï¿½ï¿½
 void Task_USART_RECEIVE(){
 	
-	//´´½¨ÐÅºÅÁ¿
+	//ï¿½ï¿½ï¿½ï¿½ï¿½Åºï¿½ï¿½ï¿½
 	//Sem_Task_UR = OSSemCreate(0);
 	
 	while(1)
 	{
-		//½ÓÊÕ»ú½áÊý¾Ý
+		//ï¿½ï¿½ï¿½Õ»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 		
-		//½ÓÊÜÐÅºÅÁ¿
+		//ï¿½ï¿½ï¿½ï¿½ï¿½Åºï¿½ï¿½ï¿½
 //		OSSemPend(Sem_Task_UR, 0, &err);
 //		Serial_Printf("yyy");
 			
-		//½ÓÊÕÊý¾Ý
+		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 		test=Serial_GetRxData();
 		Serial_SendByte(test);
 		//OSSemSet(Sem_Task_UR, 0, &err);

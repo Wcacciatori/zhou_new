@@ -1,6 +1,5 @@
 #ifndef _OV7670_H
 #define _OV7670_H
-#include "sys.h"
 #include "sccb.h"
 
  

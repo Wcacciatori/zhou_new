@@ -68,4 +68,7 @@ CMakeFiles/zhou.elf.dir/user/software/PID.c.o: \
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Config/os_cfg_trace.h \
  /usr/include/newlib/math.h \
  /home/wjy/uestc/grade3/zhou/user/software/PoseCalculate.h \
- /home/wjy/uestc/grade3/zhou/user/software/PID.h
+ /home/wjy/uestc/grade3/zhou/user/software/PID.h \
+ /home/wjy/uestc/grade3/zhou/user/camera/ov7670.h \
+ /home/wjy/uestc/grade3/zhou/user/camera/sccb.h \
+ /home/wjy/uestc/grade3/zhou/user/software/camera.h

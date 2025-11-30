@@ -2074,8 +2074,10 @@ CMakeFiles/zhou.elf.dir/user/User/main.c.o: ../user/User/main.c \
   /usr/include/newlib/math.h \
   ../user/software/PoseCalculate.h \
   ../user/software/PID.h \
+  ../user/camera/ov7670.h \
   ../user/camera/sccb.h \
-  ../user/camera/sys.h \
+  ../user/software/camera.h \
+  ../user/camera/sccb.h \
   ../user/User/task.h
 
 CMakeFiles/zhou.elf.dir/user/User/stm32f4xx_it.c.o: ../user/User/stm32f4xx_it.c \
@@ -2157,7 +2159,10 @@ CMakeFiles/zhou.elf.dir/user/User/stm32f4xx_it.c.o: ../user/User/stm32f4xx_it.c 
   ../SEGGER/Sys_View_Config/os_cfg_trace.h \
   /usr/include/newlib/math.h \
   ../user/software/PoseCalculate.h \
-  ../user/software/PID.h
+  ../user/software/PID.h \
+  ../user/camera/ov7670.h \
+  ../user/camera/sccb.h \
+  ../user/software/camera.h
 
 CMakeFiles/zhou.elf.dir/user/User/task.c.o: ../user/User/task.c \
   ../user/User/main.h \
@@ -2237,7 +2242,10 @@ CMakeFiles/zhou.elf.dir/user/User/task.c.o: ../user/User/task.c \
   ../SEGGER/Sys_View_Config/os_cfg_trace.h \
   /usr/include/newlib/math.h \
   ../user/software/PoseCalculate.h \
-  ../user/software/PID.h
+  ../user/software/PID.h \
+  ../user/camera/ov7670.h \
+  ../user/camera/sccb.h \
+  ../user/software/camera.h
 
 CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.o: ../user/camera/main_bak.c \
   ../STM32_stdlib/Startup/stm32f4xx.h \
@@ -2269,21 +2277,903 @@ CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.o: ../user/camera/main_bak.c \
   ../STM32_stdlib/library/misc.h \
   ../user/system/Delay.h \
   ../user/camera/ov7670.h \
-  ../user/camera/sys.h \
   ../user/camera/sccb.h
 
+CMakeFiles/zhou.elf.dir/user/camera/ov7670.c.o: ../user/camera/ov7670.c \
+  ../STM32_stdlib/library/stm32f4xx_gpio.h \
+  ../STM32_stdlib/Startup/stm32f4xx.h \
+  ../core/core_cm4.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+  ../core/core_cmInstr.h \
+  ../core/core_cmFunc.h \
+  ../core/core_cm4_simd.h \
+  ../STM32_stdlib/Startup/system_stm32f4xx.h \
+  ../user/User/stm32f4xx_conf.h \
+  ../STM32_stdlib/library/stm32f4xx_adc.h \
+  ../STM32_stdlib/library/stm32f4xx_crc.h \
+  ../STM32_stdlib/library/stm32f4xx_dbgmcu.h \
+  ../STM32_stdlib/library/stm32f4xx_dma.h \
+  ../STM32_stdlib/library/stm32f4xx_exti.h \
+  ../STM32_stdlib/library/stm32f4xx_flash.h \
+  ../STM32_stdlib/library/stm32f4xx_i2c.h \
+  ../STM32_stdlib/library/stm32f4xx_iwdg.h \
+  ../STM32_stdlib/library/stm32f4xx_pwr.h \
+  ../STM32_stdlib/library/stm32f4xx_rcc.h \
+  ../STM32_stdlib/library/stm32f4xx_rtc.h \
+  ../STM32_stdlib/library/stm32f4xx_sdio.h \
+  ../STM32_stdlib/library/stm32f4xx_spi.h \
+  ../STM32_stdlib/library/stm32f4xx_syscfg.h \
+  ../STM32_stdlib/library/stm32f4xx_tim.h \
+  ../STM32_stdlib/library/stm32f4xx_usart.h \
+  ../STM32_stdlib/library/stm32f4xx_wwdg.h \
+  ../STM32_stdlib/library/misc.h \
+  ../user/camera/ov7670.h \
+  ../user/camera/sccb.h \
+  ../user/camera/ov7670cfg.h \
+  ../user/system/Delay.h
 
-../user/camera/ov7670.h:
+CMakeFiles/zhou.elf.dir/user/camera/sccb.c.o: ../user/camera/sccb.c \
+  ../user/camera/sccb.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+  ../user/system/Delay.h \
+  ../STM32_stdlib/Startup/stm32f4xx.h \
+  ../core/core_cm4.h \
+  ../core/core_cmInstr.h \
+  ../core/core_cmFunc.h \
+  ../core/core_cm4_simd.h \
+  ../STM32_stdlib/Startup/system_stm32f4xx.h \
+  ../user/User/stm32f4xx_conf.h \
+  ../STM32_stdlib/library/stm32f4xx_adc.h \
+  ../STM32_stdlib/library/stm32f4xx_crc.h \
+  ../STM32_stdlib/library/stm32f4xx_dbgmcu.h \
+  ../STM32_stdlib/library/stm32f4xx_dma.h \
+  ../STM32_stdlib/library/stm32f4xx_exti.h \
+  ../STM32_stdlib/library/stm32f4xx_flash.h \
+  ../STM32_stdlib/library/stm32f4xx_gpio.h \
+  ../STM32_stdlib/library/stm32f4xx_i2c.h \
+  ../STM32_stdlib/library/stm32f4xx_iwdg.h \
+  ../STM32_stdlib/library/stm32f4xx_pwr.h \
+  ../STM32_stdlib/library/stm32f4xx_rcc.h \
+  ../STM32_stdlib/library/stm32f4xx_rtc.h \
+  ../STM32_stdlib/library/stm32f4xx_sdio.h \
+  ../STM32_stdlib/library/stm32f4xx_spi.h \
+  ../STM32_stdlib/library/stm32f4xx_syscfg.h \
+  ../STM32_stdlib/library/stm32f4xx_tim.h \
+  ../STM32_stdlib/library/stm32f4xx_usart.h \
+  ../STM32_stdlib/library/stm32f4xx_wwdg.h \
+  ../STM32_stdlib/library/misc.h
+
+CMakeFiles/zhou.elf.dir/user/hardware/GY86.c.o: ../user/hardware/GY86.c \
+  ../user/hardware/GY86.h \
+  ../STM32_stdlib/Startup/stm32f4xx.h \
+  ../core/core_cm4.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+  ../core/core_cmInstr.h \
+  ../core/core_cmFunc.h \
+  ../core/core_cm4_simd.h \
+  ../STM32_stdlib/Startup/system_stm32f4xx.h \
+  ../user/User/stm32f4xx_conf.h \
+  ../STM32_stdlib/library/stm32f4xx_adc.h \
+  ../STM32_stdlib/library/stm32f4xx_crc.h \
+  ../STM32_stdlib/library/stm32f4xx_dbgmcu.h \
+  ../STM32_stdlib/library/stm32f4xx_dma.h \
+  ../STM32_stdlib/library/stm32f4xx_exti.h \
+  ../STM32_stdlib/library/stm32f4xx_flash.h \
+  ../STM32_stdlib/library/stm32f4xx_gpio.h \
+  ../STM32_stdlib/library/stm32f4xx_i2c.h \
+  ../STM32_stdlib/library/stm32f4xx_iwdg.h \
+  ../STM32_stdlib/library/stm32f4xx_pwr.h \
+  ../STM32_stdlib/library/stm32f4xx_rcc.h \
+  ../STM32_stdlib/library/stm32f4xx_rtc.h \
+  ../STM32_stdlib/library/stm32f4xx_sdio.h \
+  ../STM32_stdlib/library/stm32f4xx_spi.h \
+  ../STM32_stdlib/library/stm32f4xx_syscfg.h \
+  ../STM32_stdlib/library/stm32f4xx_tim.h \
+  ../STM32_stdlib/library/stm32f4xx_usart.h \
+  ../STM32_stdlib/library/stm32f4xx_wwdg.h \
+  ../STM32_stdlib/library/misc.h \
+  ../user/hardware/MyIIC.h \
+  ../user/system/Delay.h
+
+CMakeFiles/zhou.elf.dir/user/hardware/MyIIC.c.o: ../user/hardware/MyIIC.c \
+  ../STM32_stdlib/Startup/stm32f4xx.h \
+  ../core/core_cm4.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+  ../core/core_cmInstr.h \
+  ../core/core_cmFunc.h \
+  ../core/core_cm4_simd.h \
+  ../STM32_stdlib/Startup/system_stm32f4xx.h \
+  ../user/User/stm32f4xx_conf.h \
+  ../STM32_stdlib/library/stm32f4xx_adc.h \
+  ../STM32_stdlib/library/stm32f4xx_crc.h \
+  ../STM32_stdlib/library/stm32f4xx_dbgmcu.h \
+  ../STM32_stdlib/library/stm32f4xx_dma.h \
+  ../STM32_stdlib/library/stm32f4xx_exti.h \
+  ../STM32_stdlib/library/stm32f4xx_flash.h \
+  ../STM32_stdlib/library/stm32f4xx_gpio.h \
+  ../STM32_stdlib/library/stm32f4xx_i2c.h \
+  ../STM32_stdlib/library/stm32f4xx_iwdg.h \
+  ../STM32_stdlib/library/stm32f4xx_pwr.h \
+  ../STM32_stdlib/library/stm32f4xx_rcc.h \
+  ../STM32_stdlib/library/stm32f4xx_rtc.h \
+  ../STM32_stdlib/library/stm32f4xx_sdio.h \
+  ../STM32_stdlib/library/stm32f4xx_spi.h \
+  ../STM32_stdlib/library/stm32f4xx_syscfg.h \
+  ../STM32_stdlib/library/stm32f4xx_tim.h \
+  ../STM32_stdlib/library/stm32f4xx_usart.h \
+  ../STM32_stdlib/library/stm32f4xx_wwdg.h \
+  ../STM32_stdlib/library/misc.h \
+  ../user/system/Delay.h
+
+CMakeFiles/zhou.elf.dir/user/hardware/OLED.c.o: ../user/hardware/OLED.c \
+  ../STM32_stdlib/Startup/stm32f4xx.h \
+  ../core/core_cm4.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+  ../core/core_cmInstr.h \
+  ../core/core_cmFunc.h \
+  ../core/core_cm4_simd.h \
+  ../STM32_stdlib/Startup/system_stm32f4xx.h \
+  ../user/User/stm32f4xx_conf.h \
+  ../STM32_stdlib/library/stm32f4xx_adc.h \
+  ../STM32_stdlib/library/stm32f4xx_crc.h \
+  ../STM32_stdlib/library/stm32f4xx_dbgmcu.h \
+  ../STM32_stdlib/library/stm32f4xx_dma.h \
+  ../STM32_stdlib/library/stm32f4xx_exti.h \
+  ../STM32_stdlib/library/stm32f4xx_flash.h \
+  ../STM32_stdlib/library/stm32f4xx_gpio.h \
+  ../STM32_stdlib/library/stm32f4xx_i2c.h \
+  ../STM32_stdlib/library/stm32f4xx_iwdg.h \
+  ../STM32_stdlib/library/stm32f4xx_pwr.h \
+  ../STM32_stdlib/library/stm32f4xx_rcc.h \
+  ../STM32_stdlib/library/stm32f4xx_rtc.h \
+  ../STM32_stdlib/library/stm32f4xx_sdio.h \
+  ../STM32_stdlib/library/stm32f4xx_spi.h \
+  ../STM32_stdlib/library/stm32f4xx_syscfg.h \
+  ../STM32_stdlib/library/stm32f4xx_tim.h \
+  ../STM32_stdlib/library/stm32f4xx_usart.h \
+  ../STM32_stdlib/library/stm32f4xx_wwdg.h \
+  ../STM32_stdlib/library/misc.h \
+  ../user/hardware/OLED_Font.h
+
+CMakeFiles/zhou.elf.dir/user/hardware/PWM.c.o: ../user/hardware/PWM.c \
+  ../user/User/main.h \
+  ../STM32_stdlib/Startup/stm32f4xx.h \
+  ../core/core_cm4.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+  ../core/core_cmInstr.h \
+  ../core/core_cmFunc.h \
+  ../core/core_cm4_simd.h \
+  ../STM32_stdlib/Startup/system_stm32f4xx.h \
+  ../user/User/stm32f4xx_conf.h \
+  ../STM32_stdlib/library/stm32f4xx_adc.h \
+  ../STM32_stdlib/library/stm32f4xx_crc.h \
+  ../STM32_stdlib/library/stm32f4xx_dbgmcu.h \
+  ../STM32_stdlib/library/stm32f4xx_dma.h \
+  ../STM32_stdlib/library/stm32f4xx_exti.h \
+  ../STM32_stdlib/library/stm32f4xx_flash.h \
+  ../STM32_stdlib/library/stm32f4xx_gpio.h \
+  ../STM32_stdlib/library/stm32f4xx_i2c.h \
+  ../STM32_stdlib/library/stm32f4xx_iwdg.h \
+  ../STM32_stdlib/library/stm32f4xx_pwr.h \
+  ../STM32_stdlib/library/stm32f4xx_rcc.h \
+  ../STM32_stdlib/library/stm32f4xx_rtc.h \
+  ../STM32_stdlib/library/stm32f4xx_sdio.h \
+  ../STM32_stdlib/library/stm32f4xx_spi.h \
+  ../STM32_stdlib/library/stm32f4xx_syscfg.h \
+  ../STM32_stdlib/library/stm32f4xx_tim.h \
+  ../STM32_stdlib/library/stm32f4xx_usart.h \
+  ../STM32_stdlib/library/stm32f4xx_wwdg.h \
+  ../STM32_stdlib/library/misc.h \
+  /usr/include/newlib/stdio.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/newlib.h \
+  /usr/include/newlib/_newlib_version.h \
+  /usr/include/newlib/sys/config.h \
+  /usr/include/newlib/machine/ieeefp.h \
+  /usr/include/newlib/sys/features.h \
+  /usr/include/newlib/sys/cdefs.h \
+  /usr/include/newlib/machine/_default_types.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stddef.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdarg.h \
+  /usr/include/newlib/sys/reent.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/sys/_types.h \
+  /usr/include/newlib/machine/_types.h \
+  /usr/include/newlib/sys/lock.h \
+  /usr/include/newlib/sys/types.h \
+  /usr/include/newlib/sys/_stdint.h \
+  /usr/include/newlib/sys/_pthreadtypes.h \
+  /usr/include/newlib/machine/types.h \
+  /usr/include/newlib/sys/stdio.h \
+  /usr/include/newlib/stdlib.h \
+  /usr/include/newlib/machine/stdlib.h \
+  ../user/hardware/GY86.h \
+  ../user/hardware/MyIIC.h \
+  ../user/hardware/OLED.h \
+  ../user/hardware/Serial.h \
+  ../user/system/Delay.h \
+  ../user/system/Power.h \
+  ../user/hardware/PWM.h \
+  ../user/hardware/Receiver.h \
+  ../user/hardware/Receiver_L.h \
+  ../OS/os.h \
+  ../OS/ucos_ii.h \
+  ../Script/app_cfg.h \
+  ../Script/os_cfg.h \
+  ../OS/os_cpu.h \
+  ../OS/os_trace.h \
+  ../SEGGER/Sys_View_Src/os_trace_events.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW.h \
+  ../SEGGER/Sys_View_Src/SEGGER.h \
+  ../SEGGER/Sys_View_Config/Global.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW_ConfDefaults.h \
+  ../SEGGER/Sys_View_Config/SEGGER_SYSVIEW_Conf.h \
+  ../SEGGER/Sys_View_Config/SEGGER_RTT_Conf.h \
+  ../OS/ucos_ii.h \
+  ../SEGGER/Sys_View_Config/os_cfg_trace.h \
+  /usr/include/newlib/math.h \
+  ../user/software/PoseCalculate.h \
+  ../user/software/PID.h \
+  ../user/camera/ov7670.h \
+  ../user/camera/sccb.h \
+  ../user/software/camera.h
+
+CMakeFiles/zhou.elf.dir/user/hardware/Receiver.c.o: ../user/hardware/Receiver.c \
+  ../user/User/main.h \
+  ../STM32_stdlib/Startup/stm32f4xx.h \
+  ../core/core_cm4.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+  ../core/core_cmInstr.h \
+  ../core/core_cmFunc.h \
+  ../core/core_cm4_simd.h \
+  ../STM32_stdlib/Startup/system_stm32f4xx.h \
+  ../user/User/stm32f4xx_conf.h \
+  ../STM32_stdlib/library/stm32f4xx_adc.h \
+  ../STM32_stdlib/library/stm32f4xx_crc.h \
+  ../STM32_stdlib/library/stm32f4xx_dbgmcu.h \
+  ../STM32_stdlib/library/stm32f4xx_dma.h \
+  ../STM32_stdlib/library/stm32f4xx_exti.h \
+  ../STM32_stdlib/library/stm32f4xx_flash.h \
+  ../STM32_stdlib/library/stm32f4xx_gpio.h \
+  ../STM32_stdlib/library/stm32f4xx_i2c.h \
+  ../STM32_stdlib/library/stm32f4xx_iwdg.h \
+  ../STM32_stdlib/library/stm32f4xx_pwr.h \
+  ../STM32_stdlib/library/stm32f4xx_rcc.h \
+  ../STM32_stdlib/library/stm32f4xx_rtc.h \
+  ../STM32_stdlib/library/stm32f4xx_sdio.h \
+  ../STM32_stdlib/library/stm32f4xx_spi.h \
+  ../STM32_stdlib/library/stm32f4xx_syscfg.h \
+  ../STM32_stdlib/library/stm32f4xx_tim.h \
+  ../STM32_stdlib/library/stm32f4xx_usart.h \
+  ../STM32_stdlib/library/stm32f4xx_wwdg.h \
+  ../STM32_stdlib/library/misc.h \
+  /usr/include/newlib/stdio.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/newlib.h \
+  /usr/include/newlib/_newlib_version.h \
+  /usr/include/newlib/sys/config.h \
+  /usr/include/newlib/machine/ieeefp.h \
+  /usr/include/newlib/sys/features.h \
+  /usr/include/newlib/sys/cdefs.h \
+  /usr/include/newlib/machine/_default_types.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stddef.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdarg.h \
+  /usr/include/newlib/sys/reent.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/sys/_types.h \
+  /usr/include/newlib/machine/_types.h \
+  /usr/include/newlib/sys/lock.h \
+  /usr/include/newlib/sys/types.h \
+  /usr/include/newlib/sys/_stdint.h \
+  /usr/include/newlib/sys/_pthreadtypes.h \
+  /usr/include/newlib/machine/types.h \
+  /usr/include/newlib/sys/stdio.h \
+  /usr/include/newlib/stdlib.h \
+  /usr/include/newlib/machine/stdlib.h \
+  ../user/hardware/GY86.h \
+  ../user/hardware/MyIIC.h \
+  ../user/hardware/OLED.h \
+  ../user/hardware/Serial.h \
+  ../user/system/Delay.h \
+  ../user/system/Power.h \
+  ../user/hardware/PWM.h \
+  ../user/hardware/Receiver.h \
+  ../user/hardware/Receiver_L.h \
+  ../OS/os.h \
+  ../OS/ucos_ii.h \
+  ../Script/app_cfg.h \
+  ../Script/os_cfg.h \
+  ../OS/os_cpu.h \
+  ../OS/os_trace.h \
+  ../SEGGER/Sys_View_Src/os_trace_events.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW.h \
+  ../SEGGER/Sys_View_Src/SEGGER.h \
+  ../SEGGER/Sys_View_Config/Global.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW_ConfDefaults.h \
+  ../SEGGER/Sys_View_Config/SEGGER_SYSVIEW_Conf.h \
+  ../SEGGER/Sys_View_Config/SEGGER_RTT_Conf.h \
+  ../OS/ucos_ii.h \
+  ../SEGGER/Sys_View_Config/os_cfg_trace.h \
+  /usr/include/newlib/math.h \
+  ../user/software/PoseCalculate.h \
+  ../user/software/PID.h \
+  ../user/camera/ov7670.h \
+  ../user/camera/sccb.h \
+  ../user/software/camera.h
+
+CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.o: ../user/hardware/Receiver_L.c \
+  ../user/User/main.h \
+  ../STM32_stdlib/Startup/stm32f4xx.h \
+  ../core/core_cm4.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+  ../core/core_cmInstr.h \
+  ../core/core_cmFunc.h \
+  ../core/core_cm4_simd.h \
+  ../STM32_stdlib/Startup/system_stm32f4xx.h \
+  ../user/User/stm32f4xx_conf.h \
+  ../STM32_stdlib/library/stm32f4xx_adc.h \
+  ../STM32_stdlib/library/stm32f4xx_crc.h \
+  ../STM32_stdlib/library/stm32f4xx_dbgmcu.h \
+  ../STM32_stdlib/library/stm32f4xx_dma.h \
+  ../STM32_stdlib/library/stm32f4xx_exti.h \
+  ../STM32_stdlib/library/stm32f4xx_flash.h \
+  ../STM32_stdlib/library/stm32f4xx_gpio.h \
+  ../STM32_stdlib/library/stm32f4xx_i2c.h \
+  ../STM32_stdlib/library/stm32f4xx_iwdg.h \
+  ../STM32_stdlib/library/stm32f4xx_pwr.h \
+  ../STM32_stdlib/library/stm32f4xx_rcc.h \
+  ../STM32_stdlib/library/stm32f4xx_rtc.h \
+  ../STM32_stdlib/library/stm32f4xx_sdio.h \
+  ../STM32_stdlib/library/stm32f4xx_spi.h \
+  ../STM32_stdlib/library/stm32f4xx_syscfg.h \
+  ../STM32_stdlib/library/stm32f4xx_tim.h \
+  ../STM32_stdlib/library/stm32f4xx_usart.h \
+  ../STM32_stdlib/library/stm32f4xx_wwdg.h \
+  ../STM32_stdlib/library/misc.h \
+  /usr/include/newlib/stdio.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/newlib.h \
+  /usr/include/newlib/_newlib_version.h \
+  /usr/include/newlib/sys/config.h \
+  /usr/include/newlib/machine/ieeefp.h \
+  /usr/include/newlib/sys/features.h \
+  /usr/include/newlib/sys/cdefs.h \
+  /usr/include/newlib/machine/_default_types.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stddef.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdarg.h \
+  /usr/include/newlib/sys/reent.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/sys/_types.h \
+  /usr/include/newlib/machine/_types.h \
+  /usr/include/newlib/sys/lock.h \
+  /usr/include/newlib/sys/types.h \
+  /usr/include/newlib/sys/_stdint.h \
+  /usr/include/newlib/sys/_pthreadtypes.h \
+  /usr/include/newlib/machine/types.h \
+  /usr/include/newlib/sys/stdio.h \
+  /usr/include/newlib/stdlib.h \
+  /usr/include/newlib/machine/stdlib.h \
+  ../user/hardware/GY86.h \
+  ../user/hardware/MyIIC.h \
+  ../user/hardware/OLED.h \
+  ../user/hardware/Serial.h \
+  ../user/system/Delay.h \
+  ../user/system/Power.h \
+  ../user/hardware/PWM.h \
+  ../user/hardware/Receiver.h \
+  ../user/hardware/Receiver_L.h \
+  ../OS/os.h \
+  ../OS/ucos_ii.h \
+  ../Script/app_cfg.h \
+  ../Script/os_cfg.h \
+  ../OS/os_cpu.h \
+  ../OS/os_trace.h \
+  ../SEGGER/Sys_View_Src/os_trace_events.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW.h \
+  ../SEGGER/Sys_View_Src/SEGGER.h \
+  ../SEGGER/Sys_View_Config/Global.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW_ConfDefaults.h \
+  ../SEGGER/Sys_View_Config/SEGGER_SYSVIEW_Conf.h \
+  ../SEGGER/Sys_View_Config/SEGGER_RTT_Conf.h \
+  ../OS/ucos_ii.h \
+  ../SEGGER/Sys_View_Config/os_cfg_trace.h \
+  /usr/include/newlib/math.h \
+  ../user/software/PoseCalculate.h \
+  ../user/software/PID.h \
+  ../user/camera/ov7670.h \
+  ../user/camera/sccb.h \
+  ../user/software/camera.h
+
+CMakeFiles/zhou.elf.dir/user/hardware/Serial.c.o: ../user/hardware/Serial.c \
+  ../user/hardware/Serial.h \
+  ../STM32_stdlib/Startup/stm32f4xx.h \
+  ../core/core_cm4.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+  ../core/core_cmInstr.h \
+  ../core/core_cmFunc.h \
+  ../core/core_cm4_simd.h \
+  ../STM32_stdlib/Startup/system_stm32f4xx.h \
+  ../user/User/stm32f4xx_conf.h \
+  ../STM32_stdlib/library/stm32f4xx_adc.h \
+  ../STM32_stdlib/library/stm32f4xx_crc.h \
+  ../STM32_stdlib/library/stm32f4xx_dbgmcu.h \
+  ../STM32_stdlib/library/stm32f4xx_dma.h \
+  ../STM32_stdlib/library/stm32f4xx_exti.h \
+  ../STM32_stdlib/library/stm32f4xx_flash.h \
+  ../STM32_stdlib/library/stm32f4xx_gpio.h \
+  ../STM32_stdlib/library/stm32f4xx_i2c.h \
+  ../STM32_stdlib/library/stm32f4xx_iwdg.h \
+  ../STM32_stdlib/library/stm32f4xx_pwr.h \
+  ../STM32_stdlib/library/stm32f4xx_rcc.h \
+  ../STM32_stdlib/library/stm32f4xx_rtc.h \
+  ../STM32_stdlib/library/stm32f4xx_sdio.h \
+  ../STM32_stdlib/library/stm32f4xx_spi.h \
+  ../STM32_stdlib/library/stm32f4xx_syscfg.h \
+  ../STM32_stdlib/library/stm32f4xx_tim.h \
+  ../STM32_stdlib/library/stm32f4xx_usart.h \
+  ../STM32_stdlib/library/stm32f4xx_wwdg.h \
+  ../STM32_stdlib/library/misc.h \
+  /usr/include/newlib/stdio.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/newlib.h \
+  /usr/include/newlib/_newlib_version.h \
+  /usr/include/newlib/sys/config.h \
+  /usr/include/newlib/machine/ieeefp.h \
+  /usr/include/newlib/sys/features.h \
+  /usr/include/newlib/sys/cdefs.h \
+  /usr/include/newlib/machine/_default_types.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stddef.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdarg.h \
+  /usr/include/newlib/sys/reent.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/sys/_types.h \
+  /usr/include/newlib/machine/_types.h \
+  /usr/include/newlib/sys/lock.h \
+  /usr/include/newlib/sys/types.h \
+  /usr/include/newlib/sys/_stdint.h \
+  /usr/include/newlib/sys/_pthreadtypes.h \
+  /usr/include/newlib/machine/types.h \
+  /usr/include/newlib/sys/stdio.h \
+  ../user/system/Delay.h \
+  ../user/User/main.h \
+  /usr/include/newlib/stdlib.h \
+  /usr/include/newlib/machine/stdlib.h \
+  ../user/hardware/GY86.h \
+  ../user/hardware/MyIIC.h \
+  ../user/hardware/OLED.h \
+  ../user/hardware/Serial.h \
+  ../user/system/Power.h \
+  ../user/hardware/PWM.h \
+  ../user/hardware/Receiver.h \
+  ../user/hardware/Receiver_L.h \
+  ../OS/os.h \
+  ../OS/ucos_ii.h \
+  ../Script/app_cfg.h \
+  ../Script/os_cfg.h \
+  ../OS/os_cpu.h \
+  ../OS/os_trace.h \
+  ../SEGGER/Sys_View_Src/os_trace_events.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW.h \
+  ../SEGGER/Sys_View_Src/SEGGER.h \
+  ../SEGGER/Sys_View_Config/Global.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW_ConfDefaults.h \
+  ../SEGGER/Sys_View_Config/SEGGER_SYSVIEW_Conf.h \
+  ../SEGGER/Sys_View_Config/SEGGER_RTT_Conf.h \
+  ../OS/ucos_ii.h \
+  ../SEGGER/Sys_View_Config/os_cfg_trace.h \
+  /usr/include/newlib/math.h \
+  ../user/software/PoseCalculate.h \
+  ../user/software/PID.h \
+  ../user/camera/ov7670.h \
+  ../user/camera/sccb.h \
+  ../user/software/camera.h
+
+CMakeFiles/zhou.elf.dir/user/software/PID.c.o: ../user/software/PID.c \
+  ../user/User/main.h \
+  ../STM32_stdlib/Startup/stm32f4xx.h \
+  ../core/core_cm4.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+  ../core/core_cmInstr.h \
+  ../core/core_cmFunc.h \
+  ../core/core_cm4_simd.h \
+  ../STM32_stdlib/Startup/system_stm32f4xx.h \
+  ../user/User/stm32f4xx_conf.h \
+  ../STM32_stdlib/library/stm32f4xx_adc.h \
+  ../STM32_stdlib/library/stm32f4xx_crc.h \
+  ../STM32_stdlib/library/stm32f4xx_dbgmcu.h \
+  ../STM32_stdlib/library/stm32f4xx_dma.h \
+  ../STM32_stdlib/library/stm32f4xx_exti.h \
+  ../STM32_stdlib/library/stm32f4xx_flash.h \
+  ../STM32_stdlib/library/stm32f4xx_gpio.h \
+  ../STM32_stdlib/library/stm32f4xx_i2c.h \
+  ../STM32_stdlib/library/stm32f4xx_iwdg.h \
+  ../STM32_stdlib/library/stm32f4xx_pwr.h \
+  ../STM32_stdlib/library/stm32f4xx_rcc.h \
+  ../STM32_stdlib/library/stm32f4xx_rtc.h \
+  ../STM32_stdlib/library/stm32f4xx_sdio.h \
+  ../STM32_stdlib/library/stm32f4xx_spi.h \
+  ../STM32_stdlib/library/stm32f4xx_syscfg.h \
+  ../STM32_stdlib/library/stm32f4xx_tim.h \
+  ../STM32_stdlib/library/stm32f4xx_usart.h \
+  ../STM32_stdlib/library/stm32f4xx_wwdg.h \
+  ../STM32_stdlib/library/misc.h \
+  /usr/include/newlib/stdio.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/newlib.h \
+  /usr/include/newlib/_newlib_version.h \
+  /usr/include/newlib/sys/config.h \
+  /usr/include/newlib/machine/ieeefp.h \
+  /usr/include/newlib/sys/features.h \
+  /usr/include/newlib/sys/cdefs.h \
+  /usr/include/newlib/machine/_default_types.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stddef.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdarg.h \
+  /usr/include/newlib/sys/reent.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/sys/_types.h \
+  /usr/include/newlib/machine/_types.h \
+  /usr/include/newlib/sys/lock.h \
+  /usr/include/newlib/sys/types.h \
+  /usr/include/newlib/sys/_stdint.h \
+  /usr/include/newlib/sys/_pthreadtypes.h \
+  /usr/include/newlib/machine/types.h \
+  /usr/include/newlib/sys/stdio.h \
+  /usr/include/newlib/stdlib.h \
+  /usr/include/newlib/machine/stdlib.h \
+  ../user/hardware/GY86.h \
+  ../user/hardware/MyIIC.h \
+  ../user/hardware/OLED.h \
+  ../user/hardware/Serial.h \
+  ../user/system/Delay.h \
+  ../user/system/Power.h \
+  ../user/hardware/PWM.h \
+  ../user/hardware/Receiver.h \
+  ../user/hardware/Receiver_L.h \
+  ../OS/os.h \
+  ../OS/ucos_ii.h \
+  ../Script/app_cfg.h \
+  ../Script/os_cfg.h \
+  ../OS/os_cpu.h \
+  ../OS/os_trace.h \
+  ../SEGGER/Sys_View_Src/os_trace_events.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW.h \
+  ../SEGGER/Sys_View_Src/SEGGER.h \
+  ../SEGGER/Sys_View_Config/Global.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW_ConfDefaults.h \
+  ../SEGGER/Sys_View_Config/SEGGER_SYSVIEW_Conf.h \
+  ../SEGGER/Sys_View_Config/SEGGER_RTT_Conf.h \
+  ../OS/ucos_ii.h \
+  ../SEGGER/Sys_View_Config/os_cfg_trace.h \
+  /usr/include/newlib/math.h \
+  ../user/software/PoseCalculate.h \
+  ../user/software/PID.h \
+  ../user/camera/ov7670.h \
+  ../user/camera/sccb.h \
+  ../user/software/camera.h
+
+CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.o: ../user/software/PoseCalculate.c \
+  ../user/User/main.h \
+  ../STM32_stdlib/Startup/stm32f4xx.h \
+  ../core/core_cm4.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+  ../core/core_cmInstr.h \
+  ../core/core_cmFunc.h \
+  ../core/core_cm4_simd.h \
+  ../STM32_stdlib/Startup/system_stm32f4xx.h \
+  ../user/User/stm32f4xx_conf.h \
+  ../STM32_stdlib/library/stm32f4xx_adc.h \
+  ../STM32_stdlib/library/stm32f4xx_crc.h \
+  ../STM32_stdlib/library/stm32f4xx_dbgmcu.h \
+  ../STM32_stdlib/library/stm32f4xx_dma.h \
+  ../STM32_stdlib/library/stm32f4xx_exti.h \
+  ../STM32_stdlib/library/stm32f4xx_flash.h \
+  ../STM32_stdlib/library/stm32f4xx_gpio.h \
+  ../STM32_stdlib/library/stm32f4xx_i2c.h \
+  ../STM32_stdlib/library/stm32f4xx_iwdg.h \
+  ../STM32_stdlib/library/stm32f4xx_pwr.h \
+  ../STM32_stdlib/library/stm32f4xx_rcc.h \
+  ../STM32_stdlib/library/stm32f4xx_rtc.h \
+  ../STM32_stdlib/library/stm32f4xx_sdio.h \
+  ../STM32_stdlib/library/stm32f4xx_spi.h \
+  ../STM32_stdlib/library/stm32f4xx_syscfg.h \
+  ../STM32_stdlib/library/stm32f4xx_tim.h \
+  ../STM32_stdlib/library/stm32f4xx_usart.h \
+  ../STM32_stdlib/library/stm32f4xx_wwdg.h \
+  ../STM32_stdlib/library/misc.h \
+  /usr/include/newlib/stdio.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/newlib.h \
+  /usr/include/newlib/_newlib_version.h \
+  /usr/include/newlib/sys/config.h \
+  /usr/include/newlib/machine/ieeefp.h \
+  /usr/include/newlib/sys/features.h \
+  /usr/include/newlib/sys/cdefs.h \
+  /usr/include/newlib/machine/_default_types.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stddef.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdarg.h \
+  /usr/include/newlib/sys/reent.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/sys/_types.h \
+  /usr/include/newlib/machine/_types.h \
+  /usr/include/newlib/sys/lock.h \
+  /usr/include/newlib/sys/types.h \
+  /usr/include/newlib/sys/_stdint.h \
+  /usr/include/newlib/sys/_pthreadtypes.h \
+  /usr/include/newlib/machine/types.h \
+  /usr/include/newlib/sys/stdio.h \
+  /usr/include/newlib/stdlib.h \
+  /usr/include/newlib/machine/stdlib.h \
+  ../user/hardware/GY86.h \
+  ../user/hardware/MyIIC.h \
+  ../user/hardware/OLED.h \
+  ../user/hardware/Serial.h \
+  ../user/system/Delay.h \
+  ../user/system/Power.h \
+  ../user/hardware/PWM.h \
+  ../user/hardware/Receiver.h \
+  ../user/hardware/Receiver_L.h \
+  ../OS/os.h \
+  ../OS/ucos_ii.h \
+  ../Script/app_cfg.h \
+  ../Script/os_cfg.h \
+  ../OS/os_cpu.h \
+  ../OS/os_trace.h \
+  ../SEGGER/Sys_View_Src/os_trace_events.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW.h \
+  ../SEGGER/Sys_View_Src/SEGGER.h \
+  ../SEGGER/Sys_View_Config/Global.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW_ConfDefaults.h \
+  ../SEGGER/Sys_View_Config/SEGGER_SYSVIEW_Conf.h \
+  ../SEGGER/Sys_View_Config/SEGGER_RTT_Conf.h \
+  ../OS/ucos_ii.h \
+  ../SEGGER/Sys_View_Config/os_cfg_trace.h \
+  /usr/include/newlib/math.h \
+  ../user/software/PoseCalculate.h \
+  ../user/software/PID.h \
+  ../user/camera/ov7670.h \
+  ../user/camera/sccb.h \
+  ../user/software/camera.h
+
+CMakeFiles/zhou.elf.dir/user/software/camera.c.o: ../user/software/camera.c \
+  ../user/User/main.h \
+  ../STM32_stdlib/Startup/stm32f4xx.h \
+  ../core/core_cm4.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+  ../core/core_cmInstr.h \
+  ../core/core_cmFunc.h \
+  ../core/core_cm4_simd.h \
+  ../STM32_stdlib/Startup/system_stm32f4xx.h \
+  ../user/User/stm32f4xx_conf.h \
+  ../STM32_stdlib/library/stm32f4xx_adc.h \
+  ../STM32_stdlib/library/stm32f4xx_crc.h \
+  ../STM32_stdlib/library/stm32f4xx_dbgmcu.h \
+  ../STM32_stdlib/library/stm32f4xx_dma.h \
+  ../STM32_stdlib/library/stm32f4xx_exti.h \
+  ../STM32_stdlib/library/stm32f4xx_flash.h \
+  ../STM32_stdlib/library/stm32f4xx_gpio.h \
+  ../STM32_stdlib/library/stm32f4xx_i2c.h \
+  ../STM32_stdlib/library/stm32f4xx_iwdg.h \
+  ../STM32_stdlib/library/stm32f4xx_pwr.h \
+  ../STM32_stdlib/library/stm32f4xx_rcc.h \
+  ../STM32_stdlib/library/stm32f4xx_rtc.h \
+  ../STM32_stdlib/library/stm32f4xx_sdio.h \
+  ../STM32_stdlib/library/stm32f4xx_spi.h \
+  ../STM32_stdlib/library/stm32f4xx_syscfg.h \
+  ../STM32_stdlib/library/stm32f4xx_tim.h \
+  ../STM32_stdlib/library/stm32f4xx_usart.h \
+  ../STM32_stdlib/library/stm32f4xx_wwdg.h \
+  ../STM32_stdlib/library/misc.h \
+  /usr/include/newlib/stdio.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/newlib.h \
+  /usr/include/newlib/_newlib_version.h \
+  /usr/include/newlib/sys/config.h \
+  /usr/include/newlib/machine/ieeefp.h \
+  /usr/include/newlib/sys/features.h \
+  /usr/include/newlib/sys/cdefs.h \
+  /usr/include/newlib/machine/_default_types.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stddef.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdarg.h \
+  /usr/include/newlib/sys/reent.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/sys/_types.h \
+  /usr/include/newlib/machine/_types.h \
+  /usr/include/newlib/sys/lock.h \
+  /usr/include/newlib/sys/types.h \
+  /usr/include/newlib/sys/_stdint.h \
+  /usr/include/newlib/sys/_pthreadtypes.h \
+  /usr/include/newlib/machine/types.h \
+  /usr/include/newlib/sys/stdio.h \
+  /usr/include/newlib/stdlib.h \
+  /usr/include/newlib/machine/stdlib.h \
+  ../user/hardware/GY86.h \
+  ../user/hardware/MyIIC.h \
+  ../user/hardware/OLED.h \
+  ../user/hardware/Serial.h \
+  ../user/system/Delay.h \
+  ../user/system/Power.h \
+  ../user/hardware/PWM.h \
+  ../user/hardware/Receiver.h \
+  ../user/hardware/Receiver_L.h \
+  ../OS/os.h \
+  ../OS/ucos_ii.h \
+  ../Script/app_cfg.h \
+  ../Script/os_cfg.h \
+  ../OS/os_cpu.h \
+  ../OS/os_trace.h \
+  ../SEGGER/Sys_View_Src/os_trace_events.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW.h \
+  ../SEGGER/Sys_View_Src/SEGGER.h \
+  ../SEGGER/Sys_View_Config/Global.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW_ConfDefaults.h \
+  ../SEGGER/Sys_View_Config/SEGGER_SYSVIEW_Conf.h \
+  ../SEGGER/Sys_View_Config/SEGGER_RTT_Conf.h \
+  ../OS/ucos_ii.h \
+  ../SEGGER/Sys_View_Config/os_cfg_trace.h \
+  /usr/include/newlib/math.h \
+  ../user/software/PoseCalculate.h \
+  ../user/software/PID.h \
+  ../user/camera/ov7670.h \
+  ../user/camera/sccb.h \
+  ../user/software/camera.h
+
+CMakeFiles/zhou.elf.dir/user/software/gaussnewton.c.o: ../user/software/gaussnewton.c \
+  /usr/include/newlib/stdio.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/newlib.h \
+  /usr/include/newlib/_newlib_version.h \
+  /usr/include/newlib/sys/config.h \
+  /usr/include/newlib/machine/ieeefp.h \
+  /usr/include/newlib/sys/features.h \
+  /usr/include/newlib/sys/cdefs.h \
+  /usr/include/newlib/machine/_default_types.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stddef.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdarg.h \
+  /usr/include/newlib/sys/reent.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/sys/_types.h \
+  /usr/include/newlib/machine/_types.h \
+  /usr/include/newlib/sys/lock.h \
+  /usr/include/newlib/sys/types.h \
+  /usr/include/newlib/sys/_stdint.h \
+  /usr/include/newlib/sys/_pthreadtypes.h \
+  /usr/include/newlib/machine/types.h \
+  /usr/include/newlib/sys/stdio.h \
+  /usr/include/newlib/stdlib.h \
+  /usr/include/newlib/machine/stdlib.h \
+  /usr/include/newlib/string.h \
+  /usr/include/newlib/sys/string.h \
+  /usr/include/newlib/math.h
+
+CMakeFiles/zhou.elf.dir/user/system/Delay.c.o: ../user/system/Delay.c \
+  ../STM32_stdlib/Startup/stm32f4xx.h \
+  ../core/core_cm4.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+  ../core/core_cmInstr.h \
+  ../core/core_cmFunc.h \
+  ../core/core_cm4_simd.h \
+  ../STM32_stdlib/Startup/system_stm32f4xx.h \
+  ../user/User/stm32f4xx_conf.h \
+  ../STM32_stdlib/library/stm32f4xx_adc.h \
+  ../STM32_stdlib/library/stm32f4xx_crc.h \
+  ../STM32_stdlib/library/stm32f4xx_dbgmcu.h \
+  ../STM32_stdlib/library/stm32f4xx_dma.h \
+  ../STM32_stdlib/library/stm32f4xx_exti.h \
+  ../STM32_stdlib/library/stm32f4xx_flash.h \
+  ../STM32_stdlib/library/stm32f4xx_gpio.h \
+  ../STM32_stdlib/library/stm32f4xx_i2c.h \
+  ../STM32_stdlib/library/stm32f4xx_iwdg.h \
+  ../STM32_stdlib/library/stm32f4xx_pwr.h \
+  ../STM32_stdlib/library/stm32f4xx_rcc.h \
+  ../STM32_stdlib/library/stm32f4xx_rtc.h \
+  ../STM32_stdlib/library/stm32f4xx_sdio.h \
+  ../STM32_stdlib/library/stm32f4xx_spi.h \
+  ../STM32_stdlib/library/stm32f4xx_syscfg.h \
+  ../STM32_stdlib/library/stm32f4xx_tim.h \
+  ../STM32_stdlib/library/stm32f4xx_usart.h \
+  ../STM32_stdlib/library/stm32f4xx_wwdg.h \
+  ../STM32_stdlib/library/misc.h \
+  ../OS/ucos_ii.h \
+  ../Script/app_cfg.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdarg.h \
+  /usr/include/newlib/stdio.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/newlib.h \
+  /usr/include/newlib/_newlib_version.h \
+  /usr/include/newlib/sys/config.h \
+  /usr/include/newlib/machine/ieeefp.h \
+  /usr/include/newlib/sys/features.h \
+  /usr/include/newlib/sys/cdefs.h \
+  /usr/include/newlib/machine/_default_types.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stddef.h \
+  /usr/include/newlib/sys/reent.h \
+  /usr/include/newlib/_ansi.h \
+  /usr/include/newlib/sys/_types.h \
+  /usr/include/newlib/machine/_types.h \
+  /usr/include/newlib/sys/lock.h \
+  /usr/include/newlib/sys/types.h \
+  /usr/include/newlib/sys/_stdint.h \
+  /usr/include/newlib/sys/_pthreadtypes.h \
+  /usr/include/newlib/machine/types.h \
+  /usr/include/newlib/sys/stdio.h \
+  ../Script/os_cfg.h \
+  ../OS/os_cpu.h \
+  ../OS/os_trace.h \
+  ../SEGGER/Sys_View_Src/os_trace_events.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW.h \
+  ../SEGGER/Sys_View_Src/SEGGER.h \
+  ../SEGGER/Sys_View_Config/Global.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW_ConfDefaults.h \
+  ../SEGGER/Sys_View_Config/SEGGER_SYSVIEW_Conf.h \
+  ../SEGGER/Sys_View_Config/SEGGER_RTT_Conf.h \
+  ../SEGGER/Sys_View_Config/os_cfg_trace.h
+
+CMakeFiles/zhou.elf.dir/user/system/Power.c.o: ../user/system/Power.c \
+  ../STM32_stdlib/Startup/stm32f4xx.h \
+  ../core/core_cm4.h \
+  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+  ../core/core_cmInstr.h \
+  ../core/core_cmFunc.h \
+  ../core/core_cm4_simd.h \
+  ../STM32_stdlib/Startup/system_stm32f4xx.h \
+  ../user/User/stm32f4xx_conf.h \
+  ../STM32_stdlib/library/stm32f4xx_adc.h \
+  ../STM32_stdlib/library/stm32f4xx_crc.h \
+  ../STM32_stdlib/library/stm32f4xx_dbgmcu.h \
+  ../STM32_stdlib/library/stm32f4xx_dma.h \
+  ../STM32_stdlib/library/stm32f4xx_exti.h \
+  ../STM32_stdlib/library/stm32f4xx_flash.h \
+  ../STM32_stdlib/library/stm32f4xx_gpio.h \
+  ../STM32_stdlib/library/stm32f4xx_i2c.h \
+  ../STM32_stdlib/library/stm32f4xx_iwdg.h \
+  ../STM32_stdlib/library/stm32f4xx_pwr.h \
+  ../STM32_stdlib/library/stm32f4xx_rcc.h \
+  ../STM32_stdlib/library/stm32f4xx_rtc.h \
+  ../STM32_stdlib/library/stm32f4xx_sdio.h \
+  ../STM32_stdlib/library/stm32f4xx_spi.h \
+  ../STM32_stdlib/library/stm32f4xx_syscfg.h \
+  ../STM32_stdlib/library/stm32f4xx_tim.h \
+  ../STM32_stdlib/library/stm32f4xx_usart.h \
+  ../STM32_stdlib/library/stm32f4xx_wwdg.h \
+  ../STM32_stdlib/library/misc.h \
+  ../user/system/Delay.h
+
+
+../user/system/Power.c:
+
+../user/software/gaussnewton.c:
+
+../user/software/camera.c:
+
+../user/software/PoseCalculate.c:
+
+../user/software/PID.c:
+
+../user/hardware/Receiver_L.c:
+
+../user/hardware/PWM.c:
+
+../user/hardware/OLED_Font.h:
+
+../user/hardware/GY86.c:
+
+../user/camera/sccb.c:
+
+../user/camera/ov7670cfg.h:
 
 ../user/User/task.c:
 
 ../user/User/stm32f4xx_it.c:
 
-../user/camera/sys.h:
+../user/software/camera.h:
 
 ../user/camera/sccb.h:
 
+../user/camera/ov7670.h:
+
 /usr/include/newlib/math.h:
+
+../user/system/Delay.c:
 
 ../user/hardware/Receiver.h:
 
@@ -2365,6 +3255,8 @@ CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.o: ../user/camera/main_bak.c \
 
 ../STM32_stdlib/library/stm32f4xx_crc.h:
 
+../user/hardware/Serial.c:
+
 /usr/include/newlib/sys/config.h:
 
 ../OS/os_core.c:
@@ -2376,6 +3268,8 @@ CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.o: ../user/camera/main_bak.c \
 ../STM32_stdlib/library/stm32f4xx_syscfg.h:
 
 ../SEGGER/Sys_View_Config/SEGGER_RTT_Conf.h:
+
+../user/hardware/Receiver.c:
 
 ../OS/os_task.c:
 
@@ -2463,6 +3357,8 @@ CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.o: ../user/camera/main_bak.c \
 
 ../SEGGER/Sys_View_Src/SEGGER_RTT_Syscalls_IAR.c:
 
+../user/hardware/MyIIC.c:
+
 /usr/include/newlib/_newlib_version.h:
 
 ../STM32_stdlib/library/stm32f4xx_spi.h:
@@ -2508,6 +3404,8 @@ CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.o: ../user/camera/main_bak.c \
 ../OS/os_dbg_r.c:
 
 ../OS/os_mem.c:
+
+../user/camera/ov7670.c:
 
 ../OS/os_mutex.c:
 
@@ -2608,6 +3506,8 @@ CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.o: ../user/camera/main_bak.c \
 ../STM32_stdlib/library/stm32f4xx_cec.c:
 
 ../STM32_stdlib/library/stm32f4xx_hash.c:
+
+../user/hardware/OLED.c:
 
 ../user/software/PoseCalculate.h:
 

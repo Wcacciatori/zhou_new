@@ -1,9 +1,9 @@
 #ifndef _TASK_H
 #define _TASK_H
+#include "os_cpu.h"
+//ï¿½Ø³Èºï¿½ï¿½
 
-//×Ø³Èºì¿Õ
-
-OS_STK USART_RECEIVE[100];//Ê§°ÜÑùÀýËùÓÃÕ»
+OS_STK USART_RECEIVE[100];//Ê§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ»
 
 OS_STK USART_test[100];
 OS_STK	GY86[512];

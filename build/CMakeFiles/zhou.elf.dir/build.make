@@ -1063,24 +1063,10 @@ CMakeFiles/zhou.elf.dir/user/camera/sccb.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/zhou.elf.dir/user/camera/sccb.c.s"
 	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wjy/uestc/grade3/zhou/user/camera/sccb.c -o CMakeFiles/zhou.elf.dir/user/camera/sccb.c.s
 
-CMakeFiles/zhou.elf.dir/user/camera/sys.c.o: CMakeFiles/zhou.elf.dir/flags.make
-CMakeFiles/zhou.elf.dir/user/camera/sys.c.o: ../user/camera/sys.c
-CMakeFiles/zhou.elf.dir/user/camera/sys.c.o: CMakeFiles/zhou.elf.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_72) "Building C object CMakeFiles/zhou.elf.dir/user/camera/sys.c.o"
-	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/zhou.elf.dir/user/camera/sys.c.o -MF CMakeFiles/zhou.elf.dir/user/camera/sys.c.o.d -o CMakeFiles/zhou.elf.dir/user/camera/sys.c.o -c /home/wjy/uestc/grade3/zhou/user/camera/sys.c
-
-CMakeFiles/zhou.elf.dir/user/camera/sys.c.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/zhou.elf.dir/user/camera/sys.c.i"
-	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wjy/uestc/grade3/zhou/user/camera/sys.c > CMakeFiles/zhou.elf.dir/user/camera/sys.c.i
-
-CMakeFiles/zhou.elf.dir/user/camera/sys.c.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/zhou.elf.dir/user/camera/sys.c.s"
-	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wjy/uestc/grade3/zhou/user/camera/sys.c -o CMakeFiles/zhou.elf.dir/user/camera/sys.c.s
-
 CMakeFiles/zhou.elf.dir/user/hardware/GY86.c.o: CMakeFiles/zhou.elf.dir/flags.make
 CMakeFiles/zhou.elf.dir/user/hardware/GY86.c.o: ../user/hardware/GY86.c
 CMakeFiles/zhou.elf.dir/user/hardware/GY86.c.o: CMakeFiles/zhou.elf.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_73) "Building C object CMakeFiles/zhou.elf.dir/user/hardware/GY86.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_72) "Building C object CMakeFiles/zhou.elf.dir/user/hardware/GY86.c.o"
 	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/zhou.elf.dir/user/hardware/GY86.c.o -MF CMakeFiles/zhou.elf.dir/user/hardware/GY86.c.o.d -o CMakeFiles/zhou.elf.dir/user/hardware/GY86.c.o -c /home/wjy/uestc/grade3/zhou/user/hardware/GY86.c
 
 CMakeFiles/zhou.elf.dir/user/hardware/GY86.c.i: cmake_force
@@ -1094,7 +1080,7 @@ CMakeFiles/zhou.elf.dir/user/hardware/GY86.c.s: cmake_force
 CMakeFiles/zhou.elf.dir/user/hardware/MyIIC.c.o: CMakeFiles/zhou.elf.dir/flags.make
 CMakeFiles/zhou.elf.dir/user/hardware/MyIIC.c.o: ../user/hardware/MyIIC.c
 CMakeFiles/zhou.elf.dir/user/hardware/MyIIC.c.o: CMakeFiles/zhou.elf.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_74) "Building C object CMakeFiles/zhou.elf.dir/user/hardware/MyIIC.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_73) "Building C object CMakeFiles/zhou.elf.dir/user/hardware/MyIIC.c.o"
 	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/zhou.elf.dir/user/hardware/MyIIC.c.o -MF CMakeFiles/zhou.elf.dir/user/hardware/MyIIC.c.o.d -o CMakeFiles/zhou.elf.dir/user/hardware/MyIIC.c.o -c /home/wjy/uestc/grade3/zhou/user/hardware/MyIIC.c
 
 CMakeFiles/zhou.elf.dir/user/hardware/MyIIC.c.i: cmake_force
@@ -1108,7 +1094,7 @@ CMakeFiles/zhou.elf.dir/user/hardware/MyIIC.c.s: cmake_force
 CMakeFiles/zhou.elf.dir/user/hardware/OLED.c.o: CMakeFiles/zhou.elf.dir/flags.make
 CMakeFiles/zhou.elf.dir/user/hardware/OLED.c.o: ../user/hardware/OLED.c
 CMakeFiles/zhou.elf.dir/user/hardware/OLED.c.o: CMakeFiles/zhou.elf.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_75) "Building C object CMakeFiles/zhou.elf.dir/user/hardware/OLED.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_74) "Building C object CMakeFiles/zhou.elf.dir/user/hardware/OLED.c.o"
 	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/zhou.elf.dir/user/hardware/OLED.c.o -MF CMakeFiles/zhou.elf.dir/user/hardware/OLED.c.o.d -o CMakeFiles/zhou.elf.dir/user/hardware/OLED.c.o -c /home/wjy/uestc/grade3/zhou/user/hardware/OLED.c
 
 CMakeFiles/zhou.elf.dir/user/hardware/OLED.c.i: cmake_force
@@ -1122,7 +1108,7 @@ CMakeFiles/zhou.elf.dir/user/hardware/OLED.c.s: cmake_force
 CMakeFiles/zhou.elf.dir/user/hardware/PWM.c.o: CMakeFiles/zhou.elf.dir/flags.make
 CMakeFiles/zhou.elf.dir/user/hardware/PWM.c.o: ../user/hardware/PWM.c
 CMakeFiles/zhou.elf.dir/user/hardware/PWM.c.o: CMakeFiles/zhou.elf.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_76) "Building C object CMakeFiles/zhou.elf.dir/user/hardware/PWM.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_75) "Building C object CMakeFiles/zhou.elf.dir/user/hardware/PWM.c.o"
 	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/zhou.elf.dir/user/hardware/PWM.c.o -MF CMakeFiles/zhou.elf.dir/user/hardware/PWM.c.o.d -o CMakeFiles/zhou.elf.dir/user/hardware/PWM.c.o -c /home/wjy/uestc/grade3/zhou/user/hardware/PWM.c
 
 CMakeFiles/zhou.elf.dir/user/hardware/PWM.c.i: cmake_force
@@ -1136,7 +1122,7 @@ CMakeFiles/zhou.elf.dir/user/hardware/PWM.c.s: cmake_force
 CMakeFiles/zhou.elf.dir/user/hardware/Receiver.c.o: CMakeFiles/zhou.elf.dir/flags.make
 CMakeFiles/zhou.elf.dir/user/hardware/Receiver.c.o: ../user/hardware/Receiver.c
 CMakeFiles/zhou.elf.dir/user/hardware/Receiver.c.o: CMakeFiles/zhou.elf.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_77) "Building C object CMakeFiles/zhou.elf.dir/user/hardware/Receiver.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_76) "Building C object CMakeFiles/zhou.elf.dir/user/hardware/Receiver.c.o"
 	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/zhou.elf.dir/user/hardware/Receiver.c.o -MF CMakeFiles/zhou.elf.dir/user/hardware/Receiver.c.o.d -o CMakeFiles/zhou.elf.dir/user/hardware/Receiver.c.o -c /home/wjy/uestc/grade3/zhou/user/hardware/Receiver.c
 
 CMakeFiles/zhou.elf.dir/user/hardware/Receiver.c.i: cmake_force
@@ -1150,7 +1136,7 @@ CMakeFiles/zhou.elf.dir/user/hardware/Receiver.c.s: cmake_force
 CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.o: CMakeFiles/zhou.elf.dir/flags.make
 CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.o: ../user/hardware/Receiver_L.c
 CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.o: CMakeFiles/zhou.elf.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_78) "Building C object CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_77) "Building C object CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.o"
 	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.o -MF CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.o.d -o CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.o -c /home/wjy/uestc/grade3/zhou/user/hardware/Receiver_L.c
 
 CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.i: cmake_force
@@ -1164,7 +1150,7 @@ CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.s: cmake_force
 CMakeFiles/zhou.elf.dir/user/hardware/Serial.c.o: CMakeFiles/zhou.elf.dir/flags.make
 CMakeFiles/zhou.elf.dir/user/hardware/Serial.c.o: ../user/hardware/Serial.c
 CMakeFiles/zhou.elf.dir/user/hardware/Serial.c.o: CMakeFiles/zhou.elf.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_79) "Building C object CMakeFiles/zhou.elf.dir/user/hardware/Serial.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_78) "Building C object CMakeFiles/zhou.elf.dir/user/hardware/Serial.c.o"
 	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/zhou.elf.dir/user/hardware/Serial.c.o -MF CMakeFiles/zhou.elf.dir/user/hardware/Serial.c.o.d -o CMakeFiles/zhou.elf.dir/user/hardware/Serial.c.o -c /home/wjy/uestc/grade3/zhou/user/hardware/Serial.c
 
 CMakeFiles/zhou.elf.dir/user/hardware/Serial.c.i: cmake_force
@@ -1178,7 +1164,7 @@ CMakeFiles/zhou.elf.dir/user/hardware/Serial.c.s: cmake_force
 CMakeFiles/zhou.elf.dir/user/software/PID.c.o: CMakeFiles/zhou.elf.dir/flags.make
 CMakeFiles/zhou.elf.dir/user/software/PID.c.o: ../user/software/PID.c
 CMakeFiles/zhou.elf.dir/user/software/PID.c.o: CMakeFiles/zhou.elf.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_80) "Building C object CMakeFiles/zhou.elf.dir/user/software/PID.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_79) "Building C object CMakeFiles/zhou.elf.dir/user/software/PID.c.o"
 	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/zhou.elf.dir/user/software/PID.c.o -MF CMakeFiles/zhou.elf.dir/user/software/PID.c.o.d -o CMakeFiles/zhou.elf.dir/user/software/PID.c.o -c /home/wjy/uestc/grade3/zhou/user/software/PID.c
 
 CMakeFiles/zhou.elf.dir/user/software/PID.c.i: cmake_force
@@ -1192,7 +1178,7 @@ CMakeFiles/zhou.elf.dir/user/software/PID.c.s: cmake_force
 CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.o: CMakeFiles/zhou.elf.dir/flags.make
 CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.o: ../user/software/PoseCalculate.c
 CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.o: CMakeFiles/zhou.elf.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_81) "Building C object CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_80) "Building C object CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.o"
 	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.o -MF CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.o.d -o CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.o -c /home/wjy/uestc/grade3/zhou/user/software/PoseCalculate.c
 
 CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.i: cmake_force
@@ -1202,6 +1188,20 @@ CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.i: cmake_force
 CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.s"
 	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wjy/uestc/grade3/zhou/user/software/PoseCalculate.c -o CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.s
+
+CMakeFiles/zhou.elf.dir/user/software/camera.c.o: CMakeFiles/zhou.elf.dir/flags.make
+CMakeFiles/zhou.elf.dir/user/software/camera.c.o: ../user/software/camera.c
+CMakeFiles/zhou.elf.dir/user/software/camera.c.o: CMakeFiles/zhou.elf.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_81) "Building C object CMakeFiles/zhou.elf.dir/user/software/camera.c.o"
+	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/zhou.elf.dir/user/software/camera.c.o -MF CMakeFiles/zhou.elf.dir/user/software/camera.c.o.d -o CMakeFiles/zhou.elf.dir/user/software/camera.c.o -c /home/wjy/uestc/grade3/zhou/user/software/camera.c
+
+CMakeFiles/zhou.elf.dir/user/software/camera.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/zhou.elf.dir/user/software/camera.c.i"
+	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/wjy/uestc/grade3/zhou/user/software/camera.c > CMakeFiles/zhou.elf.dir/user/software/camera.c.i
+
+CMakeFiles/zhou.elf.dir/user/software/camera.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/zhou.elf.dir/user/software/camera.c.s"
+	arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/wjy/uestc/grade3/zhou/user/software/camera.c -o CMakeFiles/zhou.elf.dir/user/software/camera.c.s
 
 CMakeFiles/zhou.elf.dir/user/software/gaussnewton.c.o: CMakeFiles/zhou.elf.dir/flags.make
 CMakeFiles/zhou.elf.dir/user/software/gaussnewton.c.o: ../user/software/gaussnewton.c
@@ -1357,7 +1357,6 @@ zhou_elf_OBJECTS = \
 "CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.o" \
 "CMakeFiles/zhou.elf.dir/user/camera/ov7670.c.o" \
 "CMakeFiles/zhou.elf.dir/user/camera/sccb.c.o" \
-"CMakeFiles/zhou.elf.dir/user/camera/sys.c.o" \
 "CMakeFiles/zhou.elf.dir/user/hardware/GY86.c.o" \
 "CMakeFiles/zhou.elf.dir/user/hardware/MyIIC.c.o" \
 "CMakeFiles/zhou.elf.dir/user/hardware/OLED.c.o" \
@@ -1367,6 +1366,7 @@ zhou_elf_OBJECTS = \
 "CMakeFiles/zhou.elf.dir/user/hardware/Serial.c.o" \
 "CMakeFiles/zhou.elf.dir/user/software/PID.c.o" \
 "CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.o" \
+"CMakeFiles/zhou.elf.dir/user/software/camera.c.o" \
 "CMakeFiles/zhou.elf.dir/user/software/gaussnewton.c.o" \
 "CMakeFiles/zhou.elf.dir/user/system/Delay.c.o" \
 "CMakeFiles/zhou.elf.dir/user/system/Power.c.o" \
@@ -1448,7 +1448,6 @@ zhou.elf: CMakeFiles/zhou.elf.dir/user/User/task.c.o
 zhou.elf: CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.o
 zhou.elf: CMakeFiles/zhou.elf.dir/user/camera/ov7670.c.o
 zhou.elf: CMakeFiles/zhou.elf.dir/user/camera/sccb.c.o
-zhou.elf: CMakeFiles/zhou.elf.dir/user/camera/sys.c.o
 zhou.elf: CMakeFiles/zhou.elf.dir/user/hardware/GY86.c.o
 zhou.elf: CMakeFiles/zhou.elf.dir/user/hardware/MyIIC.c.o
 zhou.elf: CMakeFiles/zhou.elf.dir/user/hardware/OLED.c.o
@@ -1458,6 +1457,7 @@ zhou.elf: CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.o
 zhou.elf: CMakeFiles/zhou.elf.dir/user/hardware/Serial.c.o
 zhou.elf: CMakeFiles/zhou.elf.dir/user/software/PID.c.o
 zhou.elf: CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.o
+zhou.elf: CMakeFiles/zhou.elf.dir/user/software/camera.c.o
 zhou.elf: CMakeFiles/zhou.elf.dir/user/software/gaussnewton.c.o
 zhou.elf: CMakeFiles/zhou.elf.dir/user/system/Delay.c.o
 zhou.elf: CMakeFiles/zhou.elf.dir/user/system/Power.c.o

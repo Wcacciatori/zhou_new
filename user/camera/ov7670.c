@@ -1,6 +1,5 @@
 #include "stm32f4xx_gpio.h"
 #include "stm32f4xx_rcc.h"
-#include "sys.h"
 #include "ov7670.h"
 #include "ov7670cfg.h"
 //#include "timer.h"	  
