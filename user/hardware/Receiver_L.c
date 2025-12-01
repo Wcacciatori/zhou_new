@@ -1,3 +1,4 @@
+#include "Serial.h"
 #include "main.h"                  // Device header
 
 extern uint16_t pwm_IN[4];
@@ -210,6 +211,7 @@ void TIM2_IRQHandler(void)
                 TIM2_CAPTURE_STA[i] = 1; //更改捕获状态
                 TIM2_CAPTURE_VAL[i][0] = TIM_GetCapture1(TIM2); //读取上升沿对应计数器值
 								pwm_IN[2] = TIM2_CAPTURE_VAL[i][1]*1000 / TIM2_CAPTURE_VAL[i][0] ; //计算占空比
+								
 								TIM_SetCounter(TIM2, 0);
                 TIM2->CCER |= (0x0001 << (1 + 4 * i)); //CCxP=01 通道下降沿捕获
             }
@@ -229,6 +231,7 @@ void TIM2_IRQHandler(void)
                 TIM2_CAPTURE_STA[i] = 1; //更改捕获状态
                 TIM2_CAPTURE_VAL[i][0] = TIM_GetCapture2(TIM2); //读取上升沿对应计数器值
 								pwm_IN[0] = TIM2_CAPTURE_VAL[i][1]*1000 / TIM2_CAPTURE_VAL[i][0] ; //计算占空比
+								
 								TIM_SetCounter(TIM2, 0);
                 TIM2->CCER |= (0x0001 << (1 + 4 * 1)); //CCxP=01 通道下降沿捕获
             }

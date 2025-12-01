@@ -1,22 +1,22 @@
 #include "main.h"
 #include <math.h> 
 /*
-²½Öè£º
-	1.½âÎö½ÓÊÕ»úÊı¾İ£¬°ÑËÄ¸öÍ¨µÀµÄÊı¾İ×ª»¯ÎªÆÚÍûµÄ½Ç¶ÈºÍÓÍÃÅ´óĞ¡
-	2.Éè¼ÆÃ¿¸ö½ÇµÄPID¿ØÖÆÆ÷
-	3.²ÎÊıÉè¼Æ£¿£¿
-	4.¶¨ÒåPID¿ØÖÆ½á¹¹Ìå
+æ­¥éª¤ï¼š
+	1.è§£ææ¥æ”¶æœºæ•°æ®ï¼ŒæŠŠå››ä¸ªé€šé“çš„æ•°æ®è½¬åŒ–ä¸ºæœŸæœ›çš„è§’åº¦å’Œæ²¹é—¨å¤§å°
+	2.è®¾è®¡æ¯ä¸ªè§’çš„PIDæ§åˆ¶å™¨
+	3.å‚æ•°è®¾è®¡ï¼Ÿï¼Ÿ
+	4.å®šä¹‰PIDæ§åˆ¶ç»“æ„ä½“
 	
 	
-	11.20 roll pitch ½ÓÊÕ»úĞÅºÅ×ªÎªÆÚÍû½Ç¶Èdone
-				todo£ºyaw pid¿ØÖÆÆ÷ĞèÒªÖØĞÂ¿¼ÂÇ£¬ºÃÏñ²»ÓÃ´®¼¶£¬µ¥¼¶¾ÍĞĞÁË,DONE
-				TODO:¼ì²âpwmout°´ÀíÀ´ËµÓ¦¸ÃÊä³öÔ½À´Ô½¶à²Å¶Ô
-	11.28 ÎÊÌâ£ºÒ£¿ØÆ÷¹Ø±ÕÊ±ÒÀÈ»Ğı×ª¡£ÓÍÃÅÊäÈëÊä³öÒì³££ºÒ¡¸ËÔÚÖĞ¼äÊ±µç»ú²»×ª£¬Ò¡¸ËÔÚÁ½±ßÊ±×ªµÄÃÍÁÒ
+	11.20 roll pitch æ¥æ”¶æœºä¿¡å·è½¬ä¸ºæœŸæœ›è§’åº¦done
+				todoï¼šyaw pidæ§åˆ¶å™¨éœ€è¦é‡æ–°è€ƒè™‘ï¼Œå¥½åƒä¸ç”¨ä¸²çº§ï¼Œå•çº§å°±è¡Œäº†,DONE
+				TODO:æ£€æµ‹pwmoutæŒ‰ç†æ¥è¯´åº”è¯¥è¾“å‡ºè¶Šæ¥è¶Šå¤šæ‰å¯¹
+	11.28 é—®é¢˜ï¼šé¥æ§å™¨å…³é—­æ—¶ä¾ç„¶æ—‹è½¬ã€‚æ²¹é—¨è¾“å…¥è¾“å‡ºå¼‚å¸¸ï¼šæ‘‡æ†åœ¨ä¸­é—´æ—¶ç”µæœºä¸è½¬ï¼Œæ‘‡æ†åœ¨ä¸¤è¾¹æ—¶è½¬çš„çŒ›çƒˆ
 */
 
 #define dT 0.01
 
-#define pid_version 1 //1ÊÇĞÂ°æ±¾£¬0ÊÇ¾É°æ±¾
+#define pid_version 1 //1æ˜¯æ–°ç‰ˆæœ¬ï¼Œ0æ˜¯æ—§ç‰ˆæœ¬
 
 extern gyro gyroData;
 extern volatile float yaw,pitch,roll;
@@ -26,16 +26,16 @@ extern uint16_t pwm_IN[4];
 uint16_t pwm_OUT[4]={0};
 
 //ExpAngle exp_angle;
-//uint16_t Speed;//ÏŞ·ùºóµÄÓÍÃÅ
+//uint16_t Speed;//é™å¹…åçš„æ²¹é—¨
 
 
-//¸³³õÖµ
+//èµ‹åˆå€¼
 #if  pid_version == 0
 PIDController YawController;
 PIDController PitchController;
 PIDController RollController;
 void initializePIDControllers() {
-    // PID¿ØÖÆÆ÷³õÊ¼»¯_out
+    // PIDæ§åˆ¶å™¨åˆå§‹åŒ–_out
     YawController.P_out = 1.0f;
     YawController.I_out = 0.1f;
     YawController.D_out = 0.01f;
@@ -66,7 +66,7 @@ void initializePIDControllers() {
 		RollController.expW = 0.0f;
 		RollController.U = 0.0f;
 		
-		// PID¿ØÖÆÆ÷³õÊ¼»¯_in
+		// PIDæ§åˆ¶å™¨åˆå§‹åŒ–_in
     YawController.P_in = 1.0f;
     YawController.I_in = 0.1f;
     YawController.D_in = 0.01f;
@@ -92,10 +92,10 @@ void initializePIDControllers() {
 		RollController.L_lastErr_in = 0.00f;
 }
 
-//¿ØÖÆÆ÷´®¼¶
+///æ§åˆ¶å™¨ä¸²çº§
 float RollPID_Contral(float exp_Roll, float now_Roll, float now_wRoll, PIDController *RollController){
-	float A,B,C;//Íâ»·²ÎÊı
-	float D,E,F;//ÄÚ»·²ÎÊı
+	float A,B,C;//å¤–ç¯å‚æ•°
+	float D,E,F;//å†…ç¯å‚æ•°
 	
 	A = RollController->P_out+RollController->I_out+RollController->D_out;
 	B = -RollController->P_out-2*RollController->D_out;
@@ -119,35 +119,36 @@ float RollPID_Contral(float exp_Roll, float now_Roll, float now_wRoll, PIDContro
 	
 }
 
-////¿ØÖÆÆ÷´®¼¶
+////æ§åˆ¶å™¨ä¸²çº§
 //float RollPID_Contral(float exp_Roll, float now_Roll, float now_wRoll, PIDController *RollController){
-//	float A,B,C;//Íâ»·²ÎÊı
-//	float D,E,F;//ÄÚ»·²ÎÊı
+//	float A,B,C;//å¤–ç¯å‚æ•°
+//	float D,E,F;//å†…ç¯å‚æ•°
 //	float integral_in,integral_out;
 //	float differential_in, differential_out;
 //	
-//	//¼ÆËãÍâ»·Îó²î
+//	//è®¡ç®—å¤–ç¯è¯¯å·®
 //	RollController->Err_out = exp_Roll - now_Roll;
 //	
-//	//¼ÆËãÍâ»·»ı·ÖÏî
+//	//è®¡ç®—å¤–ç¯ç§¯åˆ†é¡¹
 //	integral_out += RollController->Err_out*dT;
 //	
-//	//¼ÆËãÍâ»·Î¢·ÖÏî
+//	//è®¡ç®—å¤–ç¯å¾®åˆ†é¡¹
 //	differential_out = (RollController->Err_out - RollController->lastErr_out)/dT;
 //	
-//	//¼ÆËãÍâ»·Êä³ö
+//	//è®¡ç®—å¤–ç¯è¾“å‡º
 //	RollController->deltU_out = RollController->P_out*RollController->Err_out + RollController->I_out*integral_out + RollController->D_out*differential_out;
 //	
-//	//¼ÆËãÄÚ»·Îó²î
+//	//è®¡ç®—å†…ç¯è¯¯å·®
 //	RollController->Err_in = RollController->deltU_out - now_wRoll;
 //	
-//	//¼ÆËãÄÚ»·»ı·ÖÏî
+//	//è®¡ç®—å†…ç¯ç§¯åˆ†é¡¹
 //	//integral_in +=
 //}
 
 float PitchPID_Contral(float exp_Pitch, float now_Pitch, float now_wPitch, PIDController *PitchController){
-	float A,B,C;//Íâ»·²ÎÊı
-	float D,E,F;//ÄÚ»·²ÎÊı
+	float A,B,C;//å¤–ç¯å‚æ•°
+	float D,E,F;//å†…ç¯å‚æ•°
+	
 	
 	A = PitchController->P_out+PitchController->I_out+PitchController->D_out;
 	B = -PitchController->P_out-2*PitchController->D_out;
@@ -171,10 +172,10 @@ float PitchPID_Contral(float exp_Pitch, float now_Pitch, float now_wPitch, PIDCo
 	
 }
 
-//µ¥¼¶¾ÍĞĞ
+//å•çº§å°±è¡Œ
 float YawPID_Contral(float exp_wYaw, float now_Yaw, float now_wYaw, PIDController *YawController){
 
-	float D,E,F;//ÄÚ»·²ÎÊı
+	float D,E,F;//å†…ç¯å‚æ•°
 	
 	YawController->expW = exp_wYaw;
 	
@@ -192,7 +193,7 @@ float YawPID_Contral(float exp_wYaw, float now_Yaw, float now_wYaw, PIDControlle
 }
 
 #else
-//ĞÂ²ßÂÔ
+//æ–°ç­–ç•¥
 PIDController_New YawController;
 PIDController_New PitchController_in;
 PIDController_New RollController_in;
@@ -248,21 +249,22 @@ void initializePIDControllers(){
 
 void PID_Contral_(float exp_value, float test_value, PIDController_New *PIDController){
 	float err;
-	//¼ÆËãÎó²î
+	//è®¡ç®—è¯¯å·®
 	err = exp_value - test_value;
 	
-	//¼ÆËã»ı·Ö
+	//è®¡ç®—ç§¯åˆ†
 	PIDController->integral += err*dT;
 	
-	//¼ÆËãÎ¢·Ö
+	//è®¡ç®—å¾®åˆ†
 	PIDController->differential = err - PIDController->lastErr;
 	
-	//¼ÆËã½á¹û
+	//è®¡ç®—ç»“æœ
 	PIDController->U = PIDController->Kp*err + PIDController->Ki*PIDController->integral + PIDController->Kd*PIDController->differential;
 
-	//´æ´¢err
+	//å­˜å‚¨err
 	PIDController->lastErr = err;
 }
+
 
 #endif
 float limit(float data, float max, float min){
@@ -276,13 +278,12 @@ float limit(float data, float max, float min){
 	}
 }
 
-
 /********************************************************
   * @brief      : ManualTurnMap_value
-  * @details    : ´ÓÒ£¿ØÆ÷½ÓÊÕµ½µÄÊı¾İÓ³ÉäÎª½Ç¶È
-   * @param [in] : input£º   Ò£¿ØÆ÷½ÓÊÕµ½µÄÊı¾İ   È¡Öµ·¶Î§£º £¿£¿
+  * @details    : ä»é¥æ§å™¨æ¥æ”¶åˆ°çš„æ•°æ®æ˜ å°„ä¸ºè§’åº¦
+   * @param [in] : inputï¼š   é¥æ§å™¨æ¥æ”¶åˆ°çš„æ•°æ®   å–å€¼èŒƒå›´ï¼š ï¼Ÿï¼Ÿ
 									
-  * @param [out]: Ó³ÉäºóµÄÖµ  È¡Öµ·¶Î§£º-2000-2000
+  * @param [out]: æ˜ å°„åçš„å€¼  å–å€¼èŒƒå›´ï¼š-2000-2000
 
   * History
   * @date       : 2024/8/23
@@ -291,47 +292,47 @@ float limit(float data, float max, float min){
   ********************************************************/
 int16_t AccMap_value(uint16_t input) {
     if (input >= 590 && input <= 1280) {
-        // 615 ~ 1235 µ½ 135 ~ 260
+        // 615 ~ 1235 åˆ° 135 ~ 260
 				return ((input - 615) * (260-126) / (1235-615)) + 126;
     } else {
         return 0; 
     }
 }
 
-//×¢Òâ£º·¶Î§Á½¶Ë´¦¶¼Ó¦¸Ã·Å´óÒ»Ğ©£¬·ÀÖ¹Ò£¿ØÆ÷¸øµ½ĞÅºÅ¶øÃ»ÓĞÓ³Éäµ½½ø¶ø×Ô¶¯×ª³É0£¬»áÒı·¢»ìÂÒ
+//æ³¨æ„ï¼šèŒƒå›´ä¸¤ç«¯å¤„éƒ½åº”è¯¥æ”¾å¤§ä¸€äº›ï¼Œé˜²æ­¢é¥æ§å™¨ç»™åˆ°ä¿¡å·è€Œæ²¡æœ‰æ˜ å°„åˆ°è¿›è€Œè‡ªåŠ¨è½¬æˆ0ï¼Œä¼šå¼•å‘æ··ä¹±
 
-//Yaw½ÇµÄÓ³Éä: pwm->angleW, yawÓ³Éäµ½µÄ·¶Î§»¹ĞèÒª¿¼ÂÇ? yawÖ±½Ó¸ã³É½ÇËÙ¶È¾ÍĞĞÁË
+//Yawè§’çš„æ˜ å°„: pwm->angleW, yawæ˜ å°„åˆ°çš„èŒƒå›´è¿˜éœ€è¦è€ƒè™‘? yawç›´æ¥ææˆè§’é€Ÿåº¦å°±è¡Œäº†
 float YawMap_value(uint16_t input) {
     if (input >= 600 && input <= 915) {
-        // 600 ~ 915 µ½ -1500 ~ 0
+        // 600 ~ 915 åˆ° -1500 ~ 0
         return ((input - 600) * (1500) / (915 - 600)) - 1500;
     } else if (input > 925 && input <= 1245) {
-        // 925 ~ 1245 µ½ 0 ~ 1500
+        // 925 ~ 1245 åˆ° 0 ~ 1500
         return ((input - 925) * 1500 / (1245 - 925));
     } else {
         return 0; 
     }
 }
-//Roll½ÇµÄÓ³Éä: pwm->angle
+//Rollè§’çš„æ˜ å°„: pwm->angle
 float RollMap_value(uint16_t input) {
     if (input >= 930 && input <= 1300) {
-        // 1245 ~ 930 µ½ -1500 ~ 0
+        // 1245 ~ 930 åˆ° -1500 ~ 0
         return ((input - 930) * (1500) / (930 - 1245));
     } else if (input >= 600 && input <= 925) {
-        // 925 ~ 615 µ½ 0 ~ 1500
+        // 925 ~ 615 åˆ° 0 ~ 1500
         return ((input - 925) * 1500 / (615 - 925));
     } else {
         return 0; 
     }
 }
 
-//Pitch½ÇµÄÓ³Éä: pwm->angle
+//Pitchè§’çš„æ˜ å°„: pwm->angle
 float PitchMap_value(uint16_t input) {
     if (input >= 610 && input <= 918) {
-        // 610 ~ 918 µ½ -1500 ~ 0
+        // 610 ~ 918 åˆ° -1500 ~ 0
         return ((input - 610) * (1500) / (918 - 610)) - 1500;
     } else if (input >= 928 && input <= 1250) {
-        // 928 ~ 1250 µ½ 0 ~ 1500
+        // 928 ~ 1250 åˆ° 0 ~ 1500
         return ((input - 928) * 1500 / (1250 - 928));
     } else {
         return 0; 
@@ -339,33 +340,33 @@ float PitchMap_value(uint16_t input) {
 }
 
 /*
-IN:½ÓÊÕ»ú4¸öpwm
-out£ºÈı¸ö¿ØÖÆÆ÷µÄExpAngle
+IN:æ¥æ”¶æœº4ä¸ªpwm
+outï¼šä¸‰ä¸ªæ§åˆ¶å™¨çš„ExpAngle
 
 */
 void ExpAngleByReceiver(uint16_t pwm_IN[4]){
 	/*
-		ÓÍÃÅ-ÓÒÉÏÏÂ
-		Æ«º½-ÓÒ×óÓÒ
-		¸©Ñö-×óÉÏÏÂ
-		ºá¹ö-×ó×óÓÒ	
+		æ²¹é—¨-å³ä¸Šä¸‹
+		åèˆª-å³å·¦å³
+		ä¿¯ä»°-å·¦ä¸Šä¸‹
+		æ¨ªæ»š-å·¦å·¦å³	
 	*/
-	pitch_Exp = PitchMap_value(pwm_IN[1])/100;//³ıÒ»°ÙÊÇÎªÁË¶ÔÓ¦ÉÏÃæµÄ*1000£¬ÒÔÌá¸ß¾«¶È
+	pitch_Exp = PitchMap_value(pwm_IN[1])/100;//é™¤ä¸€ç™¾æ˜¯ä¸ºäº†å¯¹åº”ä¸Šé¢çš„*1000ï¼Œä»¥æé«˜ç²¾åº¦
 	roll_Exp 	= RollMap_value(pwm_IN[0])/100;
 	w_yaw_Exp = YawMap_value(pwm_IN[3])/100;
 
 }
 /*
-in£ºÈı¸ö¿ØÖÆÆ÷
-out£ºmotor[4]ËÄ¸öµç»úÊä³ö
+inï¼šä¸‰ä¸ªæ§åˆ¶å™¨
+outï¼šmotor[4]å››ä¸ªç”µæœºè¾“å‡º
 
 */
 
 float PID_Contral(){
 	
-	int acc;//ÓÍÃÅ
+	int acc;//æ²¹é—¨
 	
-	//ÆÚÍûÖµ»¹Ã»¼ÆËã,ĞèÒªÍ¨¹ıreceiverÀ´¼ÆËã,done
+	//æœŸæœ›å€¼è¿˜æ²¡è®¡ç®—,éœ€è¦é€šè¿‡receiveræ¥è®¡ç®—,done
 	ExpAngleByReceiver(pwm_IN);
 
 	acc = AccMap_value(pwm_IN[2]);
@@ -379,40 +380,40 @@ float PID_Contral(){
 	PitchController.U = limit(PitchController.U += PitchController.deltU_in, 500, -500);
 	YawController.U   = limit(YawController.U 	+= YawController.deltU_in, 500, -500);
 #else
-	//roll½ÇÄÚÍâ»·
+	//rollè§’å†…å¤–ç¯
 	PID_Contral_(roll_Exp,roll,&RollController_out);
 	PID_Contral_(RollController_out.U,gyroData.x, &RollController_in);	
 	
-	//pitch½ÇÄÚÍâ»·
+	//pitchè§’å†…å¤–ç¯
 	PID_Contral_(pitch_Exp,pitch,&PitchController_out);
 	PID_Contral_(PitchController_out.U,gyroData.y, &PitchController_in);	
 	
-	//yaw½Ç
+	//yawè§’
 	PID_Contral_(w_yaw_Exp,gyroData.z,&YawController);
 	
 	
 #endif
 	
-	//ÎÊÌâ£ºUÃ»¶«Î÷£¿£¿£¡ ¿ØÖÆÆ÷ÉèÖÃµÄ¹ø£»ÒÑ½â¾ö£¬Ô­Òò£ºÍü¼Ç¿ØÖÆÆ÷³õÊ¼»¯
+	//é—®é¢˜ï¼šUæ²¡ä¸œè¥¿ï¼Ÿï¼Ÿï¼ æ§åˆ¶å™¨è®¾ç½®çš„é”…ï¼›å·²è§£å†³ï¼ŒåŸå› ï¼šå¿˜è®°æ§åˆ¶å™¨åˆå§‹åŒ–
 //		Serial_Printf("roll_U%f\r\n ", RollController.U);
 //		Serial_Printf("pitch_U:%f\r\n", PitchController.U);
 //		Serial_Printf("w_yaw_U:%f\r\n ", YawController.U);
 //		Serial_Printf("\r\n");
 //		delay_ms(100);
 
-	if(pwm_IN[2]>600)//´óÓÚ600ËµÃ÷Ò£¿ØÆ÷´ò¿ª
+	if(pwm_IN[2]>600)//å¤§äº600è¯´æ˜é¥æ§å™¨æ‰“å¼€
 		if(acc>160){
 			pwm_OUT[0] = acc +  RollController_in.U;
 			pwm_OUT[1] = acc -  RollController_in.U;
 			pwm_OUT[2] = acc +  RollController_in.U;
 			pwm_OUT[3] = acc -  RollController_in.U;
-		}else{ //±£Ö¤·É»úÕı³£Æğ·É
+		}else{ //ä¿è¯é£æœºæ­£å¸¸èµ·é£
 			pwm_OUT[0] = acc; 
 			pwm_OUT[1] = acc; 
 			pwm_OUT[2] = acc; 
 			pwm_OUT[3] = acc; 
 		}
-	else {//Ğ¡ÓÚ600Ò£¿ØÆ÷¹Ø±Õ ¸÷¸öÊä³ö¹éÁã
+	else {//å°äº600é¥æ§å™¨å…³é—­ å„ä¸ªè¾“å‡ºå½’é›¶
 		pwm_OUT[0] =0;
 		pwm_OUT[1] =0;
 		pwm_OUT[2] =0;
@@ -420,4 +421,4 @@ float PID_Contral(){
 	}
 
 }
-//ÆäËûtodoµÄ£º »ı·ÖÏŞ¶È£¿£¿  Æğ·É±£»¤£¨¼ÓËø£©£¿£¿  Ò£¿ØÆ÷¹Ø±ÕÒÀÈ»×ª¶¯£¿£¿
+//å…¶ä»–todoçš„ï¼š ç§¯åˆ†é™åº¦ï¼Ÿï¼Ÿ  èµ·é£ä¿æŠ¤ï¼ˆåŠ é”ï¼‰ï¼Ÿï¼Ÿ  é¥æ§å™¨å…³é—­ä¾ç„¶è½¬åŠ¨ï¼Ÿï¼Ÿ

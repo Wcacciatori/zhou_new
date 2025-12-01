@@ -1,5 +1,7 @@
 #include "main.h"
 #include "Delay.h"
+#include <stdint.h>
+#include "string.h"
 
 #define DEG_TO_RAD (3.14159265358979323846 / 180.0)
 
@@ -20,14 +22,14 @@ extern uint16_t pwm_OUT[4];
 int16_t  AX, AY, AZ, GX, GY, GZ, MX, MZ, MY;
 float Axf,Ayf,Azf;
 uint16_t pwm_IN[4];
-uint8_t Sensor_data_buf[19];
+uint8_t Sensor_data_buf[24];
 float tmp;
 
 void ANODT_Send01(int16_t acc_x, int16_t acc_y, int16_t acc_z, int16_t gyro_x, int16_t gyro_y, int16_t gyro_z, uint8_t stat);
 void ANODT_Send02(int16_t mag_x, int16_t mag_y, int16_t mag_z, int32_t ALT_BAR, int16_t TMP, uint8_t BAR_STA, uint8_t MAG_STA);
 void ANODT_Send03(double roll, double pitch, double yaw, uint8_t Fusion_stat);
 void ANODT_Send04(float q0, float q1, float q2, float q3, uint8_t Fusion_stat);
-void ANODT_Send20(uint16_t pwm1, uint16_t pwm2, uint16_t pwm3, uint16_t pwm4);
+void ANODT_Send20(uint16_t pwm1, uint16_t pwm2, uint16_t pwm3, uint16_t pwm4, uint16_t pwm5, uint16_t pwm6, uint16_t pwm7, uint16_t pwm8);
 typedef struct{
 	uint8_t head;
 	uint8_t addr;
@@ -198,7 +200,7 @@ void Task_BT(){
 			ANODT_Send02(MX,MY,MZ,0,0,0,1);
 			ANODT_Send03(roll, pitch, yaw, 1);
 			ANODT_Send04(q0,q1,q2,q3,1);
-			ANODT_Send20(pwm_OUT[0], pwm_OUT[1], pwm_OUT[2], pwm_OUT[3]);
+			ANODT_Send20(pwm_IN[0], pwm_IN[1], pwm_IN[2], pwm_IN[3], pwm_OUT[0], pwm_OUT[1], pwm_OUT[2], pwm_OUT[3]);
 			//ANODT_Send20(pwm_IN[0], pwm_IN[1], pwm_IN[2], pwm_IN[3]);
 	OS_EXIT_CRITICAL();
 	OSTimeDly(5);//200hz
@@ -207,6 +209,8 @@ void Task_BT(){
 
 void ANODT_Send01(int16_t acc_x, int16_t acc_y, int16_t acc_z, int16_t gyro_x, int16_t gyro_y, int16_t gyro_z, uint8_t stat){
 	uint8_t cnt=0;
+
+	memset(Sensor_data_buf,0,sizeof(Sensor_data_buf));
 	
 	Sensor_data_buf[cnt++] = 0xAA;
 	Sensor_data_buf[cnt++] = 0xFF;
@@ -244,6 +248,7 @@ void ANODT_Send01(int16_t acc_x, int16_t acc_y, int16_t acc_z, int16_t gyro_x, i
 void ANODT_Send02(int16_t mag_x, int16_t mag_y, int16_t mag_z, int32_t ALT_BAR, int16_t TMP, uint8_t BAR_STA, uint8_t MAG_STA){
 	uint8_t cnt=0;
 	
+	memset(Sensor_data_buf,0,sizeof(Sensor_data_buf));
 	Sensor_data_buf[cnt++] = 0xAA;
 	Sensor_data_buf[cnt++] = 0xFF;
 	Sensor_data_buf[cnt++] = 0x02;
@@ -286,6 +291,7 @@ void ANODT_Send03(double roll, double pitch, double yaw, uint8_t Fusion_stat){
 	roll_tosend = roll*100;
 	pitch_tosend = pitch*100;
 	yaw_tosend = yaw*100;
+	memset(Sensor_data_buf,0,sizeof(Sensor_data_buf));
 	Sensor_data_buf[cnt++] = 0xAA;
 	Sensor_data_buf[cnt++] = 0xFF;
 	Sensor_data_buf[cnt++] = 0x03;
@@ -316,6 +322,7 @@ void ANODT_Send03(double roll, double pitch, double yaw, uint8_t Fusion_stat){
 void ANODT_Send04(float q0, float q1, float q2, float q3, uint8_t Fusion_stat){
 	uint8_t cnt=0;
 	int16_t q0_tosend, q1_tosend, q2_tosend, q3_tosend;
+	memset(Sensor_data_buf,0,sizeof(Sensor_data_buf));
 	q0_tosend = q0*10000;
 	q1_tosend = q1*10000;
 	q2_tosend = q2*10000;
@@ -348,13 +355,14 @@ void ANODT_Send04(float q0, float q1, float q2, float q3, uint8_t Fusion_stat){
 	Serial_SendArray(Sensor_data_buf,15);
 	
 }
-void ANODT_Send20(uint16_t pwm1, uint16_t pwm2, uint16_t pwm3, uint16_t pwm4){
+void ANODT_Send20(uint16_t pwm1, uint16_t pwm2, uint16_t pwm3, uint16_t pwm4, uint16_t pwm5, uint16_t pwm6, uint16_t pwm7, uint16_t pwm8){
 	uint8_t cnt=0;
 
+	memset(Sensor_data_buf,0,sizeof(Sensor_data_buf));
 	Sensor_data_buf[cnt++] = 0xAA;
 	Sensor_data_buf[cnt++] = 0xFF;
 	Sensor_data_buf[cnt++] = 0x20;
-	Sensor_data_buf[cnt++] = 8;
+	Sensor_data_buf[cnt++] = 16;
 	Sensor_data_buf[cnt++] = BYTE0(pwm1);
 	Sensor_data_buf[cnt++] = BYTE1(pwm1);
 	Sensor_data_buf[cnt++] = BYTE0(pwm2);
@@ -363,19 +371,27 @@ void ANODT_Send20(uint16_t pwm1, uint16_t pwm2, uint16_t pwm3, uint16_t pwm4){
 	Sensor_data_buf[cnt++] = BYTE1(pwm3);
 	Sensor_data_buf[cnt++] = BYTE0(pwm4);
 	Sensor_data_buf[cnt++] = BYTE1(pwm4);
-	
+
+	Sensor_data_buf[cnt++] = BYTE0(pwm5);
+	Sensor_data_buf[cnt++] = BYTE1(pwm5);
+	Sensor_data_buf[cnt++] = BYTE0(pwm6);
+	Sensor_data_buf[cnt++] = BYTE1(pwm6);
+	Sensor_data_buf[cnt++] = BYTE0(pwm7);
+	Sensor_data_buf[cnt++] = BYTE1(pwm7);
+	Sensor_data_buf[cnt++] = BYTE0(pwm8);
+	Sensor_data_buf[cnt++] = BYTE1(pwm8);
 	uint8_t sumcheck=0,addcheck=0;
 	
 	for(uint8_t i=0; i < (Sensor_data_buf[3]+4); i++)
 	{
-	sumcheck += Sensor_data_buf[i]; 
-	addcheck += sumcheck; 
+		sumcheck += Sensor_data_buf[i]; 
+		addcheck += sumcheck; 
 	}
 	
 	Sensor_data_buf[cnt++] = sumcheck;
 	Sensor_data_buf[cnt++] = addcheck;
 	
-	Serial_SendArray(Sensor_data_buf,14);
+	Serial_SendArray(Sensor_data_buf,22);
 	
 }
 

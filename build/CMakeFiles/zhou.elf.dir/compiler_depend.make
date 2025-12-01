@@ -2245,7 +2245,9 @@ CMakeFiles/zhou.elf.dir/user/User/task.c.o: ../user/User/task.c \
   ../user/software/PID.h \
   ../user/camera/ov7670.h \
   ../user/camera/sccb.h \
-  ../user/software/camera.h
+  ../user/software/camera.h \
+  /usr/include/newlib/string.h \
+  /usr/include/newlib/sys/string.h
 
 CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.o: ../user/camera/main_bak.c \
   ../STM32_stdlib/Startup/stm32f4xx.h \
@@ -2602,7 +2604,7 @@ CMakeFiles/zhou.elf.dir/user/hardware/Receiver.c.o: ../user/hardware/Receiver.c 
   ../user/software/camera.h
 
 CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.o: ../user/hardware/Receiver_L.c \
-  ../user/User/main.h \
+  ../user/hardware/Serial.h \
   ../STM32_stdlib/Startup/stm32f4xx.h \
   ../core/core_cm4.h \
   /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
@@ -2651,13 +2653,14 @@ CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.o: ../user/hardware/Receiver_
   /usr/include/newlib/sys/_pthreadtypes.h \
   /usr/include/newlib/machine/types.h \
   /usr/include/newlib/sys/stdio.h \
+  ../user/system/Delay.h \
+  ../user/User/main.h \
   /usr/include/newlib/stdlib.h \
   /usr/include/newlib/machine/stdlib.h \
   ../user/hardware/GY86.h \
   ../user/hardware/MyIIC.h \
   ../user/hardware/OLED.h \
   ../user/hardware/Serial.h \
-  ../user/system/Delay.h \
   ../user/system/Power.h \
   ../user/hardware/PWM.h \
   ../user/hardware/Receiver.h \

@@ -79,13 +79,20 @@ int main(void)
 
     // while(1)
     // {
-    //     // LED点亮（高电平）
-    //     GPIO_SetBits(GPIOA, GPIO_Pin_5);
-    //     Delay(1000000);  // 延时
+    //     // // LED点亮（高电平）
+    //     // GPIO_SetBits(GPIOA, GPIO_Pin_5);
+    //     // Delay(1000000);  // 延时
         
-    //     // LED熄灭（低电平）
-    //     GPIO_ResetBits(GPIOA, GPIO_Pin_5);
-    //     Delay(1000000);  // 延时
+    //     // // LED熄灭（低电平）
+    //     // GPIO_ResetBits(GPIOA, GPIO_Pin_5);
+    //     // Delay(1000000);  // 延时
+	// 	//Serial_Printf("1:%d\r\n",pwm_IN[0]);
+	// 	//Serial_Printf("2:%d\r\n",pwm_IN[1]);
+	// 	Serial_Printf("3:%d\r\n",pwm_IN[2]);
+	// 	//Serial_Printf("4:%d\r\n",pwm_IN[3]);
+	// 	// Serial_Printf("\r\n");
+	// 	Serial_Printf("\r\n");
+	// 	Delay(1000000);
     // }
 	
 //		//�����趨���

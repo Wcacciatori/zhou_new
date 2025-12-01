@@ -1,6 +1,6 @@
 CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.o: \
  /home/wjy/uestc/grade3/zhou/user/hardware/Receiver_L.c \
- /home/wjy/uestc/grade3/zhou/user/User/main.h \
+ /home/wjy/uestc/grade3/zhou/user/hardware/Serial.h \
  /home/wjy/uestc/grade3/zhou/STM32_stdlib/Startup/stm32f4xx.h \
  /home/wjy/uestc/grade3/zhou/core/core_cm4.h \
  /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
@@ -41,12 +41,13 @@ CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.o: \
  /usr/include/newlib/sys/_stdint.h \
  /usr/include/newlib/sys/_pthreadtypes.h \
  /usr/include/newlib/machine/types.h /usr/include/newlib/sys/stdio.h \
+ /home/wjy/uestc/grade3/zhou/user/system/Delay.h \
+ /home/wjy/uestc/grade3/zhou/user/User/main.h \
  /usr/include/newlib/stdlib.h /usr/include/newlib/machine/stdlib.h \
  /home/wjy/uestc/grade3/zhou/user/hardware/GY86.h \
  /home/wjy/uestc/grade3/zhou/user/hardware/MyIIC.h \
  /home/wjy/uestc/grade3/zhou/user/hardware/OLED.h \
  /home/wjy/uestc/grade3/zhou/user/hardware/Serial.h \
- /home/wjy/uestc/grade3/zhou/user/system/Delay.h \
  /home/wjy/uestc/grade3/zhou/user/system/Power.h \
  /home/wjy/uestc/grade3/zhou/user/hardware/PWM.h \
  /home/wjy/uestc/grade3/zhou/user/hardware/Receiver.h \

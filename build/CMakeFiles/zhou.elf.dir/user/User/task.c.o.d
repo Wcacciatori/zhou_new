@@ -71,4 +71,5 @@ CMakeFiles/zhou.elf.dir/user/User/task.c.o: \
  /home/wjy/uestc/grade3/zhou/user/software/PID.h \
  /home/wjy/uestc/grade3/zhou/user/camera/ov7670.h \
  /home/wjy/uestc/grade3/zhou/user/camera/sccb.h \
- /home/wjy/uestc/grade3/zhou/user/software/camera.h
+ /home/wjy/uestc/grade3/zhou/user/software/camera.h \
+ /usr/include/newlib/string.h /usr/include/newlib/sys/string.h
