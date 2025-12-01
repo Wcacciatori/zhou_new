@@ -346,14 +346,14 @@ out：三个控制器的ExpAngle
 */
 void ExpAngleByReceiver(uint16_t pwm_IN[4]){
 	/*
-		油门-右上下
-		偏航-右左右
-		俯仰-左上下
-		横滚-左左右	
+		油门-右上下 - pwm[2]
+		偏航-右左右 - pwm[0]
+		俯仰-左上下 - pwm[1]
+		横滚-左左右	- pwm[3]
 	*/
 	pitch_Exp = PitchMap_value(pwm_IN[1])/100;//除一百是为了对应上面的*1000，以提高精度
-	roll_Exp 	= RollMap_value(pwm_IN[0])/100;
-	w_yaw_Exp = YawMap_value(pwm_IN[3])/100;
+	roll_Exp 	= RollMap_value(pwm_IN[3])/100;
+	w_yaw_Exp = YawMap_value(pwm_IN[0])/100;
 
 }
 /*

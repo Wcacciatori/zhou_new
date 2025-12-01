@@ -88,11 +88,9 @@ int main(void)
     //     // Delay(1000000);  // 延时
 	// 	//Serial_Printf("1:%d\r\n",pwm_IN[0]);
 	// 	//Serial_Printf("2:%d\r\n",pwm_IN[1]);
-	// 	Serial_Printf("3:%d\r\n",pwm_IN[2]);
+	// 	//Serial_Printf("3:%d\r\n",pwm_IN[2]);
 	// 	//Serial_Printf("4:%d\r\n",pwm_IN[3]);
 	// 	// Serial_Printf("\r\n");
-	// 	Serial_Printf("\r\n");
-	// 	Delay(1000000);
     // }
 	
 //		//�����趨���
@@ -111,16 +109,13 @@ int main(void)
 	
 		//OS_CPU_SysTickInitFreq(84000000);
 		OSInit();
-		Serial_Printf("OSinit ok\n");
 		//OSTaskCreate((void *)Task_USART_test, (void *)0, &USART_test[99], 9);
 		q0=1;q1=0;q2=0;q3=0;
 		initializePIDControllers();
-		Serial_Printf("PID init ok\n");
-		//OSTaskCreateExt((void *)Task_GY86, (void *)0, &GY86[511], 7, 7, &GY86[0], sizeof(GY86), (void *)0, OS_TASK_OPT_SAVE_FP | OS_TASK_OPT_STK_CHK);
 		OSTaskCreate((void *)Task_PID, (void *)0, &PID[511], 7);
 		OSTaskCreateExt((void *)Task_BT, (void *)0, &BT[511], 8, 8, &BT[0], sizeof(BT), (void *)0, OS_TASK_OPT_SAVE_FP);
-		OSTaskCreateExt((void *)Task_PoseCalcu, (void *)0, &PoseCalcu[511], 6, 6, &PoseCalcu[0], sizeof(PoseCalcu), (void *)0, OS_TASK_OPT_SAVE_FP | OS_TASK_OPT_STK_CHK);
-		Serial_Printf("taskset ok\n");
+		OSTaskCreateExt((void *)Task_PoseCalcu, (void *)0, &PoseCalcu[511], 6, 6, &PoseCalcu[0], sizeof(PoseCalcu), (void *)0, OS_TASK_OPT_SAVE_FP);
+
 		//OSTaskNameSet(7, (INT8U *)"GY86", &errr);
 		//OSTaskNameSet(8, (INT8U *)"Motor", &errr);
 		// OSTaskNameSet(9, (INT8U *)"BT", &errr);

@@ -22,7 +22,7 @@ extern uint16_t pwm_OUT[4];
 int16_t  AX, AY, AZ, GX, GY, GZ, MX, MZ, MY;
 float Axf,Ayf,Azf;
 uint16_t pwm_IN[4];
-uint8_t Sensor_data_buf[24];
+uint8_t Sensor_data_buf[22];
 float tmp;
 
 void ANODT_Send01(int16_t acc_x, int16_t acc_y, int16_t acc_z, int16_t gyro_x, int16_t gyro_y, int16_t gyro_z, uint8_t stat);
@@ -134,7 +134,7 @@ void Task_PID()
 //				PWM_SetDuty2(pwm_OUT[1]);
 //				PWM_SetDuty1(pwm_OUT[2]);
 //				PWM_SetDuty4(pwm_OUT[3]);		
-			if(pwm_IN[2]>600){
+			if(pwm_IN[2]>700){
 				PWM_SetDuty3(pwm_OUT[0]);
 				PWM_SetDuty2(pwm_OUT[1]);
 				PWM_SetDuty1(pwm_OUT[2]);
@@ -196,10 +196,10 @@ void Task_BT(){
 	while(1){
 	OS_ENTER_CRITICAL();	
 			//���͵���λ��
-			ANODT_Send01(AX,AY,AZ,GX,GY,GZ,0);
-			ANODT_Send02(MX,MY,MZ,0,0,0,1);
-			ANODT_Send03(roll, pitch, yaw, 1);
-			ANODT_Send04(q0,q1,q2,q3,1);
+			// ANODT_Send01(AX,AY,AZ,GX,GY,GZ,0);
+			// ANODT_Send02(MX,MY,MZ,0,0,0,1);
+			// ANODT_Send03(roll, pitch, yaw, 1);
+			// ANODT_Send04(q0,q1,q2,q3,1);
 			ANODT_Send20(pwm_IN[0], pwm_IN[1], pwm_IN[2], pwm_IN[3], pwm_OUT[0], pwm_OUT[1], pwm_OUT[2], pwm_OUT[3]);
 			//ANODT_Send20(pwm_IN[0], pwm_IN[1], pwm_IN[2], pwm_IN[3]);
 	OS_EXIT_CRITICAL();
