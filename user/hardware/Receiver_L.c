@@ -109,11 +109,11 @@ void ICTIM4_Init(void){
 	TIM_ICInit(TIM4,&TIM_ICInitStructure);
 
 	TIM_ICInitTypeDef TIM_ICInitStructure1;
-	TIM_ICInitStructure.TIM_Channel = TIM_Channel_3;
-	TIM_ICInitStructure.TIM_ICFilter = 0x0F;
-	TIM_ICInitStructure.TIM_ICPolarity = TIM_ICPolarity_Rising;
-	TIM_ICInitStructure.TIM_ICPrescaler = TIM_ICPSC_DIV1;
-	TIM_ICInitStructure.TIM_ICSelection = TIM_ICSelection_DirectTI;
+	TIM_ICInitStructure1.TIM_Channel = TIM_Channel_3;
+	TIM_ICInitStructure1.TIM_ICFilter = 0x0F;
+	TIM_ICInitStructure1.TIM_ICPolarity = TIM_ICPolarity_Rising;
+	TIM_ICInitStructure1.TIM_ICPrescaler = TIM_ICPSC_DIV1;
+	TIM_ICInitStructure1.TIM_ICSelection = TIM_ICSelection_DirectTI;
 	TIM_ICInit(TIM4,&TIM_ICInitStructure1);
 
   TI1_Config(TIM4, TIM_ICPolarity_Rising, TIM_ICSelection_DirectTI, 0x0F);
