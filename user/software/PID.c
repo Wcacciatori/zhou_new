@@ -219,7 +219,7 @@ void initializePIDControllers(){
 	PitchController_out.lastErr=0;
 	PitchController_out.U=0;
 
-	RollController_out.Kp=0.73;
+	RollController_out.Kp=1.73;
 	RollController_out.Ki=0.02;
 	RollController_out.Kd=0;
 	RollController_out.integral=0;
@@ -278,66 +278,6 @@ float limit(float data, float max, float min){
 	}
 }
 
-/********************************************************
-  * @brief      : ManualTurnMap_value
-  * @details    : 从遥控器接收到的数据映射为角度
-   * @param [in] : input：   遥控器接收到的数据   取值范围： ？？
-									
-  * @param [out]: 映射后的值  取值范围：-2000-2000
-
-  * History
-  * @date       : 2024/8/23
-  *	@author     : wjy
-  *
-  ********************************************************/
-int16_t AccMap_value(uint16_t input) {
-    if (input >= 590 && input <= 1280) {
-        // 615 ~ 1235 到 135 ~ 260
-				return ((input - 615) * (260-126) / (1235-615)) + 126;
-    } else {
-        return 0; 
-    }
-}
-
-//注意：范围两端处都应该放大一些，防止遥控器给到信号而没有映射到进而自动转成0，会引发混乱
-
-//Yaw角的映射: pwm->angleW, yaw映射到的范围还需要考虑? yaw直接搞成角速度就行了
-float YawMap_value(uint16_t input) {
-    if (input >= 600 && input <= 915) {
-        // 600 ~ 915 到 -1500 ~ 0
-        return ((input - 600) * (1500) / (915 - 600)) - 1500;
-    } else if (input > 925 && input <= 1245) {
-        // 925 ~ 1245 到 0 ~ 1500
-        return ((input - 925) * 1500 / (1245 - 925));
-    } else {
-        return 0; 
-    }
-}
-//Roll角的映射: pwm->angle
-float RollMap_value(uint16_t input) {
-    if (input >= 930 && input <= 1300) {
-        // 1245 ~ 930 到 -1500 ~ 0
-        return ((input - 930) * (1500) / (930 - 1245));
-    } else if (input >= 600 && input <= 925) {
-        // 925 ~ 615 到 0 ~ 1500
-        return ((input - 925) * 1500 / (615 - 925));
-    } else {
-        return 0; 
-    }
-}
-
-//Pitch角的映射: pwm->angle
-float PitchMap_value(uint16_t input) {
-    if (input >= 610 && input <= 918) {
-        // 610 ~ 918 到 -1500 ~ 0
-        return ((input - 610) * (1500) / (918 - 610)) - 1500;
-    } else if (input >= 928 && input <= 1250) {
-        // 928 ~ 1250 到 0 ~ 1500
-        return ((input - 928) * 1500 / (1250 - 928));
-    } else {
-        return 0; 
-    }
-}
 
 /*
 IN:接收机4个pwm
@@ -351,9 +291,9 @@ void ExpAngleByReceiver(uint16_t pwm_IN[4]){
 		俯仰-左上下 - pwm[1]
 		横滚-左左右	- pwm[3]
 	*/
-	pitch_Exp = PitchMap_value(pwm_IN[1])/100;//除一百是为了对应上面的*1000，以提高精度
-	roll_Exp 	= RollMap_value(pwm_IN[3])/100;
-	w_yaw_Exp = YawMap_value(pwm_IN[0])/100;
+	pitch_Exp = limit((pwm_IN[1]-1500)*0.03f, 15, -15);
+	roll_Exp 	= limit((pwm_IN[3]-1500)*0.03f, 15, -15);
+	w_yaw_Exp = limit((pwm_IN[3]-1500)*0.10f, 50, -50);
 
 }
 /*
@@ -369,7 +309,8 @@ float PID_Contral(){
 	//期望值还没计算,需要通过receiver来计算,done
 	ExpAngleByReceiver(pwm_IN);
 
-	acc = AccMap_value(pwm_IN[2]);
+	//acc = AccMap_value(pwm_IN[2]);
+	acc = limit(pwm_IN[2], 2000, 1000);
 	
 #if pid_version == 0
 	RollPID_Contral(roll_Exp, roll, gyroData.x, &RollController);
@@ -401,8 +342,8 @@ float PID_Contral(){
 //		Serial_Printf("\r\n");
 //		delay_ms(100);
 
-	if(pwm_IN[2]>600)//大于600说明遥控器打开
-		if(acc>160){
+	if(pwm_IN[2]>1024)//大于1024说明遥控器打开
+		if(acc>1300){
 			pwm_OUT[0] = acc +  RollController_in.U;
 			pwm_OUT[1] = acc -  RollController_in.U;
 			pwm_OUT[2] = acc +  RollController_in.U;
@@ -413,7 +354,7 @@ float PID_Contral(){
 			pwm_OUT[2] = acc; 
 			pwm_OUT[3] = acc; 
 		}
-	else {//小于600遥控器关闭 各个输出归零
+	else {//小于1024遥控器关闭或油门太小 各个输出归零
 		pwm_OUT[0] =0;
 		pwm_OUT[1] =0;
 		pwm_OUT[2] =0;
