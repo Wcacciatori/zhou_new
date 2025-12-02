@@ -6,5 +6,27 @@
 
 #IncludeRegexTransform: 
 
+../SEGGER/Sys_View_Config/SEGGER_RTT_Conf.h
+intrinsics.h
+-
+machine.h
+-
+
+/home/wjy/uestc/grade3/zhou/OS/os_cpu_a.s
+
+/home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Src/SEGGER_RTT.h
+SEGGER_RTT_Conf.h
+/home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Src/SEGGER_RTT_Conf.h
+stdlib.h
+-
+stdarg.h
+-
+stdint.h
+-
+
+/home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Src/SEGGER_RTT_ASM_ARMv7M.S
+SEGGER_RTT.h
+/home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Src/SEGGER_RTT.h
+
 /home/wjy/uestc/grade3/zhou/core/startup_stm32f401xe.s
 

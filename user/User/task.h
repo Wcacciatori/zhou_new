@@ -8,7 +8,7 @@ OS_STK USART_RECEIVE[100];//ʧ����������ջ
 OS_STK USART_test[100];
 OS_STK	GY86[512];
 OS_STK	PID[512];
-OS_STK	BT[512];
+OS_STK	BT[4096];
 OS_STK	PoseCalcu[512];
 
 void Task_USART_test(void);

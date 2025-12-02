@@ -74,36 +74,35 @@ int main(void)
 		// SCCB_Init();
 
     // // 初始化LED GPIO
-	// LED_Init();
+	//  LED_Init();
 
 
     // while(1)
     // {
-    //     // // LED点亮（高电平）
-    //     // GPIO_SetBits(GPIOA, GPIO_Pin_5);
-    //     // Delay(1000000);  // 延时
+    //     // LED点亮（高电平）
+    //     GPIO_SetBits(GPIOA, GPIO_Pin_5);
+    //     delay_ms(10000);  // 延时
         
-    //     // // LED熄灭（低电平）
-    //     // GPIO_ResetBits(GPIOA, GPIO_Pin_5);
-    //     // Delay(1000000);  // 延时
-	// 	//Serial_Printf("1:%d\r\n",pwm_IN[0]);
-	// 	//Serial_Printf("2:%d\r\n",pwm_IN[1]);
-	// 	//Serial_Printf("3:%d\r\n",pwm_IN[2]);
-	// 	//Serial_Printf("4:%d\r\n",pwm_IN[3]);
-	// 	// Serial_Printf("\r\n");
+    //     // LED熄灭（低电平）
+    //     GPIO_ResetBits(GPIOA, GPIO_Pin_5);
+    //     delay_ms(10000);  // 延时
+
     // }
 	
-//		//�����趨���
-//		PWM_SetDuty1(200);
-//		PWM_SetDuty2(200);
-//		PWM_SetDuty3(200);
-//		PWM_SetDuty4(200);
-//		delay_ms(3000);
-//		
-//		PWM_SetDuty1(100);
-//		PWM_SetDuty2(100);
-//		PWM_SetDuty3(100);
-//		PWM_SetDuty4(100);
+		//�����趨���
+
+		// PWM_SetDuty1(270);
+		// PWM_SetDuty2(270);
+		// PWM_SetDuty3(270);
+		// PWM_SetDuty4(270);
+		// delay_ms(30000);	
+	
+		
+		// PWM_SetDuty1(128);
+		// PWM_SetDuty2(128);
+		// PWM_SetDuty3(128);
+		// PWM_SetDuty4(128);
+		// delay_ms(10000);
 //	
 	
 	
@@ -113,7 +112,7 @@ int main(void)
 		q0=1;q1=0;q2=0;q3=0;
 		initializePIDControllers();
 		OSTaskCreate((void *)Task_PID, (void *)0, &PID[511], 7);
-		OSTaskCreateExt((void *)Task_BT, (void *)0, &BT[511], 8, 8, &BT[0], sizeof(BT), (void *)0, OS_TASK_OPT_SAVE_FP);
+		OSTaskCreateExt((void *)Task_BT, (void *)0, &BT[4095], 8, 8, &BT[0], sizeof(BT), (void *)0, OS_TASK_OPT_SAVE_FP);
 		OSTaskCreateExt((void *)Task_PoseCalcu, (void *)0, &PoseCalcu[511], 6, 6, &PoseCalcu[0], sizeof(PoseCalcu), (void *)0, OS_TASK_OPT_SAVE_FP);
 
 		//OSTaskNameSet(7, (INT8U *)"GY86", &errr);

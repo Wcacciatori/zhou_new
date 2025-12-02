@@ -128,13 +128,13 @@ void Task_PoseCalcu(){
 void Task_PID()
 {
 	while(1){
-	//OS_ENTER_CRITICAL();
+	OS_ENTER_CRITICAL();
 		PID_Contral();
 //				PWM_SetDuty3(pwm_OUT[0]);
 //				PWM_SetDuty2(pwm_OUT[1]);
 //				PWM_SetDuty1(pwm_OUT[2]);
 //				PWM_SetDuty4(pwm_OUT[3]);		
-			if(pwm_IN[2]>700){
+			if(pwm_IN[2]>1000){
 				PWM_SetDuty3(pwm_OUT[0]);
 				PWM_SetDuty2(pwm_OUT[1]);
 				PWM_SetDuty1(pwm_OUT[2]);
@@ -145,7 +145,7 @@ void Task_PID()
 			  PWM_SetDuty1(0);
 			  PWM_SetDuty4(0);
 			}
-	//OS_EXIT_CRITICAL();
+	OS_EXIT_CRITICAL();
 	OSTimeDly(5);
 	}
 }
@@ -196,10 +196,10 @@ void Task_BT(){
 	while(1){
 	OS_ENTER_CRITICAL();	
 			//���͵���λ��
-			// ANODT_Send01(AX,AY,AZ,GX,GY,GZ,0);
-			// ANODT_Send02(MX,MY,MZ,0,0,0,1);
-			// ANODT_Send03(roll, pitch, yaw, 1);
-			// ANODT_Send04(q0,q1,q2,q3,1);
+			ANODT_Send01(AX,AY,AZ,GX,GY,GZ,0);
+			ANODT_Send02(MX,MY,MZ,0,0,0,1);
+			ANODT_Send03(roll, pitch, yaw, 1);
+			ANODT_Send04(q0,q1,q2,q3,1);
 			ANODT_Send20(pwm_IN[0], pwm_IN[1], pwm_IN[2], pwm_IN[3], pwm_OUT[0], pwm_OUT[1], pwm_OUT[2], pwm_OUT[3]);
 			//ANODT_Send20(pwm_IN[0], pwm_IN[1], pwm_IN[2], pwm_IN[3]);
 	OS_EXIT_CRITICAL();
