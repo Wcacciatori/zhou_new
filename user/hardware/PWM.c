@@ -66,8 +66,8 @@ void PWM_Init(void)
 	TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStruct;
 	TIM_TimeBaseInitStruct.TIM_ClockDivision = TIM_CKD_DIV1;
 	TIM_TimeBaseInitStruct.TIM_CounterMode = TIM_CounterMode_Up;;;
-	TIM_TimeBaseInitStruct.TIM_Period = 2000 - 1;//ARR F=50hz
-	TIM_TimeBaseInitStruct.TIM_Prescaler = 640 - 1;//PSC	得周期为20ms  84/160 = 
+	TIM_TimeBaseInitStruct.TIM_Period = 14000 - 1;//
+	TIM_TimeBaseInitStruct.TIM_Prescaler = 84 - 1;//
 	TIM_TimeBaseInitStruct.TIM_RepetitionCounter = 0;
 	TIM_TimeBaseInit(TIM3, &TIM_TimeBaseInitStruct);
 
@@ -96,7 +96,7 @@ void PWM_Init(void)
 
 
 /*
-用以单独更改CCR的值 范围0-
+用以单独更改CCR的值 范围1000-2000
 */
 void PWM_SetDuty1(float Compare)
 {

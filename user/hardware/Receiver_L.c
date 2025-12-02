@@ -30,8 +30,8 @@ void ICTIM2_Init(void){
 	TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStructure;
 	TIM_TimeBaseInitStructure.TIM_ClockDivision = TIM_CKD_DIV1;
 	TIM_TimeBaseInitStructure.TIM_CounterMode = TIM_CounterMode_Up;
-	TIM_TimeBaseInitStructure.TIM_Period = 65536-1;//arr
-	TIM_TimeBaseInitStructure.TIM_Prescaler = 16-1;//psc
+	TIM_TimeBaseInitStructure.TIM_Period = 14000-1;//arr
+	TIM_TimeBaseInitStructure.TIM_Prescaler = 84-1;//psc
 	TIM_TimeBaseInitStructure.TIM_RepetitionCounter = 0;
 	TIM_TimeBaseInit(TIM2,&TIM_TimeBaseInitStructure);
 
@@ -53,8 +53,7 @@ void ICTIM2_Init(void){
 	TIM_ICInitStructure1.TIM_ICSelection = TIM_ICSelection_DirectTI;
 	TIM_ICInit(TIM2,&TIM_ICInitStructure1);
 	
-
-  TI1_Config(TIM2, TIM_ICPolarity_Rising, TIM_ICSelection_DirectTI, 0x0F);
+  	TI1_Config(TIM2, TIM_ICPolarity_Rising, TIM_ICSelection_DirectTI, 0x0F);
 	TI2_Config(TIM2, TIM_ICPolarity_Rising, TIM_ICSelection_DirectTI, 0x0F);
 
 	NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2);
@@ -94,8 +93,8 @@ void ICTIM4_Init(void){
 	TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStructure;
 	TIM_TimeBaseInitStructure.TIM_ClockDivision = TIM_CKD_DIV1;
 	TIM_TimeBaseInitStructure.TIM_CounterMode = TIM_CounterMode_Up;
-	TIM_TimeBaseInitStructure.TIM_Period = 65536-1;//arr
-	TIM_TimeBaseInitStructure.TIM_Prescaler = 16-1;//psc
+	TIM_TimeBaseInitStructure.TIM_Period = 14000-1;//arr
+	TIM_TimeBaseInitStructure.TIM_Prescaler = 84-1;//psc
 	TIM_TimeBaseInitStructure.TIM_RepetitionCounter = 0;
 	TIM_TimeBaseInit(TIM4,&TIM_TimeBaseInitStructure);
 
@@ -116,7 +115,7 @@ void ICTIM4_Init(void){
 	TIM_ICInitStructure1.TIM_ICSelection = TIM_ICSelection_DirectTI;
 	TIM_ICInit(TIM4,&TIM_ICInitStructure1);
 
-  TI1_Config(TIM4, TIM_ICPolarity_Rising, TIM_ICSelection_DirectTI, 0x0F);
+  	TI1_Config(TIM4, TIM_ICPolarity_Rising, TIM_ICSelection_DirectTI, 0x0F);
 	TI3_Config(TIM4, TIM_ICPolarity_Rising, TIM_ICSelection_DirectTI, 0x0F);
 
 	NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2);
@@ -200,41 +199,39 @@ void TIM2_IRQHandler(void)
 	OSIntEnter();
 	if(TIM_GetITStatus(TIM2, TIM_IT_CC1) == SET)
 	{
-						i = 0;
-			if (TIM2_CAPTURE_STA[i]) { //已捕获到低电平，说明此时捕获到下降沿
-                TIM2_CAPTURE_STA[i] = 0; //更改捕获状态
-                TIM2_CAPTURE_VAL[i][1] = TIM_GetCapture1(TIM2); //读取下降沿对应计数器值
-                
-                //pwm_IN[2] = (pwm_IN[2] + 1) *5/7;
-								TIM2->CCER &= ~(0x0001 << (1 + 4 * i)); //CCxP=00 通道上升沿捕获
-			} else { //捕获到上升沿
-                TIM2_CAPTURE_STA[i] = 1; //更改捕获状态
-                TIM2_CAPTURE_VAL[i][0] = TIM_GetCapture1(TIM2); //读取上升沿对应计数器值
-								pwm_IN[2] = TIM2_CAPTURE_VAL[i][1]*1000 / TIM2_CAPTURE_VAL[i][0] ; //计算占空比
-								
-								TIM_SetCounter(TIM2, 0);
-                TIM2->CCER |= (0x0001 << (1 + 4 * i)); //CCxP=01 通道下降沿捕获
-            }
+		i = 0;
+		if (TIM2_CAPTURE_STA[i]) { //已捕获到低电平，说明此时捕获到下降沿
+			TIM2_CAPTURE_STA[i] = 0; //更改捕获状态
+			TIM2_CAPTURE_VAL[i][1] = TIM_GetCapture1(TIM2); //读取下降沿对应计数器值
+			pwm_IN[2] = TIM2_CAPTURE_VAL[i][1];
+			TIM2->CCER &= ~(0x0001 << (1 + 4 * i)); //CCxP=00 通道上升沿捕获
+		} else { //捕获到上升沿
+			TIM2_CAPTURE_STA[i] = 1; //更改捕获状态
+			TIM2_CAPTURE_VAL[i][0] = TIM_GetCapture1(TIM2); //读取上升沿对应计数器值
+			//pwm_IN[2] = TIM2_CAPTURE_VAL[i][1]*1000 / TIM2_CAPTURE_VAL[i][0] ; //计算占空比				
+			TIM_SetCounter(TIM2, 0);
+			TIM2->CCER |= (0x0001 << (1 + 4 * i)); //CCxP=01 通道下降沿捕获
+		}
         TIM_ClearITPendingBit(TIM2, TIM_IT_CC1);
     
 	}
 	if(TIM_GetITStatus(TIM2, TIM_IT_CC2) == SET)
 	{
-					i = 1;
-					if (TIM2_CAPTURE_STA[i]) { //已捕获到低电平，说明此时捕获到下降沿
-                TIM2_CAPTURE_STA[i] = 0; //更改捕获状态
-                TIM2_CAPTURE_VAL[i][1] = TIM_GetCapture2(TIM2); //读取下降沿对应计数器值
-                
-                //pwm_IN[0] = (pwm_IN[0]) *5/4 -5;
-								TIM2->CCER &= ~(0x0001 << (1 + 4 * 1)); //CCxP=00 通道上升沿捕获
-			} else { //捕获到上升沿
-                TIM2_CAPTURE_STA[i] = 1; //更改捕获状态
-                TIM2_CAPTURE_VAL[i][0] = TIM_GetCapture2(TIM2); //读取上升沿对应计数器值
-								pwm_IN[0] = TIM2_CAPTURE_VAL[i][1]*1000 / TIM2_CAPTURE_VAL[i][0] ; //计算占空比
-								
-								TIM_SetCounter(TIM2, 0);
-                TIM2->CCER |= (0x0001 << (1 + 4 * 1)); //CCxP=01 通道下降沿捕获
-            }
+		i = 1;
+		if (TIM2_CAPTURE_STA[i]) { //已捕获到低电平，说明此时捕获到下降沿
+			TIM2_CAPTURE_STA[i] = 0; //更改捕获状态
+			TIM2_CAPTURE_VAL[i][1] = TIM_GetCapture2(TIM2); //读取下降沿对应计数器值
+			pwm_IN[0] = TIM2_CAPTURE_VAL[i][1];
+			TIM2->CCER &= ~(0x0001 << (1 + 4 * 1)); //CCxP=00 通道上升沿捕获
+		} else { //捕获到上升沿
+			TIM2_CAPTURE_STA[i] = 1; //更改捕获状态
+			TIM2_CAPTURE_VAL[i][0] = TIM_GetCapture2(TIM2); //读取上升沿对应计数器值
+			//pwm_IN[0] = TIM2_CAPTURE_VAL[i][1]*1000 / TIM2_CAPTURE_VAL[i][0] ; //计算占空比
+			//占空比大于1的原因可能是第二次捕获上升沿的时候发生了溢出就是arr以及满了
+			//期望的是一次上升下降都在我的一个计数周期内，但实际上，我的周期可能太短了
+			TIM_SetCounter(TIM2, 0);
+			TIM2->CCER |= (0x0001 << (1 + 4 * 1)); //CCxP=01 通道下降沿捕获
+		}
 		TIM_ClearITPendingBit(TIM2, TIM_IT_CC2);
 	}
 	OSIntExit();
@@ -254,38 +251,36 @@ void TIM4_IRQHandler(void)
 	if(TIM_GetITStatus(TIM4, TIM_IT_CC1) == SET)
 	{
 						i = 0;
-			if (TIM4_CAPTURE_STA[i]) { //已捕获到低电平，说明此时捕获到下降沿
-                TIM4_CAPTURE_STA[i] = 0; //更改捕获状态
-                TIM4_CAPTURE_VAL[i][1] = TIM_GetCapture1(TIM4); //读取下降沿对应计数器值
-                
-								//pwm_IN[3] = (pwm_IN[3])*5/4 -5;
-                TIM4->CCER &= ~(0x0001 << (1 + 4 * 0)); //CCxP=00 通道上升沿捕获
-			} else { //捕获到上升沿
-                TIM4_CAPTURE_STA[i] = 1; //更改捕获状态
-                TIM4_CAPTURE_VAL[i][0] = TIM_GetCapture1(TIM4); //读取上升沿对应计数器值
-								pwm_IN[3] = TIM4_CAPTURE_VAL[i][1]*1000 / TIM4_CAPTURE_VAL[i][0] ; //计算占空比
-								TIM_SetCounter(TIM4, 0);
-                TIM4->CCER |= (0x0001 << (1 + 4 * 0)); //CCxP=01 通道下降沿捕获
-            }
-        TIM_ClearITPendingBit(TIM4, TIM_IT_CC1);
+		if (TIM4_CAPTURE_STA[i]) { //已捕获到低电平，说明此时捕获到下降沿
+			TIM4_CAPTURE_STA[i] = 0; //更改捕获状态
+			TIM4_CAPTURE_VAL[i][1] = TIM_GetCapture1(TIM4); //读取下降沿对应计数器值
+			pwm_IN[3] = TIM4_CAPTURE_VAL[i][1];
+			TIM4->CCER &= ~(0x0001 << (1 + 4 * 0)); //CCxP=00 通道上升沿捕获
+		} else { //捕获到上升沿
+			TIM4_CAPTURE_STA[i] = 1; //更改捕获状态
+			TIM4_CAPTURE_VAL[i][0] = TIM_GetCapture1(TIM4); //读取上升沿对应计数器值
+			//pwm_IN[3] = TIM4_CAPTURE_VAL[i][1]*1000 / TIM4_CAPTURE_VAL[i][0] ; //计算占空比
+			TIM_SetCounter(TIM4, 0);
+			TIM4->CCER |= (0x0001 << (1 + 4 * 0)); //CCxP=01 通道下降沿捕获
+		}
+		TIM_ClearITPendingBit(TIM4, TIM_IT_CC1);
     
 	}
 	if(TIM_GetITStatus(TIM4, TIM_IT_CC3) == SET)
 	{
-					i = 2;
-					if (TIM4_CAPTURE_STA[i]) { //已捕获到低电平，说明此时捕获到下降沿
-                TIM4_CAPTURE_STA[i] = 0; //更改捕获状态
-                TIM4_CAPTURE_VAL[i][1] = TIM_GetCapture3(TIM4); //读取下降沿对应计数器值
-                
-                //pwm_IN[1] = (pwm_IN[1])*5/4 -5;
-								TIM4->CCER &= ~(0x0001 << (1 + 4 * 2)); //CCxP=00 通道上升沿捕获
-			} else { //捕获到上升沿
-                TIM4_CAPTURE_STA[i] = 1; //更改捕获状态
-                TIM4_CAPTURE_VAL[i][0] = TIM_GetCapture3(TIM4); //读取上升沿对应计数器值
-								pwm_IN[1] = TIM4_CAPTURE_VAL[i][1]*1000 / TIM4_CAPTURE_VAL[i][0] ; //计算占空比
-								TIM_SetCounter(TIM4, 0);
-                TIM4->CCER |= (0x0001 << (1 + 4 * 2)); //CCxP=01 通道下降沿捕获
-            }
+		i = 2;
+		if (TIM4_CAPTURE_STA[i]) { //已捕获到低电平，说明此时捕获到下降沿
+			TIM4_CAPTURE_STA[i] = 0; //更改捕获状态
+			TIM4_CAPTURE_VAL[i][1] = TIM_GetCapture3(TIM4); //读取下降沿对应计数器值
+			pwm_IN[1] = TIM4_CAPTURE_VAL[i][1];
+							TIM4->CCER &= ~(0x0001 << (1 + 4 * 2)); //CCxP=00 通道上升沿捕获
+		} else { //捕获到上升沿
+			TIM4_CAPTURE_STA[i] = 1; //更改捕获状态
+			TIM4_CAPTURE_VAL[i][0] = TIM_GetCapture3(TIM4); //读取上升沿对应计数器值
+							//pwm_IN[1] = TIM4_CAPTURE_VAL[i][1]*1000 / TIM4_CAPTURE_VAL[i][0] ; //计算占空比
+							TIM_SetCounter(TIM4, 0);
+			TIM4->CCER |= (0x0001 << (1 + 4 * 2)); //CCxP=01 通道下降沿捕获
+		}
 		TIM_ClearITPendingBit(TIM4, TIM_IT_CC3);
 	}
 	OSIntExit();
