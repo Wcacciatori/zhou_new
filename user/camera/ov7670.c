@@ -1,3 +1,4 @@
+#include "Serial.h"
 #include "stm32f4xx_gpio.h"
 #include "stm32f4xx_rcc.h"
 #include "ov7670.h"
@@ -15,6 +16,7 @@ uint8_t OV7670_Init(void)
  	GPIO_InitTypeDef  GPIO_InitStructure;
  	//RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA|RCC_APB2Periph_AFIO, ENABLE);	 
 	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOA, ENABLE);
+	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOB, ENABLE);
 	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOC, ENABLE);
 	// RCC_APB2PeriphClockCmd(RCC_APB2Periph_SYSCFG, ENABLE);    
 
@@ -43,11 +45,11 @@ uint8_t OV7670_Init(void)
 	NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;								
 	NVIC_Init(&NVIC_InitStructure);  	  
 			
- 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_14;				 // PA14 - WR
+ 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_2;				 // PB2 - WR
  	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_OUT; 		
 	GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;
- 	GPIO_Init(GPIOA, &GPIO_InitStructure);
- 	GPIO_SetBits(GPIOA,GPIO_Pin_14);
+ 	GPIO_Init(GPIOB, &GPIO_InitStructure);
+ 	GPIO_SetBits(GPIOB,GPIO_Pin_2);
 	
 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_11;				 // PA11 - RCK
  	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_OUT; 		
@@ -62,11 +64,11 @@ uint8_t OV7670_Init(void)
  	GPIO_Init(GPIOA, &GPIO_InitStructure);
 	 
 	
-	GPIO_InitStructure.GPIO_Pin  = GPIO_Pin_15;  // PA15 - OE
+	GPIO_InitStructure.GPIO_Pin  = GPIO_Pin_1;  // PB1 - OE
 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_OUT;
 	GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;
- 	GPIO_Init(GPIOA, &GPIO_InitStructure);
-	GPIO_SetBits(GPIOA,GPIO_Pin_15);
+ 	GPIO_Init(GPIOB, &GPIO_InitStructure);
+	GPIO_SetBits(GPIOB,GPIO_Pin_1);
 	
 	GPIO_InitStructure.GPIO_Pin  = GPIO_Pin_0|GPIO_Pin_1;  // PC1 - RRST PC0 - WRST
 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_OUT;
@@ -324,9 +326,9 @@ void OV7670_WRST_Set(uint8_t state)
 void OV7670_WREN_Set(uint8_t state)
 {
     if(state)
-        GPIO_SetBits(GPIOA, GPIO_Pin_14);  // 注意：原代码中是PA14而不是PB12
+        GPIO_SetBits(GPIOB, GPIO_Pin_2);  // 注意：原代码中是PA14而不是PB12
     else
-        GPIO_ResetBits(GPIOA, GPIO_Pin_14);
+        GPIO_ResetBits(GPIOB, GPIO_Pin_2);
 }
 
 void OV7670_RCK_Set(uint8_t state)
@@ -359,9 +361,9 @@ void OV7670_ReadReset(void)
 void OV7670_CS_Set(uint8_t state) //片选信号，也叫OE信号(输出使能)
 {
     if(state)
-        GPIO_SetBits(GPIOA, GPIO_Pin_15);
+        GPIO_SetBits(GPIOB, GPIO_Pin_1);
     else
-        GPIO_ResetBits(GPIOA, GPIO_Pin_15);
+        GPIO_ResetBits(GPIOB, GPIO_Pin_1);
 }
 
 uint8_t OV7670_DATA_Read(void)
@@ -376,6 +378,7 @@ void EXTI9_5_IRQHandler(void)
 {		 		
 	if(EXTI_GetITStatus(EXTI_Line8)==SET)	//是8线的中断
 	{      
+		//Serial_Printf("中断");
 		OV7670_WRST_Set(0);	//复位写指针  		 
 		OV7670_WRST_Set(1);	
 		OV7670_WREN_Set(1);	//允许写入fifo
