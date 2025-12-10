@@ -84,8 +84,9 @@ add_custom_target(stlink_flash
         -c "init" 
         -c "reset halt" 
         -c "flash write_image erase ${PROJECT_NAME}.bin 0x08000000" 
-        -c "reset" 
+        -c "reset halt" 
         -c "shutdown"
+        -c "exit"
     WORKING_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
     DEPENDS ${PROJECT_NAME}.bin
     COMMENT "Flashing with ST-Link using OpenOCD"
