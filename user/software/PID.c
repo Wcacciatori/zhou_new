@@ -219,8 +219,8 @@ void initializePIDControllers(){
 	PitchController_out.lastErr=0;
 	PitchController_out.U=0;
 
-	RollController_out.Kp=1.73;
-	RollController_out.Ki=0.02;
+	RollController_out.Kp=0.73;
+	RollController_out.Ki=0.01;
 	RollController_out.Kd=0;
 	RollController_out.integral=0;
 	RollController_out.differential=0;
@@ -237,7 +237,7 @@ void initializePIDControllers(){
 	PitchController_in.lastErr=0;
 	PitchController_in.U=0;
 
-	RollController_in.Kp=1;
+	RollController_in.Kp=1.9f;
 	RollController_in.Ki=0;
 	RollController_in.Kd=0;
 	RollController_in.integral=0;
@@ -355,10 +355,10 @@ float PID_Contral(){
 			pwm_OUT[3] = acc; 
 		}
 	else {//小于1024遥控器关闭或油门太小 各个输出归零
-		pwm_OUT[0] =0;
-		pwm_OUT[1] =0;
-		pwm_OUT[2] =0;
-		pwm_OUT[3] =0;
+		pwm_OUT[0] =1000;
+		pwm_OUT[1] =1000;
+		pwm_OUT[2] =1000;
+		pwm_OUT[3] =1000;
 	}
 
 }

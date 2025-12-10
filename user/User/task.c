@@ -120,7 +120,7 @@ void Task_PoseCalcu(){
 			//updateAngleTmp(&q0, &q1, &q2, &q3);
 			
 			OS_EXIT_CRITICAL();
-			OSTimeDly(1);//1000HZ
+			OSTimeDly(2);//1000HZ
 	}
 
 }
@@ -134,19 +134,19 @@ void Task_PID()
 //				PWM_SetDuty2(pwm_OUT[1]);
 //				PWM_SetDuty1(pwm_OUT[2]);
 //				PWM_SetDuty4(pwm_OUT[3]);		
-			if(pwm_IN[2]>1000){
+			if(pwm_IN[2]>1024){
 				PWM_SetDuty3(pwm_OUT[0]);
 				PWM_SetDuty2(pwm_OUT[1]);
 				PWM_SetDuty1(pwm_OUT[2]);
 				PWM_SetDuty4(pwm_OUT[3]);				
 			}else{
-			  PWM_SetDuty3(0);
-			  PWM_SetDuty2(0);
-			  PWM_SetDuty1(0);
-			  PWM_SetDuty4(0);
+			  PWM_SetDuty3(1000);
+			  PWM_SetDuty2(1000);
+			  PWM_SetDuty1(1000);
+			  PWM_SetDuty4(1000);
 			}
 	OS_EXIT_CRITICAL();
-	OSTimeDly(5);
+	OSTimeDly(4);
 	}
 }
 
@@ -203,7 +203,7 @@ void Task_BT(){
 			ANODT_Send20(pwm_IN[0], pwm_IN[1], pwm_IN[2], pwm_IN[3], pwm_OUT[0], pwm_OUT[1], pwm_OUT[2], pwm_OUT[3]);
 			//ANODT_Send20(pwm_IN[0], pwm_IN[1], pwm_IN[2], pwm_IN[3]);
 	OS_EXIT_CRITICAL();
-	OSTimeDly(5);//200hz
+	OSTimeDly(10);//200hz
 }
 };
 
