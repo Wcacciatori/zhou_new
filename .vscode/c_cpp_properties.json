@@ -8,7 +8,8 @@
                 "${workspaceFolder}/STM32_stdlib/library",
                 "${workspaceFolder}/OS",
                 "${workspaceFolder}/SEGGER",
-                "${workspaceFolder}/user"
+                "${workspaceFolder}/user",
+                "${workspaceFolder}/Script"
             ],
             "defines": [
                 "STM32F401xx",
