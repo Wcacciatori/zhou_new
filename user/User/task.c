@@ -120,7 +120,7 @@ void Task_PoseCalcu(){
 			//updateAngleTmp(&q0, &q1, &q2, &q3);
 			
 			OS_EXIT_CRITICAL();
-			OSTimeDly(2);//1000HZ
+			OSTimeDly(1);//1000HZ
 	}
 
 }
@@ -128,7 +128,6 @@ void Task_PoseCalcu(){
 void Task_PID()
 {
 	while(1){
-	OS_ENTER_CRITICAL();
 		PID_Contral();
 //				PWM_SetDuty3(pwm_OUT[0]);
 //				PWM_SetDuty2(pwm_OUT[1]);
@@ -145,52 +144,11 @@ void Task_PID()
 			  PWM_SetDuty1(1000);
 			  PWM_SetDuty4(1000);
 			}
-	OS_EXIT_CRITICAL();
-	OSTimeDly(4);
+	OSTimeDly(5);
 	}
 }
 
 
-void Task_GY86()
-{
-	
-	while(1){
-		
-//			MPU6050_GetData(&AX, &AY, &AZ, &GX, &GY, &GZ);//��ȡmpu6000ԭʼ����
-//			//�ԼӴ���
-//			tmp = AX/16384.0;
-//			Serial_Printf("ax:%f\r\n");
-//			Axf=(AX/16384.0-acc_cali.Bx)*acc_cali.Kx;
-//			Ayf=(AY/16384.0-acc_cali.By)*acc_cali.Ky;
-//			Azf=(AZ/16384.0-acc_cali.Bz)*acc_cali.Kz;
-//			AX = (int16_t)(Axf*100);
-//			AY = (int16_t)(Ayf*100);
-//			AZ = (int16_t)(Azf*100);
-//			GX = (int16_t)(GX/16.384);
-//			GY = (int16_t)(GY/16.384);
-//			GZ = (int16_t)(GZ/16.384);
-//			accData.x = Axf;
-//			accData.y = Ayf;
-//			accData.z = Azf;
-//			gyroData.x = (GX/16.384);
-//			gyroData.y = (GY/16.384);
-//			gyroData.z = (GZ/16.384);//+0.0555��������һ��ƫ��
-			//��ȡ����������
-			
-//			OS_ENTER_CRITICAL();
-//			HMC_GetData(&MX, &MZ, &MY);
-//			MX = (int16_t)(MX/1090.0*100);
-//			MY = (int16_t)(MY/1090.0*100);
-//			MZ = (int16_t)(MZ/1090.0*100);
-//			
-//			magData.x = (MX/1090.0);
-//			magData.y = (MY/1090.0);
-//			magData.z = (MZ/1090.0);
-			
-//			OS_EXIT_CRITICAL();
-			OSTimeDly(10);//500HZ
-	}
-}
 
 void Task_BT(){
 	while(1){
@@ -201,9 +159,8 @@ void Task_BT(){
 			ANODT_Send03(roll, pitch, yaw, 1);
 			ANODT_Send04(q0,q1,q2,q3,1);
 			ANODT_Send20(pwm_IN[0], pwm_IN[1], pwm_IN[2], pwm_IN[3], pwm_OUT[0], pwm_OUT[1], pwm_OUT[2], pwm_OUT[3]);
-			//ANODT_Send20(pwm_IN[0], pwm_IN[1], pwm_IN[2], pwm_IN[3]);
 	OS_EXIT_CRITICAL();
-	OSTimeDly(10);//200hz
+	OSTimeDly(10);//100hz
 }
 };
 
