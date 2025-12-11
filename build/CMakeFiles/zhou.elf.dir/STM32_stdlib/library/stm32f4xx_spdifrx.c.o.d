@@ -3,7 +3,13 @@ CMakeFiles/zhou.elf.dir/STM32_stdlib/library/stm32f4xx_spdifrx.c.o: \
  /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_spdifrx.h \
  /home/wjy/uestc/grade3/zhou/STM32_stdlib/Startup/stm32f4xx.h \
  /home/wjy/uestc/grade3/zhou/core/core_cm4.h \
- /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/stdint.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/_default_types.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/features.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/_newlib_version.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/_intsup.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/_stdint.h \
  /home/wjy/uestc/grade3/zhou/core/core_cmInstr.h \
  /home/wjy/uestc/grade3/zhou/core/core_cmFunc.h \
  /home/wjy/uestc/grade3/zhou/core/core_cm4_simd.h \

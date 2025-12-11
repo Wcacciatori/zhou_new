@@ -1,12 +1,12 @@
 #include "main.h"
 #include "Serial.h"
+#include "camera.h"
+#include "ov7670.h"
 #include "sccb.h"
 #include "task.h"
 
 
 extern int16_t  AX, AY, AZ, GX, GY, GZ, MX, MZ, MY;
-extern uint16_t pwm_IN[4];
-extern uint16_t pwm_OUT[4];
 extern volatile float q0,q1,q2,q3;
 extern float q0Acc,q1Acc,q2Acc,q3Acc;//��ʼֵ����Ϊ1,0,0,0
 extern float q0gyro,q1gyro,q2gyro,q3gyro;//��ʼֵ����Ϊ1,0,0,0
@@ -15,9 +15,9 @@ float tmp2;
 void SysTick_Init(void){
 	//OS_CPU_SysTickInitFreq(84000000);
 	
-	//����ʱ��Դ��������ϵͳʱ��
+	// 配置PLL：HSI(8MHz) -> PLL(84MHz)
 	RCC_PLLConfig(RCC_PLLSource_HSI, 8, 168, 4, 4);
-	//����AHB APB��Ƶϵ��
+	// 配置AHB/APB总线分频
 	RCC_HCLKConfig(RCC_SYSCLK_Div1);
 	RCC_PCLK1Config(RCC_HCLK_Div2);
 	RCC_PCLK2Config(RCC_HCLK_Div1);
@@ -71,11 +71,14 @@ int main(void)
 		GY86_Init();
 		Motor_Init();
 		Serial_Printf("ok");
-		// SCCB_Init();
-
+		//OV7670_Init();
     // // 初始化LED GPIO
 	//  LED_Init();
 
+		// OV7670_Effects_Set();
+		// while (1) {
+		// 	camera_refresh();
+		// }
 
     // while(1)
     // {

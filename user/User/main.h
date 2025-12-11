@@ -29,6 +29,7 @@
 #include "stm32f4xx_usart.h"
 #include "stm32f4xx_tim.h"
 #include "stdio.h"
+#include "string.h"
 #include "stdlib.h"
 #include "stdarg.h"
 #include "misc.h"

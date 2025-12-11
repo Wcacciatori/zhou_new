@@ -1,17 +1,24 @@
 CMakeFiles/zhou.elf.dir/SEGGER/Sys_View_Src/SEGGER_SYSVIEW.c.o: \
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Src/SEGGER_SYSVIEW.c \
- /usr/include/newlib/string.h /usr/include/newlib/_ansi.h \
- /usr/include/newlib/newlib.h /usr/include/newlib/_newlib_version.h \
- /usr/include/newlib/sys/config.h /usr/include/newlib/machine/ieeefp.h \
- /usr/include/newlib/sys/features.h /usr/include/newlib/sys/reent.h \
- /usr/include/newlib/_ansi.h \
- /usr/lib/gcc/arm-none-eabi/10.3.1/include/stddef.h \
- /usr/include/newlib/sys/_types.h /usr/include/newlib/machine/_types.h \
- /usr/include/newlib/machine/_default_types.h \
- /usr/include/newlib/sys/lock.h /usr/include/newlib/sys/cdefs.h \
- /usr/include/newlib/sys/string.h /usr/include/newlib/stdlib.h \
- /usr/include/newlib/machine/stdlib.h \
- /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdarg.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/string.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/_ansi.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/newlib.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/_newlib_version.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/config.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/ieeefp.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/features.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/reent.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/_ansi.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/13.2.1/include/stddef.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/cdefs.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/_default_types.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/_types.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/_types.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/lock.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/string.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/stdlib.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/stdlib.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/13.2.1/include/stdarg.h \
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Src/SEGGER_SYSVIEW_Int.h \
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Src/SEGGER_SYSVIEW.h \
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Src/SEGGER.h \
@@ -20,4 +27,7 @@ CMakeFiles/zhou.elf.dir/SEGGER/Sys_View_Src/SEGGER_SYSVIEW.c.o: \
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Config/SEGGER_SYSVIEW_Conf.h \
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Config/SEGGER_RTT_Conf.h \
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Src/SEGGER_RTT.h \
- /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/stdint.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/_intsup.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/_stdint.h

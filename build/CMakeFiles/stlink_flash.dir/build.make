@@ -68,7 +68,7 @@ include CMakeFiles/stlink_flash.dir/progress.make
 
 CMakeFiles/stlink_flash:
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/home/wjy/uestc/grade3/zhou/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Flashing with ST-Link using OpenOCD"
-	sudo openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c init -c reset\ halt -c flash\ write_image\ erase\ zhou.bin\ 0x08000000 -c reset -c shutdown
+	sudo openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c init -c reset\ halt -c flash\ write_image\ erase\ zhou.bin\ 0x08000000 -c reset\ halt -c shutdown -c exit
 
 stlink_flash: CMakeFiles/stlink_flash
 stlink_flash: CMakeFiles/stlink_flash.dir/build.make

@@ -3,7 +3,13 @@ CMakeFiles/zhou.elf.dir/user/User/task.c.o: \
  /home/wjy/uestc/grade3/zhou/user/User/main.h \
  /home/wjy/uestc/grade3/zhou/STM32_stdlib/Startup/stm32f4xx.h \
  /home/wjy/uestc/grade3/zhou/core/core_cm4.h \
- /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/stdint.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/_default_types.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/features.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/_newlib_version.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/_intsup.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/_stdint.h \
  /home/wjy/uestc/grade3/zhou/core/core_cmInstr.h \
  /home/wjy/uestc/grade3/zhou/core/core_cmFunc.h \
  /home/wjy/uestc/grade3/zhou/core/core_cm4_simd.h \
@@ -28,20 +34,24 @@ CMakeFiles/zhou.elf.dir/user/User/task.c.o: \
  /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_usart.h \
  /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_wwdg.h \
  /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/misc.h \
- /usr/include/newlib/stdio.h /usr/include/newlib/_ansi.h \
- /usr/include/newlib/newlib.h /usr/include/newlib/_newlib_version.h \
- /usr/include/newlib/sys/config.h /usr/include/newlib/machine/ieeefp.h \
- /usr/include/newlib/sys/features.h /usr/include/newlib/sys/cdefs.h \
- /usr/include/newlib/machine/_default_types.h \
- /usr/lib/gcc/arm-none-eabi/10.3.1/include/stddef.h \
- /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdarg.h \
- /usr/include/newlib/sys/reent.h /usr/include/newlib/_ansi.h \
- /usr/include/newlib/sys/_types.h /usr/include/newlib/machine/_types.h \
- /usr/include/newlib/sys/lock.h /usr/include/newlib/sys/types.h \
- /usr/include/newlib/sys/_stdint.h \
- /usr/include/newlib/sys/_pthreadtypes.h \
- /usr/include/newlib/machine/types.h /usr/include/newlib/sys/stdio.h \
- /usr/include/newlib/stdlib.h /usr/include/newlib/machine/stdlib.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/stdio.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/_ansi.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/newlib.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/config.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/ieeefp.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/cdefs.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/13.2.1/include/stddef.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/13.2.1/include/stdarg.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/reent.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/_ansi.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/_types.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/_types.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/lock.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/stdio.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/string.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/string.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/stdlib.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/stdlib.h \
  /home/wjy/uestc/grade3/zhou/user/hardware/GY86.h \
  /home/wjy/uestc/grade3/zhou/user/hardware/MyIIC.h \
  /home/wjy/uestc/grade3/zhou/user/hardware/OLED.h \
@@ -66,10 +76,9 @@ CMakeFiles/zhou.elf.dir/user/User/task.c.o: \
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Config/SEGGER_RTT_Conf.h \
  /home/wjy/uestc/grade3/zhou/OS/ucos_ii.h \
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Config/os_cfg_trace.h \
- /usr/include/newlib/math.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/math.h \
  /home/wjy/uestc/grade3/zhou/user/software/PoseCalculate.h \
  /home/wjy/uestc/grade3/zhou/user/software/PID.h \
  /home/wjy/uestc/grade3/zhou/user/camera/ov7670.h \
  /home/wjy/uestc/grade3/zhou/user/camera/sccb.h \
- /home/wjy/uestc/grade3/zhou/user/software/camera.h \
- /usr/include/newlib/string.h /usr/include/newlib/sys/string.h
+ /home/wjy/uestc/grade3/zhou/user/software/camera.h

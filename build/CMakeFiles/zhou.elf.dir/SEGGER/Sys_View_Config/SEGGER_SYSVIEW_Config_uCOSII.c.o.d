@@ -2,26 +2,30 @@ CMakeFiles/zhou.elf.dir/SEGGER/Sys_View_Config/SEGGER_SYSVIEW_Config_uCOSII.c.o:
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Config/SEGGER_SYSVIEW_Config_uCOSII.c \
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Src/SEGGER_SYSVIEW.h \
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Src/SEGGER.h \
- /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdarg.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/13.2.1/include/stdarg.h \
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Config/Global.h \
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Src/SEGGER_SYSVIEW_ConfDefaults.h \
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Config/SEGGER_SYSVIEW_Conf.h \
  /home/wjy/uestc/grade3/zhou/SEGGER/Sys_View_Config/SEGGER_RTT_Conf.h \
  /home/wjy/uestc/grade3/zhou/OS/os.h \
  /home/wjy/uestc/grade3/zhou/OS/ucos_ii.h \
- /home/wjy/uestc/grade3/zhou/Script/app_cfg.h /usr/include/newlib/stdio.h \
- /usr/include/newlib/_ansi.h /usr/include/newlib/newlib.h \
- /usr/include/newlib/_newlib_version.h /usr/include/newlib/sys/config.h \
- /usr/include/newlib/machine/ieeefp.h /usr/include/newlib/sys/features.h \
- /usr/include/newlib/sys/cdefs.h \
- /usr/include/newlib/machine/_default_types.h \
- /usr/lib/gcc/arm-none-eabi/10.3.1/include/stddef.h \
- /usr/include/newlib/sys/reent.h /usr/include/newlib/_ansi.h \
- /usr/include/newlib/sys/_types.h /usr/include/newlib/machine/_types.h \
- /usr/include/newlib/sys/lock.h /usr/include/newlib/sys/types.h \
- /usr/include/newlib/sys/_stdint.h \
- /usr/include/newlib/sys/_pthreadtypes.h \
- /usr/include/newlib/machine/types.h /usr/include/newlib/sys/stdio.h \
+ /home/wjy/uestc/grade3/zhou/Script/app_cfg.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/stdio.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/_ansi.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/newlib.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/_newlib_version.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/config.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/ieeefp.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/features.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/cdefs.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/_default_types.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/13.2.1/include/stddef.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/reent.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/_ansi.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/_types.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/_types.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/lock.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/stdio.h \
  /home/wjy/uestc/grade3/zhou/Script/os_cfg.h \
  /home/wjy/uestc/grade3/zhou/OS/os_cpu.h \
  /home/wjy/uestc/grade3/zhou/OS/os_trace.h \
@@ -32,7 +36,10 @@ CMakeFiles/zhou.elf.dir/SEGGER/Sys_View_Config/SEGGER_SYSVIEW_Config_uCOSII.c.o:
  /home/wjy/uestc/grade3/zhou/STM32_stdlib/library/stm32f4xx_rcc.h \
  /home/wjy/uestc/grade3/zhou/STM32_stdlib/Startup/stm32f4xx.h \
  /home/wjy/uestc/grade3/zhou/core/core_cm4.h \
- /usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/stdint.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/_intsup.h \
+ /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/_stdint.h \
  /home/wjy/uestc/grade3/zhou/core/core_cmInstr.h \
  /home/wjy/uestc/grade3/zhou/core/core_cmFunc.h \
  /home/wjy/uestc/grade3/zhou/core/core_cm4_simd.h \

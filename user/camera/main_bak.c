@@ -7,7 +7,7 @@ extern u8 ov_frame;	//在time.c里定义
 
 //更新lcd显示
 
-void camera_refresh(void)
+void camera_refresh_2(void)
 {
 	u32 j;
  	u16 color;
