@@ -22,6 +22,8 @@ extern gyro gyroData;
 extern volatile float yaw,pitch,roll;
 float w_yaw_Exp,pitch_Exp,roll_Exp;
 extern uint16_t pwm_IN[4];
+extern uint16_t Receicer_lock;
+
 
 uint16_t pwm_OUT[4]={0};
 
@@ -303,15 +305,17 @@ out：motor[4]四个电机输出
 */
 
 float PID_Contral(){
-	
+	OS_CPU_SR  cpu_sr = 0u;
 	int acc;//油门
 	
+	OS_ENTER_CRITICAL();
 	//期望值还没计算,需要通过receiver来计算,done
 	ExpAngleByReceiver(pwm_IN);
 
 	//acc = AccMap_value(pwm_IN[2]);
 	acc = limit(pwm_IN[2], 2000, 1000);
-	
+
+	OS_EXIT_CRITICAL();
 #if pid_version == 0
 	RollPID_Contral(roll_Exp, roll, gyroData.x, &RollController);
 	PitchPID_Contral(pitch_Exp, pitch, gyroData.y, &PitchController);
@@ -341,7 +345,7 @@ float PID_Contral(){
 //		Serial_Printf("w_yaw_U:%f\r\n ", YawController.U);
 //		Serial_Printf("\r\n");
 //		delay_ms(100);
-
+	OS_ENTER_CRITICAL();
 	if(pwm_IN[2]>1024)//大于1024说明遥控器打开
 		if(acc>1300){
 			pwm_OUT[0] = acc +  RollController_in.U;
@@ -360,6 +364,7 @@ float PID_Contral(){
 		pwm_OUT[2] =1000;
 		pwm_OUT[3] =1000;
 	}
+	OS_EXIT_CRITICAL();
 
 }
 //其他todo的： 积分限度？？  起飞保护（加锁）？？  遥控器关闭依然转动？？

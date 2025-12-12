@@ -19,6 +19,7 @@ extern volatile acc accData;
 extern mag magData;
 extern uint32_t Duty[4];
 extern uint16_t pwm_OUT[4];
+extern uint16_t Receicer_lock;
 int16_t  AX, AY, AZ, GX, GY, GZ, MX, MZ, MY;
 float Axf,Ayf,Azf;
 uint16_t pwm_IN[4];
@@ -129,21 +130,16 @@ void Task_PID()
 {
 	while(1){
 		PID_Contral();
+		OS_ENTER_CRITICAL();
 //				PWM_SetDuty3(pwm_OUT[0]);
 //				PWM_SetDuty2(pwm_OUT[1]);
 //				PWM_SetDuty1(pwm_OUT[2]);
 //				PWM_SetDuty4(pwm_OUT[3]);		
-			if(pwm_IN[2]>1024){
-				PWM_SetDuty3(pwm_OUT[0]);
-				PWM_SetDuty2(pwm_OUT[1]);
-				PWM_SetDuty1(pwm_OUT[2]);
-				PWM_SetDuty4(pwm_OUT[3]);				
-			}else{
-			  PWM_SetDuty3(1000);
-			  PWM_SetDuty2(1000);
-			  PWM_SetDuty1(1000);
-			  PWM_SetDuty4(1000);
-			}
+		PWM_SetDuty3(pwm_OUT[0]);
+		PWM_SetDuty2(pwm_OUT[1]);
+		PWM_SetDuty1(pwm_OUT[2]);
+		PWM_SetDuty4(pwm_OUT[3]);	
+		OS_EXIT_CRITICAL();			
 	OSTimeDly(5);
 	}
 }
@@ -158,7 +154,7 @@ void Task_BT(){
 			ANODT_Send02(MX,MY,MZ,0,0,0,1);
 			ANODT_Send03(roll, pitch, yaw, 1);
 			ANODT_Send04(q0,q1,q2,q3,1);
-			ANODT_Send20(pwm_IN[0], pwm_IN[1], pwm_IN[2], pwm_IN[3], pwm_OUT[0], pwm_OUT[1], pwm_OUT[2], pwm_OUT[3]);
+			ANODT_Send20(pwm_IN[0], pwm_IN[1], pwm_IN[2], pwm_IN[3], pwm_OUT[0], pwm_OUT[1], pwm_OUT[2], Receicer_lock);
 	OS_EXIT_CRITICAL();
 	OSTimeDly(10);//100hz
 }
