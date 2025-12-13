@@ -27,20 +27,28 @@ void Receicer_Init(){
 void ICTIM2_Init(void){
 	RCC_APB1PeriphClockCmd(RCC_APB1Periph_TIM2, ENABLE);
 	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOA,ENABLE);
+	//RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOB,ENABLE);
   
 	GPIO_PinAFConfig(GPIOA,GPIO_PinSource0,GPIO_AF_TIM2);	
 	GPIO_PinAFConfig(GPIOA,GPIO_PinSource1,GPIO_AF_TIM2);	
-	GPIO_PinAFConfig(GPIOA,GPIO_PinSource2,GPIO_AF_TIM2);	
-	GPIO_PinAFConfig(GPIOA,GPIO_PinSource3,GPIO_AF_TIM2);	
+	// GPIO_PinAFConfig(GPIOA,GPIO_PinSource2,GPIO_AF_TIM2);	
+	// GPIO_PinAFConfig(GPIOA,GPIO_PinSource3,GPIO_AF_TIM2);	
 
 
 	GPIO_InitTypeDef GPIO_InitStructure;
 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF;	
 	GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_NOPULL;
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_0 | GPIO_Pin_1 | GPIO_Pin_2 | GPIO_Pin_3;
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_0 | GPIO_Pin_1;
 	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_100MHz;
 	GPIO_Init(GPIOA, &GPIO_InitStructure);
   
+	// GPIO_InitTypeDef GPIO_InitStructure1;
+	// GPIO_InitStructure1.GPIO_Mode = GPIO_Mode_AF;	
+	// GPIO_InitStructure1.GPIO_PuPd = GPIO_PuPd_NOPULL;
+	// GPIO_InitStructure1.GPIO_Pin = GPIO_Pin_10;
+	// GPIO_InitStructure1.GPIO_Speed = GPIO_Speed_100MHz;
+	// GPIO_Init(GPIOB, &GPIO_InitStructure1);
+
 	TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStructure;
 	TIM_TimeBaseInitStructure.TIM_ClockDivision = TIM_CKD_DIV1;
 	TIM_TimeBaseInitStructure.TIM_CounterMode = TIM_CounterMode_Up;
@@ -67,27 +75,27 @@ void ICTIM2_Init(void){
 	TIM_ICInitStructure1.TIM_ICSelection = TIM_ICSelection_DirectTI;
 	TIM_ICInit(TIM2,&TIM_ICInitStructure1);
 
-	TIM_ICInitTypeDef TIM_ICInitStructure2;
-	TIM_ICInitStructure2.TIM_Channel = TIM_Channel_3;
-	TIM_ICInitStructure2.TIM_ICFilter = 0x0F;
-	TIM_ICInitStructure2.TIM_ICPolarity = TIM_ICPolarity_Rising;
-	TIM_ICInitStructure2.TIM_ICPrescaler = TIM_ICPSC_DIV1;
-	TIM_ICInitStructure2.TIM_ICSelection = TIM_ICSelection_DirectTI;
-	TIM_ICInit(TIM2,&TIM_ICInitStructure2);
+	// TIM_ICInitTypeDef TIM_ICInitStructure2;
+	// TIM_ICInitStructure2.TIM_Channel = TIM_Channel_3;
+	// TIM_ICInitStructure2.TIM_ICFilter = 0x0F;
+	// TIM_ICInitStructure2.TIM_ICPolarity = TIM_ICPolarity_Rising;
+	// TIM_ICInitStructure2.TIM_ICPrescaler = TIM_ICPSC_DIV1;
+	// TIM_ICInitStructure2.TIM_ICSelection = TIM_ICSelection_DirectTI;
+	// TIM_ICInit(TIM2,&TIM_ICInitStructure2);
 	
 
-	TIM_ICInitTypeDef TIM_ICInitStructure3;
-	TIM_ICInitStructure3.TIM_Channel = TIM_Channel_4;
-	TIM_ICInitStructure3.TIM_ICFilter = 0x0F;
-	TIM_ICInitStructure3.TIM_ICPolarity = TIM_ICPolarity_Rising;
-	TIM_ICInitStructure3.TIM_ICPrescaler = TIM_ICPSC_DIV1;
-	TIM_ICInitStructure3.TIM_ICSelection = TIM_ICSelection_DirectTI;
-	TIM_ICInit(TIM2,&TIM_ICInitStructure3);
+	// TIM_ICInitTypeDef TIM_ICInitStructure3;
+	// TIM_ICInitStructure3.TIM_Channel = TIM_Channel_4;
+	// TIM_ICInitStructure3.TIM_ICFilter = 0x0F;
+	// TIM_ICInitStructure3.TIM_ICPolarity = TIM_ICPolarity_Rising;
+	// TIM_ICInitStructure3.TIM_ICPrescaler = TIM_ICPSC_DIV1;
+	// TIM_ICInitStructure3.TIM_ICSelection = TIM_ICSelection_DirectTI;
+	// TIM_ICInit(TIM2,&TIM_ICInitStructure3);
 	
   	TI1_Config(TIM2, TIM_ICPolarity_Rising, TIM_ICSelection_DirectTI, 0x0F);
 	TI2_Config(TIM2, TIM_ICPolarity_Rising, TIM_ICSelection_DirectTI, 0x0F);
-	TI3_Config(TIM2, TIM_ICPolarity_Rising, TIM_ICSelection_DirectTI, 0x0F);
-	TI4_Config(TIM2, TIM_ICPolarity_Rising, TIM_ICSelection_DirectTI, 0x0F);
+	// TI3_Config(TIM2, TIM_ICPolarity_Rising, TIM_ICSelection_DirectTI, 0x0F);
+	// TI4_Config(TIM2, TIM_ICPolarity_Rising, TIM_ICSelection_DirectTI, 0x0F);
 
 	NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2);
 
@@ -100,8 +108,8 @@ void ICTIM2_Init(void){
 
 	TIM_ITConfig(TIM2, TIM_IT_CC1, ENABLE);
 	TIM_ITConfig(TIM2, TIM_IT_CC2, ENABLE);
-	TIM_ITConfig(TIM2, TIM_IT_CC3, ENABLE);
-	TIM_ITConfig(TIM2, TIM_IT_CC4, ENABLE);
+	// TIM_ITConfig(TIM2, TIM_IT_CC3, ENABLE);
+	// TIM_ITConfig(TIM2, TIM_IT_CC4, ENABLE);
 
 //	TIM_SelectInputTrigger(TIM2,TIM_TS_TI1FP1); 
 //	TIM_SelectSlaveMode(TIM2,TIM_SlaveMode_Reset);
@@ -295,36 +303,36 @@ void TIM2_IRQHandler(void)
 		TIM_ClearITPendingBit(TIM2, TIM_IT_CC2);
 	}
 
-	//遥控器通道没问题，pa3口子似乎不太行，给油门信号扔给他也触发不了中断，另外ch6信号是2000-1000（下）
-	if(TIM_GetITStatus(TIM2, TIM_IT_CC3) == SET)
-	{
-		i = 2;
-		if (TIM2_CAPTURE_STA[i]) { //已捕获到低电平，说明此时捕获到下降沿
-			TIM2_CAPTURE_STA[i] = 0; //更改捕获状态
-			TIM2_CAPTURE_VAL[i][1] = TIM_GetCapture3(TIM2); //读取下降沿对应计数器值
+	//遥控器通道没问题，pa3口子不太行，TIM是没问题的，给油门信号扔给他也触发不了中断，另外ch6信号是2000-1000（下）
+	// if(TIM_GetITStatus(TIM2, TIM_IT_CC4) == SET)
+	// {
+	// 	i = 3;
+	// 	if (TIM2_CAPTURE_STA[i]) { //已捕获到低电平，说明此时捕获到下降沿
+	// 		TIM2_CAPTURE_STA[i] = 0; //更改捕获状态
+	// 		TIM2_CAPTURE_VAL[i][1] = TIM_GetCapture3(TIM2); //读取下降沿对应计数器值
 			
-			if(TIM2_CAPTURE_VAL[i][1] > TIM2_CAPTURE_VAL[i][0]){
-				pulse_width = TIM2_CAPTURE_VAL[i][1] - TIM2_CAPTURE_VAL[i][0];
-			}else {
-                // 处理计数器溢出情况
-                pulse_width = (TIM2->ARR - TIM2_CAPTURE_VAL[i][0]) + TIM2_CAPTURE_VAL[i][1];
-            }
+	// 		if(TIM2_CAPTURE_VAL[i][1] > TIM2_CAPTURE_VAL[i][0]){
+	// 			pulse_width = TIM2_CAPTURE_VAL[i][1] - TIM2_CAPTURE_VAL[i][0];
+	// 		}else {
+    //             // 处理计数器溢出情况
+    //             pulse_width = (TIM2->ARR - TIM2_CAPTURE_VAL[i][0]) + TIM2_CAPTURE_VAL[i][1];
+    //         }
 
-			// 验证脉宽是否合理（标准PWM信号一般在1000-2000μs）
-            //if(pulse_width >= 800 && pulse_width <= 2200) {
-                Receicer_lock = pulse_width;
-            //}
+	// 		// 验证脉宽是否合理（标准PWM信号一般在1000-2000μs）
+    //         if(pulse_width >= 800 && pulse_width <= 2200) {
+    //             Receicer_lock = pulse_width;
+    //         }
 
-			TIM2->CCER &= ~(0x0001 << (1 + 4 * i)); //CCxP=00 通道上升沿捕获
-		} else { //捕获到上升沿
-			TIM2_CAPTURE_STA[i] = 1; //更改捕获状态
-			TIM2_CAPTURE_VAL[i][0] = TIM_GetCapture3(TIM2); //读取上升沿对应计数器值
-			//TIM_SetCounter(TIM2, 0);
-			TIM2->CCER |= (0x0001 << (1 + 4 * i)); //CCxP=01 通道下降沿捕获
-		}
-        TIM_ClearITPendingBit(TIM2, TIM_IT_CC3);
+	// 		TIM2->CCER &= ~(0x0001 << (1 + 4 * i)); //CCxP=00 通道上升沿捕获
+	// 	} else { //捕获到上升沿
+	// 		TIM2_CAPTURE_STA[i] = 1; //更改捕获状态
+	// 		TIM2_CAPTURE_VAL[i][0] = TIM_GetCapture3(TIM2); //读取上升沿对应计数器值
+	// 		//TIM_SetCounter(TIM2, 0);
+	// 		TIM2->CCER |= (0x0001 << (1 + 4 * i)); //CCxP=01 通道下降沿捕获
+	// 	}
+    //     TIM_ClearITPendingBit(TIM2, TIM_IT_CC4);
     
-	}
+	// }
 
 	OSIntExit();
 	OS_EXIT_CRITICAL();
