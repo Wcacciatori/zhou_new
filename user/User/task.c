@@ -20,6 +20,9 @@ extern mag magData;
 extern uint32_t Duty[4];
 extern uint16_t pwm_OUT[4];
 extern uint16_t Receicer_lock;
+extern uint8_t pwm_signal_valid[4];       
+extern uint32_t last_pwm_update_time[4];
+
 int16_t  AX, AY, AZ, GX, GY, GZ, MX, MZ, MY;
 float Axf,Ayf,Azf;
 uint16_t pwm_IN[4];
@@ -135,6 +138,7 @@ void Task_PID()
 //				PWM_SetDuty2(pwm_OUT[1]);
 //				PWM_SetDuty1(pwm_OUT[2]);
 //				PWM_SetDuty4(pwm_OUT[3]);		
+		//如何解决信号紊乱？？？？
 		PWM_SetDuty3(pwm_OUT[0]);
 		PWM_SetDuty2(pwm_OUT[1]);
 		PWM_SetDuty1(pwm_OUT[2]);
@@ -142,6 +146,22 @@ void Task_PID()
 		OS_EXIT_CRITICAL();			
 	OSTimeDly(5);
 	}
+}
+void Task_PWM_Signal_Check() {
+    while(1) {
+        uint32_t current_time = OSTimeGet();
+        
+        // 检查各个PWM通道信号是否超时
+        for(int i = 0; i < 4; i++) {
+            if(pwm_signal_valid[i] && 
+               (current_time - last_pwm_update_time[i]) > PWM_SIGNAL_TIMEOUT) {
+                pwm_signal_valid[i] = 0;  // 标记信号无效
+                pwm_IN[i] = 1000;         // 设置为最小值或0
+            }
+        }
+        
+        OSTimeDly(10); // 每10ms检查一次
+    }
 }
 
 
@@ -154,7 +174,7 @@ void Task_BT(){
 			ANODT_Send02(MX,MY,MZ,0,0,0,1);
 			ANODT_Send03(roll, pitch, yaw, 1);
 			ANODT_Send04(q0,q1,q2,q3,1);
-			ANODT_Send20(pwm_IN[0], pwm_IN[1], pwm_IN[2], pwm_IN[3], pwm_OUT[0], pwm_OUT[1], pwm_OUT[2], Receicer_lock);
+			ANODT_Send20(pwm_IN[0], pwm_IN[1], pwm_IN[2], pwm_IN[3], pwm_OUT[0], pwm_OUT[1], pwm_OUT[2], pwm_OUT[3]);
 	OS_EXIT_CRITICAL();
 	OSTimeDly(10);//100hz
 }

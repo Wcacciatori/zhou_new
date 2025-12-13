@@ -63,7 +63,7 @@ void LED_Init(void)
 
 int main(void)
 {
-		
+		//调试需要加usb权限sudo chmod 666 /dev/bus/usb/001/002
 		DELAY_Init(84);
 		SysTick_Init();
 		Serial_Init();
@@ -117,6 +117,7 @@ int main(void)
 		OSTaskCreate((void *)Task_PID, (void *)0, &PID[511], 7);
 		OSTaskCreateExt((void *)Task_BT, (void *)0, &BT[4095], 8, 8, &BT[0], sizeof(BT), (void *)0, OS_TASK_OPT_SAVE_FP);
 		OSTaskCreateExt((void *)Task_PoseCalcu, (void *)0, &PoseCalcu[511], 6, 6, &PoseCalcu[0], sizeof(PoseCalcu), (void *)0, OS_TASK_OPT_SAVE_FP);
+		OSTaskCreate((void *)Task_PWM_Signal_Check, (void *)0, &PWM_Check[255], 5);
 
 		//OSTaskNameSet(7, (INT8U *)"GY86", &errr);
 		//OSTaskNameSet(8, (INT8U *)"Motor", &errr);

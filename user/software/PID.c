@@ -23,7 +23,7 @@ extern volatile float yaw,pitch,roll;
 float w_yaw_Exp,pitch_Exp,roll_Exp;
 extern uint16_t pwm_IN[4];
 extern uint16_t Receicer_lock;
-
+extern uint8_t pwm_signal_valid[4];
 
 uint16_t pwm_OUT[4]={0};
 
@@ -312,9 +312,12 @@ float PID_Contral(){
 	//期望值还没计算,需要通过receiver来计算,done
 	ExpAngleByReceiver(pwm_IN);
 
-	//acc = AccMap_value(pwm_IN[2]);
-	acc = limit(pwm_IN[2], 2000, 1000);
-
+	// 检查油门信号是否有效
+	if(!pwm_signal_valid[2] || pwm_IN[2] < 1000) {
+		acc = 1000;  // 无信号时设为最小值
+	} else {
+		acc = limit(pwm_IN[2], 2000, 1000);
+	}
 	OS_EXIT_CRITICAL();
 #if pid_version == 0
 	RollPID_Contral(roll_Exp, roll, gyroData.x, &RollController);

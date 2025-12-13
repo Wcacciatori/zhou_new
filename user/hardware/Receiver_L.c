@@ -10,6 +10,9 @@ uint16_t TIM2_CAPTURE_VAL[4][2];
 uint8_t TIM4_CAPTURE_STA[4];
 uint16_t TIM4_CAPTURE_VAL[4][2];
 
+uint32_t last_pwm_update_time[4] = {0};  // 记录每个通道最后更新时间
+uint8_t pwm_signal_valid[4] = {0};       // 标记信号是否有效
+
 void	ICTIM2_Init();
 void	ICTIM4_Init();
 
@@ -259,6 +262,8 @@ void TIM2_IRQHandler(void)
 			// 验证脉宽是否合理（标准PWM信号一般在1000-2000μs）
             if(pulse_width >= 800 && pulse_width <= 2200) {
                 pwm_IN[2] = pulse_width;
+				last_pwm_update_time[2] = OSTimeGet();  // 更新时间戳
+				pwm_signal_valid[2] = 1;               // 标记信号有效
             }
 
 			TIM2->CCER &= ~(0x0001 << (1 + 4 * i)); //CCxP=00 通道上升沿捕获
@@ -288,6 +293,8 @@ void TIM2_IRQHandler(void)
 			// 验证脉宽是否合理（标准PWM信号一般在1000-2000μs）
             if(pulse_width >= 800 && pulse_width <= 2200) {
                 pwm_IN[0] = pulse_width;
+				last_pwm_update_time[0] = OSTimeGet();  // 更新时间戳
+				pwm_signal_valid[0] = 1;               // 标记信号有效
             }			
 			
 			TIM2->CCER &= ~(0x0001 << (1 + 4 * 1)); //CCxP=00 通道上升沿捕获
@@ -365,6 +372,8 @@ void TIM4_IRQHandler(void)
 			// 验证脉宽是否合理（标准PWM信号一般在1000-2000μs）
             if(pulse_width >= 800 && pulse_width <= 2200) {
                 pwm_IN[3] = pulse_width;
+				last_pwm_update_time[3] = OSTimeGet();  // 更新时间戳
+				pwm_signal_valid[3] = 1;               // 标记信号有效
             }
 			TIM4->CCER &= ~(0x0001 << (1 + 4 * 0)); //CCxP=00 通道上升沿捕获
 		} else { //捕获到上升沿
@@ -395,6 +404,8 @@ void TIM4_IRQHandler(void)
 			// 验证脉宽是否合理（标准PWM信号一般在1000-2000μs）
             if(pulse_width >= 800 && pulse_width <= 2200) {
                 pwm_IN[1] = pulse_width;
+				last_pwm_update_time[1] = OSTimeGet();  // 更新时间戳
+				pwm_signal_valid[1] = 1;               // 标记信号有效
             }
 
 			TIM4->CCER &= ~(0x0001 << (1 + 4 * 2)); //CCxP=00 通道上升沿捕获
