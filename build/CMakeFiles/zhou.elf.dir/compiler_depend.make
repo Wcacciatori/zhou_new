@@ -2288,6 +2288,7 @@ CMakeFiles/zhou.elf.dir/user/User/main.c.o: ../user/User/main.c \
   ../user/camera/ov7670.h \
   ../user/camera/sccb.h \
   ../user/software/camera.h \
+  ../user/User/main.h \
   ../user/camera/sccb.h \
   ../user/User/task.h
 
@@ -2374,7 +2375,8 @@ CMakeFiles/zhou.elf.dir/user/User/stm32f4xx_it.c.o: ../user/User/stm32f4xx_it.c 
   ../user/software/PID.h \
   ../user/camera/ov7670.h \
   ../user/camera/sccb.h \
-  ../user/software/camera.h
+  ../user/software/camera.h \
+  ../user/User/main.h
 
 CMakeFiles/zhou.elf.dir/user/User/task.c.o: ../user/User/task.c \
   ../user/User/main.h \
@@ -2458,7 +2460,8 @@ CMakeFiles/zhou.elf.dir/user/User/task.c.o: ../user/User/task.c \
   ../user/software/PID.h \
   ../user/camera/ov7670.h \
   ../user/camera/sccb.h \
-  ../user/software/camera.h
+  ../user/software/camera.h \
+  ../user/User/main.h
 
 CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.o: ../user/camera/main_bak.c \
   ../STM32_stdlib/Startup/stm32f4xx.h \

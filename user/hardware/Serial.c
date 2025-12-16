@@ -113,6 +113,8 @@ void Serial_SendByte(uint8_t Byte)//发送单个字节
 	//self
 	USART_SendData(TransUSART, Byte);
 	while(USART_GetFlagStatus(TransUSART, USART_FLAG_TXE) == RESET);
+	while(USART_GetFlagStatus(TransUSART, USART_FLAG_TC) == RESET);
+
 	
 //	//zhou!
 //	USART_SendData(USART6, Byte);

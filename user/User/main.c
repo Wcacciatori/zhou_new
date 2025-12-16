@@ -4,6 +4,7 @@
 #include "ov7670.h"
 #include "sccb.h"
 #include "task.h"
+#include <stdint.h>
 
 
 extern int16_t  AX, AY, AZ, GX, GY, GZ, MX, MZ, MY;
@@ -67,18 +68,19 @@ int main(void)
 		DELAY_Init(84);
 		SysTick_Init();
 		Serial_Init();
-		Receicer_Init();
-		GY86_Init();
-		Motor_Init();
+		//Receicer_Init();
+		//GY86_Init();
+		//Motor_Init();
 		Serial_Printf("ok");
-		//OV7670_Init();
+		OV7670_Init();
     // // 初始化LED GPIO
 	//  LED_Init();
 
-		// OV7670_Effects_Set();
-		// while (1) {
-		// 	camera_refresh();
-		// }
+		OV7670_Effects_Set();
+		camera_refresh();
+		while (1) {
+			
+		}
 
     // while(1)
     // {

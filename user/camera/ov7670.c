@@ -312,7 +312,7 @@ void OV7670_Window_Set(uint16_t sx, uint16_t sy, uint16_t width, uint16_t height
 	OV7670_Contrast(contrast);
 	OV7670_Special_Effects(effect);
 	//OV7670_Window_Set(184,10,320,240);//设置窗口  320*240 宽*高
-	OV7670_Window_Set(12,176,240,320);//设置窗口
+	OV7670_Window_Set(12,176,320,240);//设置窗口
  }
 
 void OV7670_WRST_Set(uint8_t state)
