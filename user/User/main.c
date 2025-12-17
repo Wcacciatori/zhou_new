@@ -11,6 +11,7 @@ extern int16_t  AX, AY, AZ, GX, GY, GZ, MX, MZ, MY;
 extern volatile float q0,q1,q2,q3;
 extern float q0Acc,q1Acc,q2Acc,q3Acc;//��ʼֵ����Ϊ1,0,0,0
 extern float q0gyro,q1gyro,q2gyro,q3gyro;//��ʼֵ����Ϊ1,0,0,0
+extern uint8_t ov_sta;               // OV7670 帧同步标志
 OS_ERR errr;
 float tmp2;
 void SysTick_Init(void){
@@ -68,24 +69,57 @@ int main(void)
 		DELAY_Init(84);
 		SysTick_Init();
 	
-		Serial_Init();      // 串口1：连上位机
-		WifiSerial_Init();  // 串口6：连 ESP8266
+		Serial_Init();      // 串口1：上位机调试
+		WifiSerial_Init();  // 串口6：ESP8266
+
+
+	Serial_Printf("=== WiFi Camera System Starting ===\r\n");
+	Serial_Printf("System initialized at 84MHz\r\n");
+	Serial_Printf("Debug Serial: USART1 (115200 baud)\r\n");
+	Serial_Printf("WiFi Serial: USART6 (4608000 baud)\r\n");
+	Serial_Printf("Target WiFi: %s\r\n", WIFI_CFG_SSID);
+	Serial_Printf("Target Host: %s:%d\r\n", WIFI_CFG_HOST, WIFI_CFG_PORT);
+
+	Serial_Printf("Starting WiFi connection...\r\n");
 	
-		Serial_Printf("Wifi serial self-test...\r\n");
+	/* 自动检测ESP8266波特率 */
+	Serial_Printf("Auto-detecting ESP8266 baudrate...\r\n");
+	if (WifiSerial_AutoDetectBaudrate()) {
+		Serial_Printf("SUCCESS: ESP8266 baudrate detected\r\n");
+	} else {
+		Serial_Printf("ERROR: Failed to detect ESP8266 baudrate, using default 115200\r\n");
+		WifiSerial_ReconfigBaudrate(115200);
+	}
 	
-		// 调用自检：串口6 发送 AT，ESP 回答经串口1 打到上位机
-		Wifi_Serial_SelfTest();
-	
-		// 下面这些先不要跑（防止干扰测试），等串口测试好了再恢复：
-		// OV7670_Init();
-		// OV7670_Effects_Set();
-		// camera_refresh();
-		// OSInit();
-		// ... 各种 OSTaskCreate ...
-		// OSStart();
-	
-		while (1) {
+	if (Wifi_Connect_AP_TCP(WIFI_CFG_SSID, WIFI_CFG_PWD, WIFI_CFG_HOST, WIFI_CFG_PORT) != 0) {
+		Serial_Printf("ERROR: WiFi connect failed, check SSID/PWD/host.\r\n");
+		while (1);
+	}
+	Serial_Printf("SUCCESS: WiFi connected, TCP to %s:%d\r\n", WIFI_CFG_HOST, WIFI_CFG_PORT);
+
+	Serial_Printf("Initializing OV7670 camera...\r\n");
+	if (OV7670_Init()) {
+		Serial_Printf("ERROR: OV7670 init failed\r\n");
+		while (1);
+	}
+	Serial_Printf("SUCCESS: OV7670 initialized\r\n");
+	OV7670_Effects_Set();
+	Serial_Printf("Camera effects set, ready for streaming\r\n");
+	Serial_Printf("=== System Ready - Starting Video Stream ===\r\n");
+
+	uint16_t frame_id = 0;
+	while (1) {
+		if (ov_sta) {
+			Serial_Printf("Frame %d: Starting transmission...\r\n", frame_id);
+			uint8_t result = camera_send_frame_over_wifi(frame_id);
+			if (result == 0) {
+				Serial_Printf("Frame %d: Transmission OK\r\n", frame_id);
+				frame_id++;
+			} else {
+				Serial_Printf("Frame %d: Transmission failed, error=%d\r\n", frame_id, result);
+			}
 		}
+	}
 
     // while(1)
     // {
