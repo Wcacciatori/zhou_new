@@ -1,19 +1,15 @@
 {
   "tasks": [
     {
-      "label": "Build Project",
+      "label": "Flash with ST-Link",
       "type": "shell",
-      "command": "cmake",
+      "command": "wsl",
       "args": [
-        "--build",
-        "build",
-        "--config",
-        "Debug"
+        "bash",
+        "-lc",
+        "cd /home/wjy/uestc/grade3/zhou && cmake --build build --target stlink_flash"
       ],
-      "group": {
-        "kind": "build",
-        // "isDefault": true
-      },
+      "group": "build",
       "presentation": {
         "echo": true,
         "reveal": "always",

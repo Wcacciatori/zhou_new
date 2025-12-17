@@ -4,9 +4,19 @@
 uint16_t Serial_RxData;
 uint8_t Serial_RxFlag;
 
+/* =========================
+ *  WiFi 串口中断接收缓冲
+ * ========================= */
+#define WIFI_RX_BUF_SIZE 256
+static volatile uint8_t  wifi_rx_buf[WIFI_RX_BUF_SIZE];
+static volatile uint16_t wifi_rx_head = 0;
+static volatile uint16_t wifi_rx_tail = 0;
+static volatile uint8_t  wifi_rx_overflow = 0;
+
 extern	OS_EVENT *Sem_Task_UR;
 extern	OS_ERR err;
 
+/* 默认串口仍使用 USART1，保留给调试/蓝牙等 */
 #define TransUSART USART1
 
 //void Serial_Init()//串口初始化--zhou!备用
@@ -58,67 +68,101 @@ extern	OS_ERR err;
 //	USART_Cmd(USART6, ENABLE);
 //}
 
-void Serial_Init()//串口初始化--BT
+/* 串口1 初始化：保持原有功能（调试/蓝牙） */
+void Serial_Init(void)
 {
-	
 	RCC_APB2PeriphClockCmd(RCC_APB2Periph_USART1, ENABLE);
 	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOA, ENABLE);
 	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOB, ENABLE);
 
-//PA10-接受  PA9-发送
+	// PA10: RX, PA9: TX
 	GPIO_PinAFConfig(GPIOA, GPIO_PinSource10, GPIO_AF_USART1);
-	GPIO_PinAFConfig(GPIOA, GPIO_PinSource9, GPIO_AF_USART1);
+	GPIO_PinAFConfig(GPIOA, GPIO_PinSource9,  GPIO_AF_USART1);
 
-	
 	GPIO_InitTypeDef GPIO_InitStructure;
-	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF;
+	GPIO_InitStructure.GPIO_Mode  = GPIO_Mode_AF;
 	GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_9;
-	GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP;
+	GPIO_InitStructure.GPIO_Pin   = GPIO_Pin_9;
+	GPIO_InitStructure.GPIO_PuPd  = GPIO_PuPd_UP;
 	GPIO_InitStructure.GPIO_Speed = GPIO_High_Speed;
 	GPIO_Init(GPIOA , &GPIO_InitStructure);
-	
-	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF;
-	GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;
+
 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_10;
-	GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP;
-	GPIO_InitStructure.GPIO_Speed = GPIO_High_Speed;
 	GPIO_Init(GPIOA , &GPIO_InitStructure);
-	
+
 	USART_InitTypeDef USART_InitStructure;
-	USART_InitStructure.USART_BaudRate = 115200;
+	USART_InitStructure.USART_BaudRate            = 115200;
 	USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None;
-	USART_InitStructure.USART_Mode = USART_Mode_Tx | USART_Mode_Rx;
-	USART_InitStructure.USART_Parity = USART_Parity_No;
-	USART_InitStructure.USART_StopBits = USART_StopBits_1;
-	USART_InitStructure.USART_WordLength = USART_WordLength_8b;
+	USART_InitStructure.USART_Mode                = USART_Mode_Tx | USART_Mode_Rx;
+	USART_InitStructure.USART_Parity              = USART_Parity_No;
+	USART_InitStructure.USART_StopBits            = USART_StopBits_1;
+	USART_InitStructure.USART_WordLength          = USART_WordLength_8b;
 	USART_Init(USART1, &USART_InitStructure);
-	
-	USART_ITConfig (USART1, USART_IT_RXNE, ENABLE);
-	
+
+	USART_ITConfig(USART1, USART_IT_RXNE, ENABLE);
+
 	NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2);
-	
+
 	NVIC_InitTypeDef NVIC_InitStructure;
 	NVIC_InitStructure.NVIC_IRQChannel = USART1_IRQn;
 	NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;
 	NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority = 1;
 	NVIC_InitStructure.NVIC_IRQChannelSubPriority = 1;
 	NVIC_Init(&NVIC_InitStructure);
-	
+
 	USART_Cmd(USART1, ENABLE);
+}
+
+/* 串口6 初始化：专门给 WiFi 模块 (PA11 RX, PA12 TX) 使用 */
+void WifiSerial_Init(void)
+{
+	GPIO_InitTypeDef  GPIO_InitStructure;
+	USART_InitTypeDef USART_InitStructure;
+	NVIC_InitTypeDef  NVIC_InitStructure;
+
+	RCC_APB2PeriphClockCmd(RCC_APB2Periph_USART6, ENABLE);
+	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOA, ENABLE);
+
+	// PA11: RX, PA12: TX
+	GPIO_PinAFConfig(GPIOA, GPIO_PinSource11, GPIO_AF_USART6);
+	GPIO_PinAFConfig(GPIOA, GPIO_PinSource12, GPIO_AF_USART6);
+
+	GPIO_InitStructure.GPIO_Mode  = GPIO_Mode_AF;
+	GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;
+	GPIO_InitStructure.GPIO_Pin   = GPIO_Pin_11;
+	GPIO_InitStructure.GPIO_PuPd  = GPIO_PuPd_UP;
+	GPIO_InitStructure.GPIO_Speed = GPIO_High_Speed;
+	GPIO_Init(GPIOA, &GPIO_InitStructure);
+
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_12;
+	GPIO_Init(GPIOA, &GPIO_InitStructure);
+
+	USART_InitStructure.USART_BaudRate            = 115200;
+	USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None;
+	USART_InitStructure.USART_Mode                = USART_Mode_Tx | USART_Mode_Rx;
+	USART_InitStructure.USART_Parity              = USART_Parity_No;
+	USART_InitStructure.USART_StopBits            = USART_StopBits_1;
+	USART_InitStructure.USART_WordLength          = USART_WordLength_8b;
+	USART_Init(USART6, &USART_InitStructure);
+
+	USART_ITConfig(USART6, USART_IT_RXNE, ENABLE);
+
+	NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2);
+	NVIC_InitStructure.NVIC_IRQChannel = USART6_IRQn;
+	NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;
+	NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority = 1;
+	NVIC_InitStructure.NVIC_IRQChannelSubPriority = 1;
+	NVIC_Init(&NVIC_InitStructure);
+
+	USART_Cmd(USART6, ENABLE);
 }
 	
 void Serial_SendByte(uint8_t Byte)//发送单个字节
 {
-	//self
+	// 默认通过串口1发送
 	USART_SendData(TransUSART, Byte);
 	while(USART_GetFlagStatus(TransUSART, USART_FLAG_TXE) == RESET);
 	while(USART_GetFlagStatus(TransUSART, USART_FLAG_TC) == RESET);
-
-	
-//	//zhou!
-//	USART_SendData(USART6, Byte);
-//	while(USART_GetFlagStatus(USART6, USART_FLAG_TXE) == RESET);
 }
 
 void Serial_SendArray(uint8_t *Array, uint16_t Length)//发送数组
@@ -200,24 +244,91 @@ uint8_t Serial_GetRxData(void)//获取数据
 	return Serial_RxData;
 }
 
-void USART1_IRQHandler(void)
+/* =========================
+ *  WiFi 串口中断接收 API
+ * ========================= */
+
+/* 环形缓冲：可读字节数 */
+uint16_t WifiSerial_Available(void)
 {
-	if (USART_GetITStatus(USART1, USART_IT_RXNE) == SET)//判断是否接收到数据
+	if (wifi_rx_head >= wifi_rx_tail)
 	{
-		Serial_RxData = USART_ReceiveData(USART1);//读取接收到的数据
-		//Serial_GetRxFlag();//设置接受标志位，表示是否接到数据。
-		//OSSemPost(Sem_Task_UR);
-		USART_ClearITPendingBit(USART1, USART_IT_RXNE);//清除接收中断标志位
+		return wifi_rx_head - wifi_rx_tail;
+	}
+	return WIFI_RX_BUF_SIZE - (wifi_rx_tail - wifi_rx_head);
+}
+
+/* 读取 1 字节；有数据返回1并写入 *data，无数据返回0 */
+uint8_t WifiSerial_ReadByte(uint8_t *data)
+{
+	if (WifiSerial_Available() == 0)
+	{
+		return 0;
 	}
 
+	*data = wifi_rx_buf[wifi_rx_tail];
+	wifi_rx_tail = (wifi_rx_tail + 1) % WIFI_RX_BUF_SIZE;
+	return 1;
+}
+
+/* 读取一行（以 \n 或 \r 结束），返回长度；未读到行则返回0 */
+uint16_t WifiSerial_ReadLine(uint8_t *buf, uint16_t max_len)
+{
+	uint16_t count = 0;
+	uint8_t ch;
+
+	while (count < max_len - 1 && WifiSerial_ReadByte(&ch))
+	{
+		buf[count++] = ch;
+		if (ch == '\n' || ch == '\r')
+		{
+			break;
+		}
+	}
+
+	if (count == 0)
+	{
+		return 0;
+	}
+
+	buf[count] = '\0';
+	return count;
+}
+
+/* 串口1 中断服务函数：保持原有接收行为 */
+void USART1_IRQHandler(void)
+{
+	if (USART_GetITStatus(USART1, USART_IT_RXNE) == SET)	// 判断是否接收到数据
+	{
+		Serial_RxData = USART_ReceiveData(USART1);		// 读取接收到的数据
+		Serial_RxFlag = 1;
+		//Serial_GetRxFlag();							// 设置接收标志位（如需）
+		//OSSemPost(Sem_Task_UR);						// 若有任务同步可在此恢复
+		USART_ClearITPendingBit(USART1, USART_IT_RXNE);	// 清除接收中断标志位
+	}
 }
 
 void USART6_IRQHandler(void)
 {
 	if (USART_GetITStatus(USART6, USART_IT_RXNE) == SET)//判断是否接收到数据
 	{
-		Serial_RxData = USART_ReceiveData(USART6);//读取接收到的数据
-		//Serial_GetRxFlag();//设置接受标志位，表示是否接到数据。
+		uint8_t data = USART_ReceiveData(USART6);//读取接收到的数据
+
+		/* 写入环形缓冲 */
+		uint16_t next_head = (wifi_rx_head + 1) % WIFI_RX_BUF_SIZE;
+		if (next_head != wifi_rx_tail)	// 缓冲未满
+		{
+			wifi_rx_buf[wifi_rx_head] = data;
+			wifi_rx_head = next_head;
+		}
+		else
+		{
+			wifi_rx_overflow = 1; // 溢出标记
+		}
+
+		/* 若仍使用旧接口，可复用全局数据与标志 */
+		Serial_RxData = data;
+		Serial_RxFlag = 1;
 
 		USART_ClearITPendingBit(USART6, USART_IT_RXNE);//清除接收中断标志位
 	}
@@ -245,5 +356,83 @@ void compute_check(uint8_t *sumcheck, uint8_t *addcheck, uint8_t data_buf[19]){
 	{
 	*sumcheck += data_buf[i]; //从帧头开始，对每一字节进行求和，直到DATA区结束
 	*addcheck += *sumcheck; //每一字节的求和操作，进行一次sumcheck的累加
+	}
+}
+
+/* =========================
+ *  WiFi 串口(USART6) 发送接口
+ * ========================= */
+
+void WifiSerial_SendByte(uint8_t Byte)
+{
+	USART_SendData(USART6, Byte);
+	while (USART_GetFlagStatus(USART6, USART_FLAG_TXE) == RESET);
+	while (USART_GetFlagStatus(USART6, USART_FLAG_TC) == RESET);
+}
+
+void WifiSerial_SendArray(uint8_t *Array, uint16_t Length)
+{
+	for (uint16_t i = 0; i < Length; i++)
+	{
+		WifiSerial_SendByte(Array[i]);
+	}
+}
+
+void WifiSerial_SendString(char *String)
+{
+	for (uint16_t i = 0; String[i] != '\0'; i++)
+	{
+		WifiSerial_SendByte((uint8_t)String[i]);
+	}
+}
+
+void WifiSerial_Printf(char *format, ...)
+{
+	char String[128];
+	va_list arg;
+	va_start(arg, format);
+	vsprintf(String, format, arg);
+	va_end(arg);
+	WifiSerial_SendString(String);
+}
+
+/*
+ * WiFi 串口自检：
+ *  - 通过 USART6 发送 "AT\r\n" 给 ESP8266
+ *  - 把 ESP8266 返回的数据从串口1(USART1) 打印到上位机
+ * 使用方法：在 main 里初始化 Serial_Init() 和 WifiSerial_Init() 之后调用本函数。
+ */
+void Wifi_Serial_SelfTest(void)
+{
+	// 行缓冲收满或遇到换行后再一次性打印，避免零碎字符插入提示语
+	uint8_t line_buf[128];
+	uint16_t idx = 0;
+
+	delay_ms(2000);
+	Serial_Printf("Wifi serial self-test...\r\n");
+	WifiSerial_Printf("AT\r\n");
+
+	while (1) {
+		uint8_t ch;
+		if (WifiSerial_ReadByte(&ch)) {
+
+			// 换行或回车时输出已收集的一行
+			if (ch == '\r' || ch == '\n') {
+				if (idx > 0) {
+					line_buf[idx] = '\0';
+					Serial_Printf("%s\r\n", line_buf);
+					idx = 0;
+				}
+			} else {
+				// 普通字符：追加到行缓冲，溢出则截断并立即输出
+				if (idx < sizeof(line_buf) - 1) {
+					line_buf[idx++] = ch;
+				} else {
+					line_buf[idx] = '\0';
+					Serial_Printf("%s\r\n", line_buf);
+					idx = 0;
+				}
+			}
+		}
 	}
 }

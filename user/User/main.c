@@ -67,19 +67,24 @@ int main(void)
 		//调试需要加usb权限sudo chmod 666 /dev/bus/usb/001/002
 		DELAY_Init(84);
 		SysTick_Init();
-		Serial_Init();
-		//Receicer_Init();
-		//GY86_Init();
-		//Motor_Init();
-		Serial_Printf("ok");
-		OV7670_Init();
-    // // 初始化LED GPIO
-	//  LED_Init();
-
-		OV7670_Effects_Set();
-		camera_refresh();
+	
+		Serial_Init();      // 串口1：连上位机
+		WifiSerial_Init();  // 串口6：连 ESP8266
+	
+		Serial_Printf("Wifi serial self-test...\r\n");
+	
+		// 调用自检：串口6 发送 AT，ESP 回答经串口1 打到上位机
+		Wifi_Serial_SelfTest();
+	
+		// 下面这些先不要跑（防止干扰测试），等串口测试好了再恢复：
+		// OV7670_Init();
+		// OV7670_Effects_Set();
+		// camera_refresh();
+		// OSInit();
+		// ... 各种 OSTaskCreate ...
+		// OSStart();
+	
 		while (1) {
-			
 		}
 
     // while(1)
