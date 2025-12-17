@@ -51,11 +51,12 @@ uint8_t OV7670_Init(void)
  	GPIO_Init(GPIOB, &GPIO_InitStructure);
  	GPIO_SetBits(GPIOB,GPIO_Pin_2);
 	
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_11;				 // PA11 - RCK
+
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_3;				 // PB3 - RCK
  	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_OUT; 		
 	GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;
- 	GPIO_Init(GPIOA, &GPIO_InitStructure);
- 	GPIO_SetBits(GPIOA,GPIO_Pin_11);	
+ 	GPIO_Init(GPIOB, &GPIO_InitStructure);
+ 	GPIO_SetBits(GPIOB,GPIO_Pin_3);	
 	
     GPIO_InitStructure.GPIO_Pin = GPIO_Pin_0 | GPIO_Pin_1 | GPIO_Pin_2 | GPIO_Pin_3 |
                                   GPIO_Pin_4 | GPIO_Pin_5 | GPIO_Pin_6 | GPIO_Pin_7;
@@ -279,7 +280,7 @@ void OV7670_Window_Set(uint16_t sx, uint16_t sy, uint16_t width, uint16_t height
 {
     uint16_t endx;
     uint16_t endy;
-    u8 temp;
+    uint8_t temp;
     
     endx = sx + width * 2;   // V*2
     endy = sy + height * 2;
@@ -331,12 +332,13 @@ void OV7670_WREN_Set(uint8_t state)
         GPIO_ResetBits(GPIOB, GPIO_Pin_2);
 }
 
+
 void OV7670_RCK_Set(uint8_t state)
 {
     if(state)
-        GPIO_SetBits(GPIOA, GPIO_Pin_11);
+        GPIO_SetBits(GPIOB, GPIO_Pin_3);
     else
-        GPIO_ResetBits(GPIOA, GPIO_Pin_11);
+        GPIO_ResetBits(GPIOB, GPIO_Pin_3);
 }
 
 void OV7670_RRST_Set(uint8_t state)
