@@ -1,6 +1,7 @@
 #ifndef __COMMON_H__
 #define __COMMON_H__	 
 #include "sys.h"
+#include "main.h"
 #include "usart.h"		
 #include "delay.h"	
 #include "led.h"   	 
@@ -14,15 +15,15 @@
 #include "usart3.h" 
 #include "ff.h"
 /////////////////////////////////////////////////////////////////////////////////////////////////////////// 
-//±¾³ÌÐòÖ»¹©Ñ§Ï°Ê¹ÓÃ£¬Î´¾­×÷ÕßÐí¿É£¬²»µÃÓÃÓÚÆäËüÈÎºÎÓÃÍ¾
-//ALIENTEK STM32¿ª·¢°å
-//ATK-ESP8266 WIFIÄ£¿é ¹«ÓÃÇý¶¯´úÂë	   
-//ÕýµãÔ­×Ó@ALIENTEK
-//¼¼ÊõÂÛÌ³:www.openedv.com
-//ÐÞ¸ÄÈÕÆÚ:2014/4/3
-//°æ±¾£ºV1.0
-//°æÈ¨ËùÓÐ£¬µÁ°æ±Ø¾¿¡£
-//Copyright(C) ¹ãÖÝÊÐÐÇÒíµç×Ó¿Æ¼¼ÓÐÏÞ¹«Ë¾ 2009-2019
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö»ï¿½ï¿½Ñ§Ï°Ê¹ï¿½Ã£ï¿½Î´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îºï¿½ï¿½ï¿½Í¾
+//ALIENTEK STM32ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//ATK-ESP8266 WIFIÄ£ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½	   
+//ï¿½ï¿½ï¿½ï¿½Ô­ï¿½ï¿½@ALIENTEK
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ì³:www.openedv.com
+//ï¿½Þ¸ï¿½ï¿½ï¿½ï¿½ï¿½:2014/4/3
+//ï¿½æ±¾ï¿½ï¿½V1.0
+//ï¿½ï¿½È¨ï¿½ï¿½ï¿½Ð£ï¿½ï¿½ï¿½ï¿½ï¿½Ø¾ï¿½ï¿½ï¿½
+//Copyright(C) ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¿Æ¼ï¿½ï¿½ï¿½ï¿½Þ¹ï¿½Ë¾ 2009-2019
 //All rights reserved									  
 /////////////////////////////////////////////////////////////////////////////////////////////////////////// 
 	
@@ -53,20 +54,20 @@ void atk_8266_test(void);
 
 
 
-u8 atk_8266_apsta_test(void);	//WIFI AP+STAÄ£Ê½²âÊÔ
-u8 atk_8266_wifista_test(void);	//WIFI STA²âÊÔ
-u8 atk_8266_wifiap_test(void);	//WIFI AP²âÊÔ
+u8 atk_8266_apsta_test(void);	//WIFI AP+STAÄ£Ê½ï¿½ï¿½ï¿½ï¿½
+u8 atk_8266_wifista_test(void);	//WIFI STAï¿½ï¿½ï¿½ï¿½
+u8 atk_8266_wifiap_test(void);	//WIFI APï¿½ï¿½ï¿½ï¿½
 
-//ÓÃ»§ÅäÖÃ²ÎÊý
-extern const u8* portnum;			//Á¬½Ó¶Ë¿Ú
+//ï¿½Ã»ï¿½ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½
+extern const u8* portnum;			//ï¿½ï¿½ï¿½Ó¶Ë¿ï¿½
  
 extern const u8* wifista_ssid;		//WIFI STA SSID
-extern const u8* wifista_encryption;//WIFI STA ¼ÓÃÜ·½Ê½
-extern const u8* wifista_password; 	//WIFI STA ÃÜÂë
+extern const u8* wifista_encryption;//WIFI STA ï¿½ï¿½ï¿½Ü·ï¿½Ê½
+extern const u8* wifista_password; 	//WIFI STA ï¿½ï¿½ï¿½ï¿½
 
 extern const u8* wifiap_ssid;		//WIFI AP SSID
-extern const u8* wifiap_encryption;	//WIFI AP ¼ÓÃÜ·½Ê½
-extern const u8* wifiap_password; 	//WIFI AP ÃÜÂë
+extern const u8* wifiap_encryption;	//WIFI AP ï¿½ï¿½ï¿½Ü·ï¿½Ê½
+extern const u8* wifiap_password; 	//WIFI AP ï¿½ï¿½ï¿½ï¿½
 
 extern u8* kbd_fn_tbl[2];
 extern const u8* ATK_ESP8266_CWMODE_TBL[3];

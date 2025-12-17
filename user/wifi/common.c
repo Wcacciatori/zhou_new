@@ -1,92 +1,80 @@
 #include "common.h"
-/////////////////////////////////////////////////////////////////////////////////////////////////////////// 
-//������ֻ��ѧϰʹ�ã�δ���������ɣ��������������κ���;
-//ALIENTEK STM32������
-//ATK-ESP8266 WIFIģ�� ������������	   
-//����ԭ��@ALIENTEK
-//������̳:www.openedv.com
-//�޸�����:2014/4/3
-//�汾��V1.0
-//��Ȩ���У�����ؾ���
-//Copyright(C) �������������ӿƼ����޹�˾ 2009-2019
-//All rights reserved									  
-/////////////////////////////////////////////////////////////////////////////////////////////////////////// 
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////// 
-//�û�������
+//用户配置区
 
-//���Ӷ˿ں�:8086,�������޸�Ϊ�����˿�.
-const u8* portnum="8086";		 
+//连接端口号:8086,可自行修改为其他端口.
+const uint8_t* portnum="8086";		 
 
-//WIFI STAģʽ,����Ҫȥ���ӵ�·�������߲���,��������Լ���·��������,�����޸�.
-const u8* wifista_ssid="ALIENTEK";			//·����SSID��
-const u8* wifista_encryption="wpawpa2_aes";	//wpa/wpa2 aes���ܷ�ʽ
-const u8* wifista_password="15902020353"; 	//��������
+//WIFI STA模式,设置要去连接的路由器无线参数,请根据你自己的路由器设置,自行修改.
+const uint8_t* wifista_ssid="ALIENTEK";			//路由器SSID号
+const uint8_t* wifista_encryption="wpawpa2_aes";	//wpa/wpa2 aes加密方式
+const uint8_t* wifista_password="15902020353"; 	//连接密码
 
-//WIFI APģʽ,ģ���������߲���,�������޸�.
-const u8* wifiap_ssid="ATK-ESP8266";			//����SSID��
-const u8* wifiap_encryption="wpawpa2_aes";	//wpa/wpa2 aes���ܷ�ʽ
-const u8* wifiap_password="12345678"; 		//�������� 
+//WIFI AP模式,模块对外的无线参数,可自行修改.
+const uint8_t* wifiap_ssid="ATK-ESP8266";			//对外SSID号
+const uint8_t* wifiap_encryption="wpawpa2_aes";	//wpa/wpa2 aes加密方式
+const uint8_t* wifiap_password="12345678"; 		//连接密码
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////// 
-//4������ģʽ
-const u8 *ATK_ESP8266_CWMODE_TBL[3]={"STAģʽ ","APģʽ ","AP&STAģʽ "};	//ATK-ESP8266,3������ģʽ,Ĭ��Ϊ·����(ROUTER)ģʽ 
-//4�ֹ���ģʽ
-const u8 *ATK_ESP8266_WORKMODE_TBL[3]={"TCP������","TCP�ͻ���"," UDP ģʽ"};	//ATK-ESP8266,4�ֹ���ģʽ
-//5�ּ��ܷ�ʽ
-const u8 *ATK_ESP8266_ECN_TBL[5]={"OPEN","WEP","WPA_PSK","WPA2_PSK","WPA_WAP2_PSK"};
-/////////////////////////////////////////////////////////////////////////////////////////////////////////// 
+//4个网络模式
+const uint8_t *ATK_ESP8266_CWMODE_TBL[3]={"STA模式 ","AP模式 ","AP&STA模式 "}; //ATK-ESP8266,3种网络模式
+//4种工作模式
+const uint8_t *ATK_ESP8266_WORKMODE_TBL[3]={"TCP服务器","TCP客户端"," UDP 模式"}; //ATK-ESP8266,4种工作模式
+//5种加密方式
+const uint8_t *ATK_ESP8266_ECN_TBL[5]={"OPEN","WEP","WPA_PSK","WPA2_PSK","WPA_WAP2_PSK"};
+/////////////////////////////////////////////////////////////////////////////////////////////////////// 
 
-//usmart֧�ֲ���
-//���յ���ATָ��Ӧ�����ݷ��ظ����Դ���
-//mode:0,������USART3_RX_STA;
-//     1,����USART3_RX_STA;
-void atk_8266_at_response(u8 mode)
+//usmart支持部分
+//将收到的AT指令应答数据返回给电脑串口
+//mode:0,不清零USART3_RX_STA;
+//    1,清零USART3_RX_STA;
+void atk_8266_at_response(uint8_t mode)
 {
-	if(USART3_RX_STA&0X8000)		//���յ�һ��������
+	if(USART3_RX_STA&0X8000)		//接收到一次数据了
 	{ 
-		USART3_RX_BUF[USART3_RX_STA&0X7FFF]=0;//���ӽ�����
-		printf("%s",USART3_RX_BUF);	//���͵�����
+		USART3_RX_BUF[USART3_RX_STA&0X7FFF]=0;//添加结束符
+		printf("%s",USART3_RX_BUF);	//发送到串口
 		if(mode)USART3_RX_STA=0;
 	} 
 }
-//ATK-ESP8266���������,�����յ���Ӧ��
-//str:�ڴ���Ӧ����
-//����ֵ:0,û�еõ��ڴ���Ӧ����
-//    ����,�ڴ�Ӧ������λ��(str��λ��)
-u8* atk_8266_check_cmd(u8 *str)
+//ATK-ESP8266发送命令后,检测接收到的应答
+//str:期待的应答结果
+//返回值:0,没有得到期待的应答结果
+//       其他,期待应答结果的位置(str的位置)
+uint8_t* atk_8266_check_cmd(uint8_t *str)
 {
 	
 	char *strx=0;
-	if(USART3_RX_STA&0X8000)		//���յ�һ��������
+	if(USART3_RX_STA&0X8000)		//接收到一次数据了
 	{ 
-		USART3_RX_BUF[USART3_RX_STA&0X7FFF]=0;//���ӽ�����
+		USART3_RX_BUF[USART3_RX_STA&0X7FFF]=0;//添加结束符
 		strx=strstr((const char*)USART3_RX_BUF,(const char*)str);
 	} 
-	return (u8*)strx;
+	return (uint8_t*)strx;
 }
-//��ATK-ESP8266��������
-//cmd:���͵������ַ���
-//ack:�ڴ���Ӧ����,���Ϊ��,���ʾ����Ҫ�ȴ�Ӧ��
-//waittime:�ȴ�ʱ��(��λ:10ms)
-//����ֵ:0,���ͳɹ�(�õ����ڴ���Ӧ����)
-//       1,����ʧ��
-u8 atk_8266_send_cmd(u8 *cmd,u8 *ack,u16 waittime)
+//向ATK-ESP8266发送命令
+//cmd:发送的命令字符串
+//ack:期待的应答结果,如果为空,则表示不需要等待应答
+//waittime:等待时间(单位:10ms)
+//返回值:0,发送成功(得到了期待的应答结果)
+//       1,发送失败
+uint8_t atk_8266_send_cmd(uint8_t *cmd,uint8_t *ack,u16 waittime)
 {
-	u8 res=0; 
+	uint8_t res=0; 
 	USART3_RX_STA=0;
-	u3_printf("%s\r\n",cmd);	//��������
-	if(ack&&waittime)		//��Ҫ�ȴ�Ӧ��
+	u3_printf("%s\r\n",cmd);	//发送命令
+	if(ack&&waittime)		//需要等待应答
 	{
-		while(--waittime)	//�ȴ�����ʱ
+		while(--waittime)	 //等待倒计时
 		{
 			delay_ms(10);
-			if(USART3_RX_STA&0X8000)//���յ��ڴ���Ӧ����
+			if(USART3_RX_STA&0X8000)//接收到期待的应答结果
 			{
 				if(atk_8266_check_cmd(ack))
 				{
-					printf("ack:%s\r\n",(u8*)ack);
-					break;//�õ���Ч���� 
+					printf("ack:%s\r\n",(uint8_t*)ack);
+					break;//得到有效数据
 				}
 					USART3_RX_STA=0;
 			} 
@@ -95,24 +83,24 @@ u8 atk_8266_send_cmd(u8 *cmd,u8 *ack,u16 waittime)
 	}
 	return res;
 } 
-//��ATK-ESP8266����ָ������
-//data:���͵�����(����Ҫ���ӻس���)
-//ack:�ڴ���Ӧ����,���Ϊ��,���ʾ����Ҫ�ȴ�Ӧ��
-//waittime:�ȴ�ʱ��(��λ:10ms)
-//����ֵ:0,���ͳɹ�(�õ����ڴ���Ӧ����)luojian
-u8 atk_8266_send_data(u8 *data,u8 *ack,u16 waittime)
+//向ATK-ESP8266发送指定数据
+//data:发送的数据(不需要添加回车了)
+//ack:期待的应答结果,如果为空,则表示不需要等待应答
+//waittime:等待时间(单位:10ms)
+//返回值:0,发送成功(得到了期待的应答结果)luojian
+uint8_t atk_8266_send_data(uint8_t *data,uint8_t *ack,u16 waittime)
 {
-	u8 res=0; 
+	uint8_t res=0; 
 	USART3_RX_STA=0;
-	u3_printf("%s",data);	//��������
-	if(ack&&waittime)		//��Ҫ�ȴ�Ӧ��
+	u3_printf("%s",data);	//发送命令
+	if(ack&&waittime)		//需要等待应答
 	{
-		while(--waittime)	//�ȴ�����ʱ
+		while(--waittime)	//等待倒计时
 		{
 			delay_ms(10);
-			if(USART3_RX_STA&0X8000)//���յ��ڴ���Ӧ����
+			if(USART3_RX_STA&0X8000)//接收到期待的应答结果
 			{
-				if(atk_8266_check_cmd(ack))break;//�õ���Ч���� 
+				if(atk_8266_check_cmd(ack))break;//得到有效数据 
 				USART3_RX_STA=0;
 			} 
 		}
@@ -120,28 +108,28 @@ u8 atk_8266_send_data(u8 *data,u8 *ack,u16 waittime)
 	}
 	return res;
 }
-//ATK-ESP8266�˳�͸��ģʽ
-//����ֵ:0,�˳��ɹ�;
-//       1,�˳�ʧ��
-u8 atk_8266_quit_trans(void)
+//ATK-ESP8266退出透传模式
+//返回值:0,退出成功;
+//       1,退出失败
+uint8_t atk_8266_quit_trans(void)
 {
-	while((USART3->SR&0X40)==0);	//�ȴ����Ϳ�
+	while((USART3->SR&0X40)==0);	//等待发送空
 	USART3->DR='+';      
-	delay_ms(15);					//���ڴ�����֡ʱ��(10ms)
-	while((USART3->SR&0X40)==0);	//�ȴ����Ϳ�
+	delay_ms(15);					//大于串口组帧时间(10ms)
+	while((USART3->SR&0X40)==0);	//等待发送空
 	USART3->DR='+';      
-	delay_ms(15);					//���ڴ�����֡ʱ��(10ms)
-	while((USART3->SR&0X40)==0);	//�ȴ����Ϳ�
+	delay_ms(15);					//大于串口组帧时间(10ms)
+	while((USART3->SR&0X40)==0);	//等待发送空
 	USART3->DR='+';      
-	delay_ms(500);					//�ȴ�500ms
-	return atk_8266_send_cmd("AT","OK",20);//�˳�͸���ж�.
+	delay_ms(500);					//等待500ms
+	return atk_8266_send_cmd("AT","OK",20);//退出透传判断.
 }
-//��ȡATK-ESP8266ģ���AP+STA����״̬
-//����ֵ:0��δ����;1,���ӳɹ�
-u8 atk_8266_apsta_check(void)
+//获取ATK-ESP8266模块的AP+STA连接状态
+//返回值:0,未连接;1,连接成功
+uint8_t atk_8266_apsta_check(void)
 {
-	if(atk_8266_quit_trans())return 0;			//�˳�͸�� 
-	atk_8266_send_cmd("AT+CIPSTATUS",":",50);	//����AT+CIPSTATUSָ��,��ѯ����״̬
+	if(atk_8266_quit_trans())return 0;			//退出透传
+	atk_8266_send_cmd("AT+CIPSTATUS",":",50);	 //发送AT+CIPSTATUS指令,查询连接状态
 	if(atk_8266_check_cmd("+CIPSTATUS:0")&&
 		 atk_8266_check_cmd("+CIPSTATUS:1")&&
 		 atk_8266_check_cmd("+CIPSTATUS:2")&&
@@ -149,23 +137,22 @@ u8 atk_8266_apsta_check(void)
 		return 0;
 	else return 1;
 }
-//��ȡATK-ESP8266ģ�������״̬
-//����ֵ:0,δ����;1,���ӳɹ�.
-u8 atk_8266_consta_check(void)
+//获取ATK-ESP8266模块的连接状态
+//返回值:0,未连接;1,连接成功.uint8_t atk_8266_consta_check(void)
 {
-	u8 *p;
-	u8 res;
-	if(atk_8266_quit_trans())return 0;			//�˳�͸�� 
-	atk_8266_send_cmd("AT+CIPSTATUS",":",50);	//����AT+CIPSTATUSָ��,��ѯ����״̬
+	uint8_t *p;
+	uint8_t res;
+	if(atk_8266_quit_trans())return 0;			//退出透传
+	atk_8266_send_cmd("AT+CIPSTATUS",":",50);	//发送AT+CIPSTATUS指令,查询连接状态
 	p=atk_8266_check_cmd("+CIPSTATUS:"); 
-	res=*p;									//�õ�����״̬	
+	res=*p;									//得到连接状态
 	return res;
 }
-//�������
-const u8* kbd_tbl[13]={"1","2","3","4","5","6","7","8","9",".","0","#","DEL"}; 
-u8* kbd_fn_tbl[2];
-//���ؼ��̽��棨�ߴ�Ϊ240*140��
-//x,y:������ʼ���꣨320*240�ֱ��ʵ�ʱ��x����Ϊ0��
+//键盘码表
+const uint8_t* kbd_tbl[13]={"1","2","3","4","5","6","7","8","9",".","0","#","DEL"}; 
+uint8_t* kbd_fn_tbl[2];
+//加载键盘界面（尺寸为240*140）
+//x,y:界面起始坐标（320*240分辨率的时候，x必须为0）
 void atk_8266_load_keyboard(u16 x,u16 y)
 {
 	u16 i;
@@ -178,33 +165,33 @@ void atk_8266_load_keyboard(u16 x,u16 y)
 	POINT_COLOR=BLUE;
 	for(i=0;i<15;i++)
 	{
-		if(i<13)Show_Str_Mid(x+(i%3)*80,y+6+28*(i/3),(u8*)kbd_tbl[i],16,80);
+		if(i<13)Show_Str_Mid(x+(i%3)*80,y+6+28*(i/3),(uint8_t*)kbd_tbl[i],16,80);
 		else Show_Str_Mid(x+(i%3)*80,y+6+28*(i/3),kbd_fn_tbl[i-13],16,80); 
 	}  		 					   
 }
-//����״̬����
-//x,y:��������
-//key:��ֵ��0~8��
-//sta:״̬��0���ɿ���1�����£�
-void atk_8266_key_staset(u16 x,u16 y,u8 keyx,u8 sta)
+//按键状态设置
+//x,y:键盘坐标
+//key:键值（0~8）
+//sta:状态，0，松开；1，按下；
+void atk_8266_key_staset(u16 x,u16 y,uint8_t keyx,uint8_t sta)
 {		  
 	u16 i=keyx/3,j=keyx%3;
 	if(keyx>15)return;
 	if(sta)LCD_Fill(x+j*80+1,y+i*28+1,x+j*80+78,y+i*28+26,GREEN);
 	else LCD_Fill(x+j*80+1,y+i*28+1,x+j*80+78,y+i*28+26,WHITE); 
-	if(j&&(i>3))Show_Str_Mid(x+j*80,y+6+28*i,(u8*)kbd_fn_tbl[keyx-13],16,80);
-	else Show_Str_Mid(x+j*80,y+6+28*i,(u8*)kbd_tbl[keyx],16,80);		 		 
+	if(j&&(i>3))Show_Str_Mid(x+j*80,y+6+28*i,(uint8_t*)kbd_fn_tbl[keyx-13],16,80);
+	else Show_Str_Mid(x+j*80,y+6+28*i,(uint8_t*)kbd_tbl[keyx],16,80);		 		 
 }
-//�õ�������������
-//x,y:��������
-//����ֵ��������ֵ��1~15��Ч��0,��Ч��
-u8 atk_8266_get_keynum(u16 x,u16 y)
+//得到触摸屏的输入
+//x,y:键盘坐标
+//返回值：按键键值（1~15有效；0,无效）
+uint8_t atk_8266_get_keynum(u16 x,u16 y)
 {
 	u16 i,j;
-	static u8 key_x=0;//0,û���κΰ������£�1~15��1~15�Ű�������
-	u8 key=0;
+	static uint8_t key_x=0;//0,没有任何按键按下；1~15，1~15号按键按下
+	uint8_t key=0;
 	tp_dev.scan(0); 		 
-	if(tp_dev.sta&TP_PRES_DOWN)			//������������
+	if(tp_dev.sta&TP_PRES_DOWN)			 //触摸屏被按下
 	{	
 		for(i=0;i<5;i++)
 		{
@@ -235,220 +222,224 @@ u8 atk_8266_get_keynum(u16 x,u16 y)
 	} 
 	return key; 
 }
-//��ȡClient ip��ַ
-//ipbuf:ip��ַ���������
-void atk_8266_get_wanip(u8* ipbuf)
+//获取Client ip地址
+//ipbuf:ip地址输出缓存区
+void atk_8266_get_wanip(uint8_t* ipbuf)
 {
-	u8 *p,*p1;
-		if(atk_8266_send_cmd("AT+CIFSR","OK",50))//��ȡWAN IP��ַʧ��
+	uint8_t *p,*p1;
+		if(atk_8266_send_cmd("AT+CIFSR","OK",50))//获取WAN IP地址失败
 		{
 			ipbuf[0]=0;
 			return;
 		}		
 		p=atk_8266_check_cmd("\"");
-		p1=(u8*)strstr((const char*)(p+1),"\"");
+		p1=(uint8_t*)strstr((const char*)(p+1),"\"");
 		*p1=0;
 		sprintf((char*)ipbuf,"%s",p+1);	
 }
 
-//��ȡAP+STA ip��ַ����ָ��λ����ʾ
-//ipbuf:ip��ַ���������
-void atk_8266_get_ip(u8 x,u8 y)
+//获取AP+STA ip地址并在指定位置显示
+//ipbuf:ip地址输出缓存区
+void atk_8266_get_ip(uint8_t x,uint8_t y)
 {
-		u8 *p;
-		u8 *p1;
-		u8 *p2;
-		u8 *ipbuf;
-		u8 *buf;
-		p=mymalloc(SRAMIN,32);							//����32�ֽ��ڴ�
-		p1=mymalloc(SRAMIN,32);							//����32�ֽ��ڴ�
-		p2=mymalloc(SRAMIN,32);							//����32�ֽ��ڴ�
-	  ipbuf=mymalloc(SRAMIN,32);							//����32�ֽ��ڴ�
-		buf=mymalloc(SRAMIN,32);							//����32�ֽ��ڴ�
-		if(atk_8266_send_cmd("AT+CIFSR","OK",50))//��ȡWAN IP��ַʧ��
+		uint8_t *p;
+		uint8_t *p1;
+		uint8_t *p2;
+		uint8_t *ipbuf;
+		uint8_t *buf;
+		p=mymalloc(SRAMIN,32);							//申请32字节内存
+		p1=mymalloc(SRAMIN,32);							//申请32字节内存
+		p2=mymalloc(SRAMIN,32);							//申请32字节内存
+	  ipbuf=mymalloc(SRAMIN,32);							//申请32字节内存
+		buf=mymalloc(SRAMIN,32);							//申请32字节内存
+		if(atk_8266_send_cmd("AT+CIFSR","OK",50))//获取WAN IP地址失败
 		{ 
 			*ipbuf=0;
 		}
 		else
 		{		
 			p=atk_8266_check_cmd("APIP,\"");
-			p1=(u8*)strstr((const char*)(p+6),"\"");
+			p1=(uint8_t*)strstr((const char*)(p+6),"\"");
 			p2=p1;
 			*p1=0;
 			ipbuf=p+6;
-			sprintf((char*)buf,"AP IP:%s �˿�:%s",ipbuf,(u8*)portnum);
-			Show_Str(x,y,200,12,buf,12,0);				//��ʾAPģʽ��IP��ַ�Ͷ˿�
-			p=(u8*)strstr((const char*)(p2+1),"STAIP,\"");
-			p1=(u8*)strstr((const char*)(p+7),"\"");
+			sprintf((char*)buf,"AP IP:%s �˿�:%s",ipbuf,(uint8_t*)portnum);
+			Show_Str(x,y,200,12,buf,12,0);				 //显示AP模式的IP地址和端口
+			p=(uint8_t*)strstr((const char*)(p2+1),"STAIP,\"");
+			p1=(uint8_t*)strstr((const char*)(p+7),"\"");
 			*p1=0;
 			ipbuf=p+7;
-			sprintf((char*)buf,"STA IP:%s �˿�:%s",ipbuf,(u8*)portnum);
-			Show_Str(x,y+15,200,12,buf,12,0);				//��ʾSTAģʽ��IP��ַ�Ͷ˿�
-			myfree(SRAMIN,p);		//�ͷ��ڴ�
-			myfree(SRAMIN,p1);		//�ͷ��ڴ�
-			myfree(SRAMIN,p2);		//�ͷ��ڴ�
-			myfree(SRAMIN,ipbuf);		//�ͷ��ڴ�
-			myfree(SRAMIN,buf);		//�ͷ��ڴ�
+			sprintf((char*)buf,"STA IP:%s �˿�:%s",ipbuf,(uint8_t*)portnum);
+			Show_Str(x,y+15,200,12,buf,12,0);				//显示STA模式的IP地址和端口
+			myfree(SRAMIN,p);		//释放内存
+			myfree(SRAMIN,p1);		//释放内存
+			myfree(SRAMIN,p2);		//释放内存
+			myfree(SRAMIN,ipbuf);		//释放内存
+			myfree(SRAMIN,buf);		///释放内存
 		}
 }
 
-//ATK-ESP8266ģ����Ϣ��ʾ
-//x,y:��ʾ��Ϣ����ʼ����.
-//wanip:0,ȫ��������ʾ;1,������wanip.
-void atk_8266_msg_show(u16 x,u16 y,u8 wanip)
+//ATK-ESP8266模块信息显示
+//x,y:显示信息的起始坐标.
+//wanip:0,全部更新显示;1,仅更新wanip.
+void atk_8266_msg_show(u16 x,u16 y,uint8_t wanip)
 {
-	u8 *p,*p1,*p2;
-	p=mymalloc(SRAMIN,32);							//����32�ֽ��ڴ�
-	p1=mymalloc(SRAMIN,32);							//����32�ֽ��ڴ�
-	p2=mymalloc(SRAMIN,32);							//����32�ֽ��ڴ�
+	uint8_t *p,*p1,*p2;
+	p=mymalloc(SRAMIN,32);							//申请32字节内存
+	p1=mymalloc(SRAMIN,32);							//申请32字节内存
+	p2=mymalloc(SRAMIN,32);							//申请32字节内存
 	POINT_COLOR=BLUE;
 	atk_8266_send_cmd("AT+CWMODE=2","OK",20);
 	atk_8266_send_cmd("AT+RST","OK",20);
-	delay_ms(1000);//��ʱ2s�ȴ�ģ������
+	delay_ms(1000);//延时2s等待模块重启
 	delay_ms(1000);//
 	delay_ms(1000);
 	delay_ms(1000);
-	sprintf((char*)p,"AT+CWSAP=\"%s\",\"%s\",1,4",wifiap_ssid,wifiap_password);    //����ģ��APģʽ���߲���
+	sprintf((char*)p,"AT+CWSAP=\"%s\",\"%s\",1,4",wifiap_ssid,wifiap_password);    //配置模块AP模式
 	atk_8266_send_cmd(p,"OK",1000);
-	if(wanip==0)//ȫ����
+	if(wanip==0)//全更新
 	{
-		atk_8266_send_cmd("AT+GMR","OK",20);		//��ȡ�̼��汾��
+		atk_8266_send_cmd("AT+GMR","OK",20);		//获取固件版本号
 		p=atk_8266_check_cmd("SDK version:");
-		p1=(u8*)strstr((const char*)(p+12),"(");
+		p1=(uint8_t*)strstr((const char*)(p+12),"(");
 		*p1=0;
-		Show_Str(x,y,240,16,"�̼��汾:",16,0);
+		Show_Str(x,y,240,16,"固件版本:",16,0);
 		Show_Str(x+72,y,240,16,p+12,16,0);
-		atk_8266_send_cmd("AT+CWMODE?","+CWMODE:",20);	//��ȡ����ģʽ
+		atk_8266_send_cmd("AT+CWMODE?","+CWMODE:",20);	//获取网络模式
 		p=atk_8266_check_cmd(":");
-		Show_Str(x,y+16,240,16,"����ģʽ:",16,0);Show_Str(x+72,y+16,240,16,(u8*)ATK_ESP8266_CWMODE_TBL[*(p+1)-'1'],16,0);
-  	atk_8266_send_cmd("AT+CWSAP?","+CWSAP:",20);	//��ȡwifi����
+		Show_Str(x,y+16,240,16,"网络模式:",16,0);Show_Str(x+72,y+16,240,16,(uint8_t*)ATK_ESP8266_CWMODE_TBL[*(p+1)-'1'],16,0);
+  	atk_8266_send_cmd("AT+CWSAP?","+CWSAP:",20);	//获取wifi配置
 		p=atk_8266_check_cmd("\"");
-		p1=(u8*)strstr((const char*)(p+1),"\"");
+		p1=(uint8_t*)strstr((const char*)(p+1),"\"");
 		p2=p1;
 		*p1=0;
-		Show_Str(x,y+32,240,16,"SSID��:",16,0);Show_Str(x+56,y+32,240,16,p+1,16,0);
-		p=(u8*)strstr((const char*)(p2+1),"\"");
-		p1=(u8*)strstr((const char*)(p+1),"\"");
+		Show_Str(x,y+32,240,16,"SSID号:",16,0);Show_Str(x+56,y+32,240,16,p+1,16,0);
+		p=(uint8_t*)strstr((const char*)(p2+1),"\"");
+		p1=(uint8_t*)strstr((const char*)(p+1),"\"");
 		p2=p1;
 		*p1=0;		
-		Show_Str(x,y+48,240,16,"����:",16,0);Show_Str(x+40,y+48,240,16,p+1,16,0);
-		p=(u8*)strstr((const char*)(p2+1),",");
-		p1=(u8*)strstr((const char*)(p+1),",");
+		Show_Str(x,y+48,240,16,"密码：",16,0);Show_Str(x+40,y+48,240,16,p+1,16,0);
+		p=(uint8_t*)strstr((const char*)(p2+1),",");
+		p1=(uint8_t*)strstr((const char*)(p+1),",");
 		*p1=0;
-		Show_Str(x,y+64,240,16,"ͨ����:",16,0);Show_Str(x+56,y+64,240,16,p+1,16,0);
-		Show_Str(x,y+80,240,16,"���ܷ�ʽ:",16,0);Show_Str(x+72,y+80,240,16,(u8*)ATK_ESP8266_ECN_TBL[*(p1+1)-'0'],16,0);
+		Show_Str(x,y+64,240,16,"ͨ通道号:",16,0);Show_Str(x+56,y+64,240,16,p+1,16,0);
+		Show_Str(x,y+80,240,16,"加密方式:",16,0);Show_Str(x+72,y+80,240,16,(uint8_t*)ATK_ESP8266_ECN_TBL[*(p1+1)-'0'],16,0);
 	}
-	myfree(SRAMIN,p);		//�ͷ��ڴ� 
-	myfree(SRAMIN,p1);		//�ͷ��ڴ� 
-	myfree(SRAMIN,p2);		//�ͷ��ڴ� 
+	myfree(SRAMIN,p);		//释放内存
+	myfree(SRAMIN,p1);		//释放内存
+	myfree(SRAMIN,p2);		//释放内存
 }
-//ATK-ESP8266ģ��WIFI���ò�����ʾ(��WIFI STA/WIFI APģʽ����ʱʹ��)
-//x,y:��ʾ��Ϣ����ʼ����.
-//rmd:��ʾ��Ϣ
-//ssid,encryption,password:���������SSID,���ܷ�ʽ,����
-void atk_8266_wificonf_show(u16 x,u16 y,u8* rmd,u8* ssid,u8* encryption,u8* password)
+	POINT_COLOR=BLUE;
+
+
+//ATK-ESP8266模块WIFI配置参数显示(仅WIFI STA/WIFI AP模式测试时使用)
+//x,y:显示信息的起始坐标.
+//rmd:提示信息
+//ssid,encryption,password:无线网络的SSID,加密方式,密码
+void atk_8266_wificonf_show(u16 x,u16 y,uint8_t* rmd,uint8_t* ssid,uint8_t* encryption,uint8_t* password)
 { 
 	POINT_COLOR=RED;
-	Show_Str(x,y,240,12,rmd,12,0);//��ʾ��ʾ��Ϣ 
+	Show_Str(x,y,240,12,rmd,12,0);//显示提示信息
 	Show_Str(x,y+20,240,12,"SSID:",12,0);
-	Show_Str(x,y+36,240,12,"���ܷ�ʽ:",12,0);
-	Show_Str(x,y+52,240,12,"����:",12,0); 
+	Show_Str(x,y+36,240,12,"加密方式:",12,0);
+	Show_Str(x,y+52,240,12,"密码:",12,0); 
 	POINT_COLOR=BLUE;
 	Show_Str(x+30,y+20,240,12,ssid,12,0);
 	Show_Str(x+54,y+36,240,12,encryption,12,0);
 	Show_Str(x+30,y+52,240,12,password,12,0); 	  
 }
-//����ģʽѡ��
-//����ֵ:
-//0,TCP������
-//1,TCP�ͻ���
-//2,UDPģʽ
-u8 atk_8266_netpro_sel(u16 x,u16 y,u8* name) 
+//工作模式选择
+//返回值:
+//0,TCP服务器
+//1,TCP客户端
+//2,UDP模式
+uint8_t atk_8266_netpro_sel(u16 x,u16 y,uint8_t* name) 
 {
-	u8 key=0,t=0,*p;
-	u8 netpro=0;
+	uint8_t key=0,t=0,*p;
+	uint8_t netpro=0;
 	LCD_Clear(WHITE);
 	POINT_COLOR=RED;
-	p=mymalloc(SRAMIN,50);//����50���ֽڵ��ڴ�
-	sprintf((char*)p,"%s ����ģʽѡ��",name);
+	p=mymalloc(SRAMIN,50);//申请50个字节的内存
+	sprintf((char*)p,"%s 请选择工作模式",name);//显示标题
 	Show_Str_Mid(0,y,p,16,240); 				    	 
-	Show_Str(x,y+30,200,16,"KEY0:��һ��",16,0); 				    	 
-	Show_Str(x,y+50,200,16,"KEY1:��һ��",16,0);				    	 
-	Show_Str(x,y+70,200,16,"WK_UP:ȷ��",16,0); 
-	Show_Str(x,y+100,200,16,"��ѡ��:",16,0); 
+	Show_Str(x,y+30,200,16,"KEY0:下一个",16,0); 				    	 
+	Show_Str(x,y+50,200,16,"KEY1:上一个",16,0);				    	 
+	Show_Str(x,y+70,200,16,"WK_UP:确定",16,0); 
+	Show_Str(x,y+100,200,16,"请选择:",16,0); 
 	POINT_COLOR=BLUE;
- 	Show_Str(x+16,y+120,200,16,"TCP������",16,0); 				    	 
-	Show_Str(x+16,y+140,200,16,"TCP�ͻ���",16,0);				    	 
-	Show_Str(x+16,y+160,200,16,"UDPģʽ",16,0); 
+ 	Show_Str(x+16,y+120,200,16,"TCP服务器",16,0); 				    	 
+	Show_Str(x+16,y+140,200,16,"TCP客户器",16,0);				    	 
+	Show_Str(x+16,y+160,200,16,"UDP模式",16,0); 
 	POINT_COLOR=RED;
-	Show_Str(x,y+120,200,16,"��",16,0); 
+	Show_Str(x,y+120,200,16,"->",16,0); 
 	while(1)
 	{
 		key=KEY_Scan(0); 
 		if(key)
 		{
-			if(key==WKUP_PRES)break;       //WK_UP����
-			Show_Str(x,y+120+netpro*20,200,16,"  ",16,0);//���֮ǰ����ʾ
-			if(key==KEY0_PRES)//KEY0����
+			if(key==WKUP_PRES)break;       //WK_UP按下
+			Show_Str(x,y+120+netpro*20,200,16,"  ",16,0);//清空之前的显示
+			if(key==KEY0_PRES)//KEY0按下
 			{
 				if(netpro<2)netpro++;
 				else netpro=0;
-			}else if(key==KEY1_PRES)//KEY1����
+			}else if(key==KEY1_PRES)//KEY1按下
 			{
 				if(netpro>0)netpro--;
 				else netpro=2; 
 			}
-			Show_Str(x,y+120+netpro*20,200,16,"��",16,0);//ָ������Ŀ
+			Show_Str(x,y+120+netpro*20,200,16,"->",16,0);//指向新条目
 				
 		} 
 		delay_ms(10);
 		atk_8266_at_response(1);
-		if((t++)==20){t=0;LED0=!LED0;}//LED��˸
+		if((t++)==20){t=0;LED0=!LED0;}//LED闪烁
 	} 
 	myfree(SRAMIN,p);
-	return netpro;//��������ģʽѡ��ֵ 
+	return netpro;//返回网络模式选择值
 } 
 
-//STAģʽ�µ�AP��TCP��UDP����ģʽ����
-u8 atk_8266_mode_cofig(u8 netpro)
+//STA模式下的AP的TCP、UDP工作模式配置
+uint8_t atk_8266_mode_cofig(uint8_t netpro)
 {
-	//u8 netpro;
-	u8 ipbuf[16]; 	//IP����
-	u8 *p;
-	u8 key;
-	p=mymalloc(SRAMIN,32);//����32���ֽڵ��ڴ�
+	//uint8_t netpro;
+	uint8_t ipbuf[16]; 	//IP缓存
+	uint8_t *p;
+	uint8_t key;
+	p=mymalloc(SRAMIN,32); //申请32个字节的内存
 PRESTA:		
-	netpro|=(atk_8266_netpro_sel(50,30,(u8*)ATK_ESP8266_CWMODE_TBL[1]))<<4;	//����ģʽѡ��
+	netpro|=(atk_8266_netpro_sel(50,30,(uint8_t*)ATK_ESP8266_CWMODE_TBL[1]))<<4;//网络模式选择
+
 	if(netpro&0X20)
 	{
 		LCD_Clear(WHITE);
-		if(atk_8266_ip_set("WIFI-APԶ��UDP IP����","UDPģʽ",(u8*)portnum,ipbuf))goto PRESTA;	//IP����
-		if(netpro&0X03)sprintf((char*)p,"AT+CIPSTART=1,\"UDP\",\"%s\",%s",ipbuf,(u8*)portnum);    //����Ŀ��UDP������,��ID�ţ�STAģʽ��Ϊ0
-		else sprintf((char*)p,"AT+CIPSTART=0,\"UDP\",\"%s\",%s",ipbuf,(u8*)portnum);    //����Ŀ��UDP������,��ID�ţ�STAģʽ��Ϊ0
+		if(atk_8266_ip_set("WIFI-AP远端UDP IP设置","UDP模式",(uint8_t*)portnum,ipbuf))goto PRESTA;	///IP输入
+		if(netpro&0X03)sprintf((char*)p,"AT+CIPSTART=1,\"UDP\",\"%s\",%s",ipbuf,(uint8_t*)portnum);    //配置目标UDP服务器,及ID号，STA模式下为0
+		else sprintf((char*)p,"AT+CIPSTART=0,\"UDP\",\"%s\",%s",ipbuf,(uint8_t*)portnum);    //配置目标UDP服务器,及ID号，STA模式下为0
 		delay_ms(200);
 		LCD_Clear(WHITE);
 		atk_8266_send_cmd(p,"OK",200);
 	}
-	else if(netpro&0X10)     //AP TCP Client    ͸��ģʽ����
+	else if(netpro&0X10)     //AP TCP Client 透传模式测试
 	{
 		LCD_Clear(WHITE);
 		POINT_COLOR=RED;
-		Show_Str_Mid(0,30,"ATK-ESP WIFI-STA ����",16,240); 
-		Show_Str(30,50,200,16,"��������ATK-ESPģ��,���Ե�...",12,0);
-		if(atk_8266_ip_set("WIFI-AP Զ��IP����","TCP Client",(u8*)portnum,ipbuf))goto PRESTA;	//IP����
-		if(netpro&0X03)sprintf((char*)p,"AT+CIPSTART=1,\"TCP\",\"%s\",%s",ipbuf,(u8*)portnum);    //����Ŀ��TCP������,��ID�ţ�STAģʽΪclientʱ��Ϊ1
-		else sprintf((char*)p,"AT+CIPSTART=0,\"TCP\",\"%s\",%s",ipbuf,(u8*)portnum);    //����Ŀ��TCP������,��ID�ţ�STAģʽΪserverʱ��Ϊ0
+        Show_Str_Mid(0, 30, "ATK-ESP WIFI-STA 测试", 16, 240);
+        Show_Str(30, 50, 200, 16, "正在配置ATK-ESP模块,请稍等...", 12, 0);
+        if (atk_8266_ip_set("WIFI-AP 远端IP设置", "TCP Client", (uint8_t*)portnum, ipbuf)) goto PRESTA; //IP输入
+		if(netpro&0X03)sprintf((char*)p,"AT+CIPSTART=1,\"TCP\",\"%s\",%s",ipbuf,(uint8_t*)portnum);    //配置目标TCP服务器,及ID号，STA模式为client时，为1
+		else sprintf((char*)p,"AT+CIPSTART=0,\"TCP\",\"%s\",%s",ipbuf,(uint8_t*)portnum);    //配置目标TCP服务器,及ID号，STA模式为client时，为1
 		while(atk_8266_send_cmd(p,"OK",200))
 			{
 				LCD_Clear(WHITE);
 				POINT_COLOR=RED;
-				Show_Str_Mid(0,40,"WK_UP:������ѡ",16,240);
-				Show_Str(30,80,200,12,"ATK-ESP ����TCP SERVERʧ��",12,0); //����ʧ��	 
+				Show_Str_Mid(0,40,"WK_UP:返回重选",16,240);
+				Show_Str(30,80,200,12,"ATK-ESP 链接TCP SERVER失败",12,0); //连接失败
 				key=KEY_Scan(0);
 				if(key==WKUP_PRES)goto PRESTA;
 			}				
 	}
-	else;   //������ģʽ��������
+	else;   //服务器模式不用配置
 	myfree(SRAMIN,p);
 	return netpro;
 }
@@ -456,32 +447,31 @@ PRESTA:
 
 
 
-
-//IP����
-//title:ip���ñ���
-//mode:����ģʽ
-//port:�˿ں�
-//*ip:ip������(����IP���ϲ㺯��)
-//����ֵ:0,ȷ������;1,ȡ������.
-u8 atk_8266_ip_set(u8* title,u8* mode,u8* port,u8* ip) 
+//IP设置
+//title:ip设置标题
+//mode:工作模式
+//port:端口号
+//*ip:ip缓存区 (返回ip给上层函数)
+//返回值:0,确认连接;1,取消连接.
+uint8_t atk_8266_ip_set(uint8_t* title,uint8_t* mode,uint8_t* port,uint8_t* ip) 
 {
-	u8 res=0;
- 	u8 key;
-	u8 timex=0;  
-	u8 iplen=0;			//IP���� 
-	LCD_Clear(WHITE);  
-	POINT_COLOR=RED; 
-	Show_Str_Mid(0,30,title,16,240);		//��ʾ����	 	 	
-	Show_Str(30,90,200,16,"����ģʽ:",16,0);	//����ģʽ��ʾ
-	Show_Str(30,110,200,16,"IP��ַ:",16,0);	//IP��ַ���Լ�������
-	Show_Str(30,130,200,16,"�˿�:",16,0);	//�˿ں�
-	kbd_fn_tbl[0]="����";
-	kbd_fn_tbl[1]="����"; 
-	atk_8266_load_keyboard(0,180);			//��ʾ���� 
-	POINT_COLOR=BLUE;
- 	Show_Str(30+72,90,200,16,mode,16,0);	//��ʾ����ģʽ	
- 	Show_Str(30+40,130,200,16,port,16,0);	//��ʾ�˿� 	
-	ip[0]=0; 		
+    uint8_t res = 0;
+    uint8_t key;
+    uint8_t timex = 0;
+    uint8_t iplen = 0;        //IP长度
+    LCD_Clear(WHITE);
+    POINT_COLOR = RED;
+    Show_Str_Mid(0, 30, title, 16, 240);     //显示标题
+    Show_Str(30, 90, 200, 16, "工作模式:", 16, 0);   //工作模式显示
+    Show_Str(30, 110, 200, 16, "IP地址:", 16, 0);   //IP地址可以键盘设置
+    Show_Str(30, 130, 200, 16, "端口:", 16, 0);     //端口号
+    kbd_fn_tbl[0] = "连接";
+    kbd_fn_tbl[1] = "返回";
+    atk_8266_load_keyboard(0, 180);           //显示键盘
+    POINT_COLOR = BLUE;
+    Show_Str(30 + 72, 90, 200, 16, mode, 16, 0);   //显示工作模式
+    Show_Str(30 + 40, 130, 200, 16, port, 16, 0);  //显示端口
+    ip[0] = 0;		
 	while(1)
 	{ 
 		key=atk_8266_get_keynum(0,180);
@@ -495,13 +485,13 @@ u8 atk_8266_ip_set(u8* title,u8* mode,u8* port,u8* ip)
 				}
 			}else
 			{
-				if(key==13)if(iplen)iplen--;	//ɾ��  
-				if(key==14&&iplen)break; 		//ȷ������ 
-				if(key==15){res=1;break;}		//ȡ������
+				if(key==13)if(iplen)iplen--;	//删除
+				if(key==14&&iplen)break; 		//确认链接
+				if(key==15){res=1;break;}		//取消链接
 			} 
 			ip[iplen]=0; 
 			LCD_Fill(30+56,110,239,110+16,WHITE);
-			Show_Str(30+56,110,200,16,ip,16,0);			//��ʾIP��ַ 	
+			Show_Str(30+56,110,200,16,ip,16,0);			//显示ip
 		} 
 		timex++;
 		if(timex==20)
@@ -510,72 +500,74 @@ u8 atk_8266_ip_set(u8* title,u8* mode,u8* port,u8* ip)
 			LED0=!LED0;
 		}
 		delay_ms(10);
-		atk_8266_at_response(1);//WIFIģ�鷢����������,��ʱ�ϴ�������
+		atk_8266_at_response(1);//wifi模块发过来的数据及时给电脑
 	} 
 	return res;
 }
-//���Խ�����UI
-void atk_8266_mtest_ui(u16 x,u16 y)
-{ 
-	LCD_Clear(WHITE);
-	POINT_COLOR=RED;
-	Show_Str_Mid(0,y,"ATK_ESP8266 WIFIģ�����",16,240); 
-	Show_Str(x,y+25,200,16,"��ѡ��:",16,0); 				    	 
-	Show_Str(x,y+45,200,16,"KEY0:WIFI STA+AP",16,0); 				    	 
-	Show_Str(x,y+65,200,16,"KEY1:WIFI STA",16,0);				    	 
-	Show_Str(x,y+85,200,16,"WK_UP:WIFI AP",16,0); 
- 	atk_8266_msg_show(x,y+125,0);
+//测试界面主ui
+void atk_8266_mtest_ui(u16 x, u16 y)
+{
+    LCD_Clear(WHITE);
+    POINT_COLOR = RED;
+    Show_Str_Mid(0, y, "ATK_ESP8266 WIFI模块测试", 16, 240);
+    Show_Str(x, y + 25, 200, 16, "请选择:", 16, 0);
+    Show_Str(x, y + 45, 200, 16, "KEY0:WIFI STA+AP", 16, 0);
+    Show_Str(x, y + 65, 200, 16, "KEY1:WIFI STA", 16, 0);
+    Show_Str(x, y + 85, 200, 16, "WK_UP:WIFI AP", 16, 0);
+    atk_8266_msg_show(x, y + 125, 0);
 }
-//ATK-ESP8266ģ�����������
+//ATK-ESP8266模块测试主函数
 void atk_8266_test(void)
 {
-//	u16 rlen=0;
-	u8 key;
-	u8 timex;
-	POINT_COLOR=RED;
-	Show_Str_Mid(0,30,"ATK-ESP8266 WIFIģ�����",16,240); 
-	while(atk_8266_send_cmd("AT","OK",20))//���WIFIģ���Ƿ�����
+    u16 rlen = 0;
+    uint8_t key;
+    uint8_t timex;
+    POINT_COLOR = RED;
+    Show_Str_Mid(0, 30, "ATK-ESP8266 WIFI模块测试", 16, 240);
+    while (atk_8266_send_cmd("AT", "OK", 20)) //检查WIFI模块是否在线
+    {
+        atk_8266_quit_trans(); //退出透传
+        atk_8266_send_cmd("AT+CIPMODE=0", "OK", 200); //关闭透传模式
+        Show_Str(40, 55, 200, 16, "未检测到模块!!", 16, 0);
+        delay_ms(800);
+        LCD_Fill(40, 55, 200, 55 + 16, WHITE);
+        Show_Str(40, 55, 200, 16, "尝试连接模块...", 16, 0);
+    }
+    while (atk_8266_send_cmd("ATE0", "OK", 20)) //关闭回显
+    {
+        atk_8266_mtest_ui(32, 30);
+    }
+	while (1)
 	{
-		atk_8266_quit_trans();//�˳�͸��
-		atk_8266_send_cmd("AT+CIPMODE=0","OK",200);  //�ر�͸��ģʽ	
-		Show_Str(40,55,200,16,"δ��⵽ģ��!!!",16,0);
-		delay_ms(800);
-		LCD_Fill(40,55,200,55+16,WHITE);
-		Show_Str(40,55,200,16,"��������ģ��...",16,0); 
-	} 
-		while(atk_8266_send_cmd("ATE0","OK",20));//�رջ���
-		atk_8266_mtest_ui(32,30);
-	while(1)
-	{
-		delay_ms(10); 
-		atk_8266_at_response(1);//���ATK-ESP8266ģ�鷢�͹���������,��ʱ�ϴ�������
-		key=KEY_Scan(0); 
-		if(key)
+		delay_ms(10); //延时10ms
+		atk_8266_at_response(1); //检查ATK-ESP8266模块发送过来的数据，及时上传给电脑
+		key = KEY_Scan(0); //扫描按键
+		if (key)
 		{
-			LCD_Clear(WHITE);
-			POINT_COLOR=RED;
-			switch(key)
+			LCD_Clear(WHITE); //清屏
+			POINT_COLOR = RED; //设置字体颜色为红色
+			switch (key)
 			{
-				case 1://KEY0
-					Show_Str_Mid(0,30,"ATK-ESP WIFI-AP+STA ����",16,240);
-					Show_Str_Mid(0,50,"��������ATK-ESP8266ģ�飬���Ե�...",12,240);
-					atk_8266_apsta_test();	//������̫������
+				case 1: //KEY0按下
+					Show_Str_Mid(0, 30, "ATK-ESP WIFI-AP+STA 测试", 16, 240); //显示标题
+					Show_Str_Mid(0, 50, "正在配置ATK-ESP8266模块，请稍等...", 12, 240); //显示提示信息
+					atk_8266_apsta_test(); //串口以太网测试
 					break;
-				case 2://KEY1
-					Show_Str_Mid(0,30,"ATK-ESP WIFI-STA ����",16,240);
-					Show_Str_Mid(0,50,"��������ATK-ESP8266ģ�飬���Ե�...",12,240);
-					atk_8266_wifista_test();//WIFI STA����
+				case 2: //KEY1按下
+					Show_Str_Mid(0, 30, "ATK-ESP WIFI-STA 测试", 16, 240); //显示标题
+					Show_Str_Mid(0, 50, "正在配置ATK-ESP8266模块，请稍等...", 12, 240); //显示提示信息
+					atk_8266_wifista_test(); //WIFI STA测试
 					break;
-				case 4://WK_UP
-					atk_8266_wifiap_test();	//WIFI AP����
+				case 4: //WK_UP按下
+					atk_8266_wifiap_test(); //WIFI AP测试
 					break;
 			}
-			atk_8266_mtest_ui(32,30);
-			timex=0;
-		} 	 
-		if((timex%20)==0)LED0=!LED0;//200ms��˸ 
-		timex++;	 
-	} 
+			atk_8266_mtest_ui(32, 30); //重新显示主界面
+			timex = 0; //重置计数器
+		}
+		if ((timex & 20) == 0) LED0 = !LED0; //200ms闪烁一次LED
+		timex++; //计数器递增
+	}
 }
 
 

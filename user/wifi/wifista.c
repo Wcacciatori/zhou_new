@@ -2,7 +2,7 @@
 #include "stdlib.h"
 #include "main.h"
 
-//ATK-ESP8266 WIFI STA测试 
+//ATK-ESP8266 WIFI STA测试 将ESP8266配置为站点(STA)模式，使用此模式
 //用于测试TCP/UDP连接 
 //返回值:0,正常 
 //    其他,错误代码 
