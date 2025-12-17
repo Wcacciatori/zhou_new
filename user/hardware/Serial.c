@@ -1,5 +1,6 @@
 #include "Serial.h"
 #include "main.h"
+#include <string.h>
 
 uint16_t Serial_RxData;
 uint8_t Serial_RxFlag;
@@ -7,7 +8,6 @@ uint8_t Serial_RxFlag;
 /* =========================
  *  WiFi 串口中断接收缓冲
  * ========================= */
-#define WIFI_RX_BUF_SIZE 256
 static volatile uint8_t  wifi_rx_buf[WIFI_RX_BUF_SIZE];
 static volatile uint16_t wifi_rx_head = 0;
 static volatile uint16_t wifi_rx_tail = 0;
@@ -113,6 +113,7 @@ void Serial_Init(void)
 	USART_Cmd(USART1, ENABLE);
 }
 
+
 /* 串口6 初始化：专门给 WiFi 模块 (PA11 RX, PA12 TX) 使用 */
 void WifiSerial_Init(void)
 {
@@ -137,6 +138,7 @@ void WifiSerial_Init(void)
 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_12;
 	GPIO_Init(GPIOA, &GPIO_InitStructure);
 
+	/* 初始化时使用115200波特率，与ESP8266默认波特率匹配 */
 	USART_InitStructure.USART_BaudRate            = 115200;
 	USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None;
 	USART_InitStructure.USART_Mode                = USART_Mode_Tx | USART_Mode_Rx;
@@ -155,6 +157,71 @@ void WifiSerial_Init(void)
 	NVIC_Init(&NVIC_InitStructure);
 
 	USART_Cmd(USART6, ENABLE);
+}
+
+
+/* 重新配置WiFi串口波特率 */
+void WifiSerial_ReconfigBaudrate(uint32_t baudrate)
+{
+	USART_InitTypeDef USART_InitStructure;
+	
+	USART_Cmd(USART6, DISABLE);
+	USART_InitStructure.USART_BaudRate            = baudrate;
+	USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None;
+	USART_InitStructure.USART_Mode                = USART_Mode_Tx | USART_Mode_Rx;
+	USART_InitStructure.USART_Parity              = USART_Parity_No;
+	USART_InitStructure.USART_StopBits            = USART_StopBits_1;
+	USART_InitStructure.USART_WordLength          = USART_WordLength_8b;
+	USART_Init(USART6, &USART_InitStructure);
+	USART_Cmd(USART6, ENABLE);
+	
+	Serial_Printf("WiFi Serial reconfigured to %d baud\r\n", baudrate);
+}
+
+/* 自动检测ESP8266波特率 */
+uint8_t WifiSerial_AutoDetectBaudrate(void)
+{
+	uint32_t baudrates[] = {115200, 9600, 57600, 76800, 230400, 460800, 921600};
+	uint8_t baudrate_count = sizeof(baudrates) / sizeof(baudrates[0]);
+	
+	Serial_Printf("Auto-detecting ESP8266 baudrate...\r\n");
+	
+	for (uint8_t i = 0; i < baudrate_count; i++)
+	{
+		Serial_Printf("Trying %d baud...\r\n", baudrates[i]);
+		
+		/* 重新配置到测试波特率 */
+		WifiSerial_ReconfigBaudrate(baudrates[i]);
+		delay_ms(100); // 等待波特率切换
+		
+		/* 清空接收缓冲区 */
+		wifi_rx_head = wifi_rx_tail;
+		
+		/* 发送AT命令测试 */
+		WifiSerial_Printf("AT\r\n");
+		delay_ms(500); // 等待响应
+		
+		/* 检查是否收到OK响应 */
+		char resp[64] = {0};
+		uint16_t idx = 0;
+		uint8_t ch;
+		
+		while (WifiSerial_ReadByte(&ch) && idx < sizeof(resp) - 1)
+		{
+			resp[idx++] = (char)ch;
+			resp[idx] = '\0';
+		}
+		
+		/* 检查响应中是否包含"OK" */
+		if (strstr(resp, "OK") != NULL)
+		{
+			Serial_Printf("SUCCESS: ESP8266 detected at %d baud\r\n", baudrates[i]);
+			return 1; // 成功检测到波特率
+		}
+	}
+	
+	Serial_Printf("ERROR: Failed to auto-detect ESP8266 baudrate\r\n");
+	return 0; // 检测失败
 }
 	
 void Serial_SendByte(uint8_t Byte)//发送单个字节
@@ -293,6 +360,170 @@ uint16_t WifiSerial_ReadLine(uint8_t *buf, uint16_t max_len)
 
 	buf[count] = '\0';
 	return count;
+}
+
+/* 清空 WiFi 接收环形缓冲 */
+static void WifiSerial_ResetBuffer(void)
+{
+	wifi_rx_head = wifi_rx_tail;
+	wifi_rx_overflow = 0;
+}
+
+/* 等待串口中出现指定字符串，超时返回0 */
+static uint8_t WifiSerial_WaitFor(const char *keyword, uint32_t timeout_ms)
+{
+	char resp[WIFI_RX_BUF_SIZE] = {0};
+	uint16_t idx = 0;
+	uint32_t elapsed = 0;
+
+	if (timeout_ms == 0)
+	{
+		timeout_ms = WIFI_AT_DEFAULT_TIMEOUT;
+	}
+
+	while (elapsed < timeout_ms)
+	{
+		uint8_t ch;
+		while (WifiSerial_ReadByte(&ch))
+		{
+			if (idx < sizeof(resp) - 1)
+			{
+				resp[idx++] = (char)ch;
+				resp[idx]   = '\0';
+			}
+		}
+
+		if (keyword == NULL || strstr(resp, keyword) != NULL)
+		{
+			return 1;
+		}
+
+		delay_ms(5);
+		elapsed += 5;
+	}
+
+	return (keyword == NULL) ? 0 : (strstr(resp, keyword) != NULL);
+}
+
+/* 发送 AT 指令并等待应答；返回0成功，非0失败 */
+uint8_t Wifi_AT_SendCmd(const char *cmd, const char *ack, uint32_t timeout_ms)
+{
+	WifiSerial_ResetBuffer();
+	WifiSerial_Printf("%s\r\n", cmd);
+
+	if (ack == NULL)
+	{
+		return 0;
+	}
+
+	return WifiSerial_WaitFor(ack, timeout_ms) ? 0 : 1;
+}
+
+/* 通过 CIPSEND 发送二进制数据；返回0成功，1无 > 提示，2无 SEND OK */
+uint8_t Wifi_TCP_Send(const uint8_t *buf, uint16_t len, uint32_t timeout_ms)
+{
+	char cmd[32];
+
+	WifiSerial_ResetBuffer();
+	sprintf(cmd, "AT+CIPSEND=%u", (unsigned int)len);
+	WifiSerial_Printf("%s\r\n", cmd);
+
+	if (WifiSerial_WaitFor(">", timeout_ms) == 0)
+	{
+		return 1;
+	}
+
+	WifiSerial_SendArray((uint8_t *)buf, len);
+
+	if (WifiSerial_WaitFor("SEND OK", timeout_ms) == 0)
+	{
+		return 2;
+	}
+
+	return 0;
+}
+
+
+
+/* 连接 AP 并建立到上位机的 TCP 连接 */
+uint8_t Wifi_Connect_AP_TCP(const char *ssid, const char *pwd, const char *host, uint16_t port)
+{
+	char cmd[96];
+
+	Serial_Printf("Step 1: Testing ESP8266 with AT command...\r\n");
+	if (Wifi_AT_SendCmd("AT", "OK", 2000))
+	{
+		Serial_Printf("ERROR: ESP8266 not responding to AT command\r\n");
+		return 1;
+	}
+	Serial_Printf("SUCCESS: ESP8266 responding\r\n");
+
+
+	Serial_Printf("Step 2: Configuring ESP8266 UART to 4608000 baud...\r\n");
+	if (Wifi_AT_SendCmd("AT+UART=4608000,8,1,0,0", "OK", 2000))
+	{
+		Serial_Printf("ERROR: Failed to configure ESP8266 UART\r\n");
+		return 1;
+	}
+	Serial_Printf("SUCCESS: ESP8266 UART configured, waiting 1 second...\r\n");
+	delay_ms(1000); // 等待设置生效
+	
+	/* 重新配置STM32端USART6波特率以匹配ESP8266 */
+	WifiSerial_ReconfigBaudrate(4608000);
+	delay_ms(500); // 等待波特率切换完成
+
+	Serial_Printf("Step 3: Setting WiFi mode to STA...\r\n");
+	if (Wifi_AT_SendCmd("AT+CWMODE=1", "OK", 2000))
+	{
+		Serial_Printf("ERROR: Failed to set WiFi mode\r\n");
+		return 1;
+	}
+	Serial_Printf("SUCCESS: WiFi mode set to STA\r\n");
+
+	Serial_Printf("Step 4: Resetting ESP8266...\r\n");
+	if (Wifi_AT_SendCmd("AT+RST", "ready", 5000))
+	{
+		Serial_Printf("ERROR: ESP8266 reset failed\r\n");
+		return 1;
+	}
+	Serial_Printf("SUCCESS: ESP8266 reset complete, waiting 500ms...\r\n");
+	delay_ms(500);
+
+	Serial_Printf("Step 5: Connecting to WiFi SSID: %s\r\n", ssid);
+	sprintf(cmd, "AT+CWJAP=\"%s\",\"%s\"", ssid, pwd);
+	if (Wifi_AT_SendCmd(cmd, "WIFI GOT IP", 15000))
+	{
+		Serial_Printf("ERROR: Failed to connect to WiFi SSID: %s\r\n", ssid);
+		return 2;
+	}
+	Serial_Printf("SUCCESS: Connected to WiFi: %s\r\n", ssid);
+
+	Serial_Printf("Step 6: Setting TCP mode...\r\n");
+	if (Wifi_AT_SendCmd("AT+CIPMODE=0", "OK", 2000))
+	{
+		Serial_Printf("ERROR: Failed to set TCP mode\r\n");
+		return 1;
+	}
+	Serial_Printf("SUCCESS: TCP mode set\r\n");
+
+	Serial_Printf("Step 7: Setting single connection mode...\r\n");
+	if (Wifi_AT_SendCmd("AT+CIPMUX=0", "OK", 2000))
+	{
+		Serial_Printf("ERROR: Failed to set single connection mode\r\n");
+		return 1;
+	}
+	Serial_Printf("SUCCESS: Single connection mode set\r\n");
+
+	Serial_Printf("Step 8: Connecting to TCP server %s:%d...\r\n", host, port);
+	sprintf(cmd, "AT+CIPSTART=\"TCP\",\"%s\",%u", host, (unsigned int)port);
+	if (Wifi_AT_SendCmd(cmd, "OK", 10000))
+	{
+		Serial_Printf("ERROR: Failed to connect to TCP server %s:%d\r\n", host, port);
+		return 3;
+	}
+	Serial_Printf("SUCCESS: TCP connection established to %s:%d\r\n", host, port);
+
+	return 0;
 }
 
 /* 串口1 中断服务函数：保持原有接收行为 */
