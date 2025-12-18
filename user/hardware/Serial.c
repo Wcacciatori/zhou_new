@@ -181,7 +181,7 @@ void WifiSerial_ReconfigBaudrate(uint32_t baudrate)
 /* 自动检测ESP8266波特率 */
 uint8_t WifiSerial_AutoDetectBaudrate(void)
 {
-	uint32_t baudrates[] = {115200, 9600, 57600, 76800, 230400, 460800, 921600};
+	uint32_t baudrates[] = {115200, 9600, 57600, 76800, 230400, 4608000, 921600};
 	uint8_t baudrate_count = sizeof(baudrates) / sizeof(baudrates[0]);
 	
 	Serial_Printf("Auto-detecting ESP8266 baudrate...\r\n");
@@ -481,7 +481,7 @@ uint8_t Wifi_Connect_AP_TCP(const char *ssid, const char *pwd, const char *host,
 	Serial_Printf("SUCCESS: WiFi mode set to STA\r\n");
 
 	Serial_Printf("Step 4: Resetting ESP8266...\r\n");
-	if (Wifi_AT_SendCmd("AT+RST", "ready", 5000))
+	if (Wifi_AT_SendCmd("AT+RST", "OK", 5000))
 	{
 		Serial_Printf("ERROR: ESP8266 reset failed\r\n");
 		return 1;
@@ -491,7 +491,7 @@ uint8_t Wifi_Connect_AP_TCP(const char *ssid, const char *pwd, const char *host,
 
 	Serial_Printf("Step 5: Connecting to WiFi SSID: %s\r\n", ssid);
 	sprintf(cmd, "AT+CWJAP=\"%s\",\"%s\"", ssid, pwd);
-	if (Wifi_AT_SendCmd(cmd, "WIFI GOT IP", 15000))
+	if (Wifi_AT_SendCmd(cmd, "OK", 15000))
 	{
 		Serial_Printf("ERROR: Failed to connect to WiFi SSID: %s\r\n", ssid);
 		return 2;
