@@ -221,7 +221,7 @@ void initializePIDControllers(){
 	PitchController_out.lastErr=0;
 	PitchController_out.U=0;
 
-	RollController_out.Kp=0.73;
+	RollController_out.Kp=1.73;
 	RollController_out.Ki=0.01;
 	RollController_out.Kd=0;
 	RollController_out.integral=0;
