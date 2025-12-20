@@ -51,7 +51,7 @@ void Serial_Init(void)
 	NVIC_InitStructure.NVIC_IRQChannel = USART1_IRQn;
 	NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;
 	NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority = 2;
-	NVIC_InitStructure.NVIC_IRQChannelSubPriority = 0;
+	NVIC_InitStructure.NVIC_IRQChannelSubPriority = 1;
 	NVIC_Init(&NVIC_InitStructure);
 
 	USART_Cmd(USART1, ENABLE);
@@ -155,6 +155,9 @@ void compute_check(uint8_t *sumcheck, uint8_t *addcheck, uint8_t data_buf[19]){
 /* 串口1 中断服务函数：保持原有接收行为 */
 void USART1_IRQHandler(void)
 {
+	OS_CPU_SR  cpu_sr = 0u;
+	OS_ENTER_CRITICAL();
+	OSIntEnter();	
 	if (USART_GetITStatus(USART1, USART_IT_RXNE) == SET)	// 判断是否接收到数据
 	{
 		Serial_RxData = USART_ReceiveData(USART1);		// 读取接收到的数据
@@ -163,5 +166,7 @@ void USART1_IRQHandler(void)
 		//OSSemPost(Sem_Task_UR);						// 若有任务同步可在此恢复
 		USART_ClearITPendingBit(USART1, USART_IT_RXNE);	// 清除接收中断标志位
 	}
+	OSIntExit();
+	OS_EXIT_CRITICAL();
 }
 
