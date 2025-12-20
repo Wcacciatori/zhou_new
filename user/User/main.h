@@ -48,6 +48,7 @@
 #include "PID.h"
 #include "ov7670.h"
 #include "camera.h"
+#include "wifi.h"
 
 
 //typedef struct{
