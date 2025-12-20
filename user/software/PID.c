@@ -349,8 +349,8 @@ float PID_Contral(){
 //		Serial_Printf("\r\n");
 //		delay_ms(100);
 	OS_ENTER_CRITICAL();
-	if(pwm_IN[2]>1024)//大于1024说明遥控器打开
-		if(acc>1300){
+	if(pwm_IN[2]>1030)//大于1030说明遥控器打开
+		if(acc>1200){
 			pwm_OUT[0] = acc +  RollController_in.U;
 			pwm_OUT[1] = acc -  RollController_in.U;
 			pwm_OUT[2] = acc +  RollController_in.U;
@@ -361,7 +361,7 @@ float PID_Contral(){
 			pwm_OUT[2] = acc; 
 			pwm_OUT[3] = acc; 
 		}
-	else {//小于1024遥控器关闭或油门太小 各个输出归零
+	else {//小于1030遥控器关闭或油门太小 各个输出归零
 		pwm_OUT[0] =1000;
 		pwm_OUT[1] =1000;
 		pwm_OUT[2] =1000;
