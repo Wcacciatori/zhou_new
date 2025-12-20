@@ -68,58 +68,60 @@ int main(void)
 		//调试需要加usb权限sudo chmod 666 /dev/bus/usb/001/002
 		DELAY_Init(84);
 		SysTick_Init();
+
+		Serial_Init();
+		Receicer_Init();
+		GY86_Init();
+		Motor_Init();
+		Serial_Printf("ok");
+
+	// Serial_Printf("=== WiFi Camera System Starting ===\r\n");
+	// Serial_Printf("System initialized at 84MHz\r\n");
+	// Serial_Printf("Debug Serial: USART1 (115200 baud)\r\n");
+	// Serial_Printf("WiFi Serial: USART6 (4608000 baud)\r\n");
+	// Serial_Printf("Target WiFi: %s\r\n", WIFI_CFG_SSID);
+	// Serial_Printf("Target Host: %s:%d\r\n", WIFI_CFG_HOST, WIFI_CFG_PORT);
+
+	// Serial_Printf("Starting WiFi connection...\r\n");
 	
-		Serial_Init();      // 串口1：上位机调试
-		WifiSerial_Init();  // 串口6：ESP8266
-
-
-	Serial_Printf("=== WiFi Camera System Starting ===\r\n");
-	Serial_Printf("System initialized at 84MHz\r\n");
-	Serial_Printf("Debug Serial: USART1 (115200 baud)\r\n");
-	Serial_Printf("WiFi Serial: USART6 (4608000 baud)\r\n");
-	Serial_Printf("Target WiFi: %s\r\n", WIFI_CFG_SSID);
-	Serial_Printf("Target Host: %s:%d\r\n", WIFI_CFG_HOST, WIFI_CFG_PORT);
-
-	Serial_Printf("Starting WiFi connection...\r\n");
+	// /* 自动检测ESP8266波特率 */
+	// Serial_Printf("Auto-detecting ESP8266 baudrate...\r\n");
+	// if (WifiSerial_AutoDetectBaudrate()) {
+	// 	Serial_Printf("SUCCESS: ESP8266 baudrate detected\r\n");
+	// } else {
+	// 	Serial_Printf("ERROR: Failed to detect ESP8266 baudrate, using default 115200\r\n");
+	// 	WifiSerial_ReconfigBaudrate(115200);
+	// }
 	
-	/* 自动检测ESP8266波特率 */
-	Serial_Printf("Auto-detecting ESP8266 baudrate...\r\n");
-	if (WifiSerial_AutoDetectBaudrate()) {
-		Serial_Printf("SUCCESS: ESP8266 baudrate detected\r\n");
-	} else {
-		Serial_Printf("ERROR: Failed to detect ESP8266 baudrate, using default 115200\r\n");
-		WifiSerial_ReconfigBaudrate(115200);
-	}
-	
-	if (Wifi_Connect_AP_TCP(WIFI_CFG_SSID, WIFI_CFG_PWD, WIFI_CFG_HOST, WIFI_CFG_PORT) != 0) {
-		Serial_Printf("ERROR: WiFi connect failed, check SSID/PWD/host.\r\n");
-		while (1);
-	}
-	Serial_Printf("SUCCESS: WiFi connected, TCP to %s:%d\r\n", WIFI_CFG_HOST, WIFI_CFG_PORT);
+	// if (Wifi_Connect_AP_TCP(WIFI_CFG_SSID, WIFI_CFG_PWD, WIFI_CFG_HOST, WIFI_CFG_PORT) != 0) {
+	// 	Serial_Printf("ERROR: WiFi connect failed, check SSID/PWD/host.\r\n");
+	// 	while (1);
+	// }
+	// Serial_Printf("SUCCESS: WiFi connected, TCP to %s:%d\r\n", WIFI_CFG_HOST, WIFI_CFG_PORT);
 
-	Serial_Printf("Initializing OV7670 camera...\r\n");
-	if (OV7670_Init()) {
-		Serial_Printf("ERROR: OV7670 init failed\r\n");
-		while (1);
-	}
-	Serial_Printf("SUCCESS: OV7670 initialized\r\n");
-	OV7670_Effects_Set();
-	Serial_Printf("Camera effects set, ready for streaming\r\n");
-	Serial_Printf("=== System Ready - Starting Video Stream ===\r\n");
+	// Serial_Printf("Initializing OV7670 camera...\r\n");
+	// if (OV7670_Init()) {
+	// 	Serial_Printf("ERROR: OV7670 init failed\r\n");
+	// 	while (1);
+	// }
+	// Serial_Printf("SUCCESS: OV7670 initialized\r\n");
+	// OV7670_Effects_Set();
+	// Serial_Printf("Camera effects set, ready for streaming\r\n");
+	// Serial_Printf("=== System Ready - Starting Video Stream ===\r\n");
 
-	uint16_t frame_id = 0;
-	while (1) {
-		if (ov_sta) {
-			Serial_Printf("Frame %d: Starting transmission...\r\n", frame_id);
-			uint8_t result = camera_send_frame_over_wifi(frame_id);
-			if (result == 0) {
-				Serial_Printf("Frame %d: Transmission OK\r\n", frame_id);
-				frame_id++;
-			} else {
-				Serial_Printf("Frame %d: Transmission failed, error=%d\r\n", frame_id, result);
-			}
-		}
-	}
+	// uint16_t frame_id = 0;
+	// while (1) {
+	// 	if (ov_sta) {
+	// 		Serial_Printf("Frame %d: Starting transmission...\r\n", frame_id);
+	// 		uint8_t result = camera_send_frame_over_wifi(frame_id);
+	// 		if (result == 0) {
+	// 			Serial_Printf("Frame %d: Transmission OK\r\n", frame_id);
+	// 			frame_id++;
+	// 		} else {
+	// 			Serial_Printf("Frame %d: Transmission failed, error=%d\r\n", frame_id, result);
+	// 		}
+	// 	}
+	// }
 
     // while(1)
     // {
@@ -152,18 +154,19 @@ int main(void)
 	
 		//OS_CPU_SysTickInitFreq(84000000);
 		OSInit();
-		//OSTaskCreate((void *)Task_USART_test, (void *)0, &USART_test[99], 9);
+		//OSTaskCreate((void *)Task_USART_test, (void *)	0, &USART_test[99], 9);
 		q0=1;q1=0;q2=0;q3=0;
 		initializePIDControllers();
-		OSTaskCreate((void *)Task_PID, (void *)0, &PID[511], 7);
-		OSTaskCreateExt((void *)Task_BT, (void *)0, &BT[4095], 8, 8, &BT[0], sizeof(BT), (void *)0, OS_TASK_OPT_SAVE_FP);
-		OSTaskCreateExt((void *)Task_PoseCalcu, (void *)0, &PoseCalcu[511], 6, 6, &PoseCalcu[0], sizeof(PoseCalcu), (void *)0, OS_TASK_OPT_SAVE_FP);
-		OSTaskCreate((void *)Task_PWM_Signal_Check, (void *)0, &PWM_Check[255], 5);
+		//插上串口后会出现pwm输入异常值的情况，
+		OSTaskCreateExt((void *)Task_PID, (void *)0, &PID[PID_Task_Stack_size-1], 7, 7, &PID[0], PID_Task_Stack_size, (void *)0, OS_TASK_OPT_SAVE_FP | OS_TASK_OPT_STK_CHK | OS_TASK_OPT_STK_CLR);
+		OSTaskCreateExt((void *)Task_BT, (void *)0, &BT[BT_Task_Stack_size-1], 8, 8, &BT[0], BT_Task_Stack_size, (void *)0, OS_TASK_OPT_SAVE_FP | OS_TASK_OPT_STK_CHK | OS_TASK_OPT_STK_CLR);
+		OSTaskCreateExt((void *)Task_PoseCalcu, (void *)0, &PoseCalcu[PoseCalcu_Task_Stack_size-1], 6, 6, &PoseCalcu[0], PoseCalcu_Task_Stack_size, (void *)0, OS_TASK_OPT_SAVE_FP | OS_TASK_OPT_STK_CHK | OS_TASK_OPT_STK_CLR);
+		OSTaskCreateExt((void *)Task_PWM_Signal_Check, (void *)0, &PWM_Check[PWM_Check_Task_Stack_size-1], 5, 5, &PWM_Check[0], PWM_Check_Task_Stack_size, (void *)0, OS_TASK_OPT_SAVE_FP | OS_TASK_OPT_STK_CHK | OS_TASK_OPT_STK_CLR);
 
-		//OSTaskNameSet(7, (INT8U *)"GY86", &errr);
-		//OSTaskNameSet(8, (INT8U *)"Motor", &errr);
-		// OSTaskNameSet(9, (INT8U *)"BT", &errr);
-		// OSTaskNameSet(6, (INT8U *)"PoseCalcu", &errr);
+		OSTaskNameSet(5, (INT8U *)"PWM_Signal_Check", &errr);
+		OSTaskNameSet(7, (INT8U *)"PID", &errr);
+		OSTaskNameSet(8, (INT8U *)"BT", &errr);
+		OSTaskNameSet(6, (INT8U *)"PoseCalcu", &errr);
 
 		OS_TRACE_INIT();
 		OSStart();

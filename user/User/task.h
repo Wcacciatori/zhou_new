@@ -4,13 +4,17 @@
 //�سȺ��
 
 OS_STK USART_RECEIVE[100];//ʧ����������ջ
+#define PID_Task_Stack_size 1024
+#define BT_Task_Stack_size 2048
+#define PoseCalcu_Task_Stack_size 512
+#define PWM_Check_Task_Stack_size 512
 
-OS_STK USART_test[100];
-OS_STK	GY86[512];
-OS_STK	PID[512];
-OS_STK	BT[4096];
-OS_STK	PoseCalcu[512];
-OS_STK  PWM_Check[256];
+
+OS_STK	PID[PID_Task_Stack_size];
+OS_STK	BT[BT_Task_Stack_size];
+OS_STK	PoseCalcu[PoseCalcu_Task_Stack_size];
+OS_STK  PWM_Check[PWM_Check_Task_Stack_size];
+
 
 void Task_USART_test(void);
 void Task_PID(void);
