@@ -156,7 +156,9 @@ void Task_PWM_Signal_Check() {
             if(pwm_signal_valid[i] && 
                (current_time - last_pwm_update_time[i]) > PWM_SIGNAL_TIMEOUT) {
                 pwm_signal_valid[i] = 0;  // 标记信号无效
+				OS_ENTER_CRITICAL();
                 pwm_IN[i] = 1000;         // 设置为最小值或0
+				OS_EXIT_CRITICAL();		
             }
         }
         
