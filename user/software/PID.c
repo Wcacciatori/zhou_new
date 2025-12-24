@@ -221,9 +221,9 @@ void initializePIDControllers(){
 	PitchController_out.lastErr=0;
 	PitchController_out.U=0;
 
-	RollController_out.Kp=1.73;
-	RollController_out.Ki=0.01;
-	RollController_out.Kd=0;
+	RollController_out.Kp=15.00;
+	RollController_out.Ki=2.01;
+	RollController_out.Kd=0.1;
 	RollController_out.integral=0;
 	RollController_out.differential=0;
 	RollController_out.exp_value=0;
@@ -239,7 +239,7 @@ void initializePIDControllers(){
 	PitchController_in.lastErr=0;
 	PitchController_in.U=0;
 
-	RollController_in.Kp=1.9f;
+	RollController_in.Kp=1.0f;
 	RollController_in.Ki=0;
 	RollController_in.Kd=0;
 	RollController_in.integral=0;
@@ -328,7 +328,7 @@ float PID_Contral(){
 	PitchController.U = limit(PitchController.U += PitchController.deltU_in, 500, -500);
 	YawController.U   = limit(YawController.U 	+= YawController.deltU_in, 500, -500);
 #else
-	//roll角内外环
+	//roll角内外环:外环角度，内环角速度。调整策略是外环差不多能恢复了，调内环控制速度。
 	PID_Contral_(roll_Exp,roll,&RollController_out);
 	PID_Contral_(RollController_out.U,gyroData.x, &RollController_in);	
 	
@@ -350,7 +350,7 @@ float PID_Contral(){
 //		delay_ms(100);
 	OS_ENTER_CRITICAL();
 	if(pwm_IN[2]>1030)//大于1030说明遥控器打开
-		if(acc>1200){
+		if(acc>1100){
 			pwm_OUT[0] = acc +  RollController_in.U;
 			pwm_OUT[1] = acc -  RollController_in.U;
 			pwm_OUT[2] = acc +  RollController_in.U;
