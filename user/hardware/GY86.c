@@ -47,7 +47,7 @@ uint8_t MPU_ReadReg(uint8_t RegAddress){
 
 
 void MPU6050_Init(void){
-	MyIIC_Init();
+	//MyIIC_Init();
 	//todo：加速度计频率要和任务   就是这里！！频率！！
 	//todo：加速度计矫正还没改
 	MPU_WriteReg(MPU6050_PWR_MGMT_1, 0x01);
