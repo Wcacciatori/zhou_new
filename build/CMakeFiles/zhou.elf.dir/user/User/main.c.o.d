@@ -83,5 +83,6 @@ CMakeFiles/zhou.elf.dir/user/User/main.c.o: \
  /home/wjy/uestc/grade3/zhou/user/camera/sccb.h \
  /home/wjy/uestc/grade3/zhou/user/software/camera.h \
  /home/wjy/uestc/grade3/zhou/user/User/main.h \
+ /home/wjy/uestc/grade3/zhou/user/software/wifi.h \
  /home/wjy/uestc/grade3/zhou/user/camera/sccb.h \
  /home/wjy/uestc/grade3/zhou/user/User/task.h

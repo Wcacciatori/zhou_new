@@ -21,7 +21,7 @@
 extern gyro gyroData;
 extern volatile float yaw,pitch,roll;
 float w_yaw_Exp,pitch_Exp,roll_Exp;
-extern uint16_t pwm_IN[4];
+extern uint16_t pwm_IN[4];// 1-roll 2-pitch 3-acc 4-yaw
 extern uint16_t Receicer_lock;
 extern uint8_t pwm_signal_valid[4];
 
@@ -221,9 +221,9 @@ void initializePIDControllers(){
 	PitchController_out.lastErr=0;
 	PitchController_out.U=0;
 
-	RollController_out.Kp=15.00;
-	RollController_out.Ki=2.01;
-	RollController_out.Kd=0.1;
+	RollController_out.Kp=0.50f;
+	RollController_out.Ki=0.00;
+	RollController_out.Kd=0.0;
 	RollController_out.integral=0;
 	RollController_out.differential=0;
 	RollController_out.exp_value=0;
@@ -239,9 +239,9 @@ void initializePIDControllers(){
 	PitchController_in.lastErr=0;
 	PitchController_in.U=0;
 
-	RollController_in.Kp=1.0f;
-	RollController_in.Ki=0;
-	RollController_in.Kd=0;
+	RollController_in.Kp=12.0f;
+	RollController_in.Ki=3.0f;
+	RollController_in.Kd=25.0f;
 	RollController_in.integral=0;
 	RollController_in.differential=0;
 	RollController_in.exp_value=0;
@@ -288,13 +288,13 @@ out：三个控制器的ExpAngle
 */
 void ExpAngleByReceiver(uint16_t pwm_IN[4]){
 	/*
-		油门-右上下 - pwm[2]
-		偏航-右左右 - pwm[0]
-		俯仰-左上下 - pwm[1]
-		横滚-左左右	- pwm[3]
+		横滚-右左右	- pwm[0]
+		俯仰-右上下 - pwm[1]
+		油门-左上下 - pwm[2]
+		偏航-左左右 - pwm[3]
 	*/
 	pitch_Exp = limit((pwm_IN[1]-1500)*0.03f, 15, -15);
-	roll_Exp 	= limit((pwm_IN[3]-1500)*0.03f, 15, -15);
+	roll_Exp 	= limit((pwm_IN[0]-1500)*0.03f, 15, -15);
 	w_yaw_Exp = limit((pwm_IN[3]-1500)*0.10f, 50, -50);
 
 }

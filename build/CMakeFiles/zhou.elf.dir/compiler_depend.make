@@ -2289,6 +2289,7 @@ CMakeFiles/zhou.elf.dir/user/User/main.c.o: ../user/User/main.c \
   ../user/camera/sccb.h \
   ../user/software/camera.h \
   ../user/User/main.h \
+  ../user/software/wifi.h \
   ../user/camera/sccb.h \
   ../user/User/task.h
 
@@ -3123,7 +3124,8 @@ CMakeFiles/zhou.elf.dir/user/software/PID.c.o: ../user/software/PID.c \
   ../user/software/PID.h \
   ../user/camera/ov7670.h \
   ../user/camera/sccb.h \
-  ../user/software/camera.h
+  ../user/software/camera.h \
+  ../user/software/wifi.h
 
 CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.o: ../user/software/PoseCalculate.c \
   ../user/User/main.h \
@@ -3291,7 +3293,8 @@ CMakeFiles/zhou.elf.dir/user/software/camera.c.o: ../user/software/camera.c \
   ../user/software/PID.h \
   ../user/camera/ov7670.h \
   ../user/camera/sccb.h \
-  ../user/software/camera.h
+  ../user/software/camera.h \
+  ../user/software/wifi.h
 
 CMakeFiles/zhou.elf.dir/user/software/gaussnewton.c.o: ../user/software/gaussnewton.c \
   /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/stdio.h \
@@ -3316,6 +3319,92 @@ CMakeFiles/zhou.elf.dir/user/software/gaussnewton.c.o: ../user/software/gaussnew
   /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/string.h \
   /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/string.h \
   /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/math.h
+
+CMakeFiles/zhou.elf.dir/user/software/wifi.c.o: ../user/software/wifi.c \
+  ../user/software/wifi.h \
+  ../STM32_stdlib/Startup/stm32f4xx.h \
+  ../core/core_cm4.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/stdint.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/_default_types.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/features.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/_newlib_version.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/_intsup.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/_stdint.h \
+  ../core/core_cmInstr.h \
+  ../core/core_cmFunc.h \
+  ../core/core_cm4_simd.h \
+  ../STM32_stdlib/Startup/system_stm32f4xx.h \
+  ../user/User/stm32f4xx_conf.h \
+  ../STM32_stdlib/library/stm32f4xx_adc.h \
+  ../STM32_stdlib/library/stm32f4xx_crc.h \
+  ../STM32_stdlib/library/stm32f4xx_dbgmcu.h \
+  ../STM32_stdlib/library/stm32f4xx_dma.h \
+  ../STM32_stdlib/library/stm32f4xx_exti.h \
+  ../STM32_stdlib/library/stm32f4xx_flash.h \
+  ../STM32_stdlib/library/stm32f4xx_gpio.h \
+  ../STM32_stdlib/library/stm32f4xx_i2c.h \
+  ../STM32_stdlib/library/stm32f4xx_iwdg.h \
+  ../STM32_stdlib/library/stm32f4xx_pwr.h \
+  ../STM32_stdlib/library/stm32f4xx_rcc.h \
+  ../STM32_stdlib/library/stm32f4xx_rtc.h \
+  ../STM32_stdlib/library/stm32f4xx_sdio.h \
+  ../STM32_stdlib/library/stm32f4xx_spi.h \
+  ../STM32_stdlib/library/stm32f4xx_syscfg.h \
+  ../STM32_stdlib/library/stm32f4xx_tim.h \
+  ../STM32_stdlib/library/stm32f4xx_usart.h \
+  ../STM32_stdlib/library/stm32f4xx_wwdg.h \
+  ../STM32_stdlib/library/misc.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/stdio.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/_ansi.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/newlib.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/config.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/ieeefp.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/cdefs.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/13.2.1/include/stddef.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/13.2.1/include/stdarg.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/reent.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/_ansi.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/_types.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/_types.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/lock.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/stdio.h \
+  ../user/system/Delay.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/string.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/sys/string.h \
+  ../user/hardware/Serial.h \
+  ../user/User/main.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/stdlib.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/machine/stdlib.h \
+  ../user/hardware/GY86.h \
+  ../user/hardware/MyIIC.h \
+  ../user/hardware/OLED.h \
+  ../user/system/Power.h \
+  ../user/hardware/PWM.h \
+  ../user/hardware/Receiver.h \
+  ../user/hardware/Receiver_L.h \
+  ../OS/os.h \
+  ../OS/ucos_ii.h \
+  ../Script/app_cfg.h \
+  ../Script/os_cfg.h \
+  ../OS/os_cpu.h \
+  ../OS/os_trace.h \
+  ../SEGGER/Sys_View_Src/os_trace_events.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW.h \
+  ../SEGGER/Sys_View_Src/SEGGER.h \
+  ../SEGGER/Sys_View_Config/Global.h \
+  ../SEGGER/Sys_View_Src/SEGGER_SYSVIEW_ConfDefaults.h \
+  ../SEGGER/Sys_View_Config/SEGGER_SYSVIEW_Conf.h \
+  ../SEGGER/Sys_View_Config/SEGGER_RTT_Conf.h \
+  ../OS/ucos_ii.h \
+  ../SEGGER/Sys_View_Config/os_cfg_trace.h \
+  /home/wjy/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/math.h \
+  ../user/software/PoseCalculate.h \
+  ../user/software/PID.h \
+  ../user/camera/ov7670.h \
+  ../user/camera/sccb.h \
+  ../user/software/camera.h \
+  ../user/software/wifi.h
 
 CMakeFiles/zhou.elf.dir/user/system/Delay.c.o: ../user/system/Delay.c \
   ../STM32_stdlib/Startup/stm32f4xx.h \
@@ -3435,6 +3524,8 @@ CMakeFiles/zhou.elf.dir/user/system/Power.c.o: ../user/system/Power.c \
 ../user/User/task.c:
 
 ../user/User/stm32f4xx_it.c:
+
+../user/software/wifi.h:
 
 ../user/software/camera.h:
 
@@ -3609,6 +3700,8 @@ CMakeFiles/zhou.elf.dir/user/system/Power.c.o: ../user/system/Power.c \
 ../STM32_stdlib/library/stm32f4xx_sdio.c:
 
 ../STM32_stdlib/Startup/stm32f4xx.h:
+
+../user/software/wifi.c:
 
 ../user/system/Power.h:
 
