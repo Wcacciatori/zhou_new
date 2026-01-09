@@ -221,9 +221,9 @@ void initializePIDControllers(){
 	PitchController_out.lastErr=0;
 	PitchController_out.U=0;
 
-	RollController_out.Kp=0.50f;
-	RollController_out.Ki=0.00;
-	RollController_out.Kd=0.0;
+	RollController_out.Kp=0.5f;
+	RollController_out.Ki=0.00f;
+	RollController_out.Kd=0.0f;
 	RollController_out.integral=0;
 	RollController_out.differential=0;
 	RollController_out.exp_value=0;
@@ -239,7 +239,7 @@ void initializePIDControllers(){
 	PitchController_in.lastErr=0;
 	PitchController_in.U=0;
 
-	RollController_in.Kp=12.0f;
+	RollController_in.Kp=12.5f;
 	RollController_in.Ki=3.0f;
 	RollController_in.Kd=25.0f;
 	RollController_in.integral=0;
@@ -361,11 +361,13 @@ float PID_Contral(){
 			pwm_OUT[2] = acc; 
 			pwm_OUT[3] = acc; 
 		}
-	else {//小于1030遥控器关闭或油门太小 各个输出归零
+	else {//小于1030遥控器关闭或油门太小 各个输出归零,同时重置积分项
 		pwm_OUT[0] =1000;
 		pwm_OUT[1] =1000;
 		pwm_OUT[2] =1000;
 		pwm_OUT[3] =1000;
+		initializePIDControllers();
+
 	}
 	OS_EXIT_CRITICAL();
 
