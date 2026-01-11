@@ -124,7 +124,7 @@ void Task_PoseCalcu(){
 			//updateAngleTmp(&q0, &q1, &q2, &q3);
 			
 			OS_EXIT_CRITICAL();
-			OSTimeDly(1);//1000HZ
+			OSTimeDly(1);//100HZ ： 其实姿态解算给的频率是150hz
 	}
 
 }
@@ -144,7 +144,7 @@ void Task_PID()
 		PWM_SetDuty1(pwm_OUT[2]);
 		PWM_SetDuty4(pwm_OUT[3]);	
 		OS_EXIT_CRITICAL();			
-	OSTimeDly(5);
+	OSTimeDly(1);//100Hz
 	}
 }
 void Task_PWM_Signal_Check() {

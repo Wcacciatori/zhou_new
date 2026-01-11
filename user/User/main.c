@@ -25,17 +25,17 @@ void SysTick_Init(void){
 	RCC_PCLK2Config(RCC_HCLK_Div1);
 	RCC_PLLCmd(ENABLE);
 	
-	//����flash
+	//设置flash
 	FLASH->ACR |= FLASH_ACR_PRFTEN;
 	FLASH->ACR |= FLASH_ACR_LATENCY_2WS;
 	
-	//ʹ��ϵͳʱ��
+	//使能系统时钟
 	while(RCC_GetFlagStatus(RCC_FLAG_PLLRDY)!=SET);
 	RCC_SYSCLKConfig(RCC_SYSCLKSource_PLLCLK);
 	
 	RCC_ClocksTypeDef RCC_Clocks;
 	RCC_GetClocksFreq(&RCC_Clocks);
-	SysTick_Config(RCC_Clocks.SYSCLK_Frequency/OS_TICKS_PER_SEC);//para_In=�����ж�֮��ĵδ���
+	SysTick_Config(RCC_Clocks.SYSCLK_Frequency/OS_TICKS_PER_SEC);
 }
 void Delay(__IO uint32_t nCount)
 {
@@ -75,53 +75,7 @@ int main(void)
 		Motor_Init();
 		Serial_Printf("ok");
 
-	// Serial_Printf("=== WiFi Camera System Starting ===\r\n");
-	// Serial_Printf("System initialized at 84MHz\r\n");
-	// Serial_Printf("Debug Serial: USART1 (115200 baud)\r\n");
-	// Serial_Printf("WiFi Serial: USART6 (4608000 baud)\r\n");
-	// Serial_Printf("Target WiFi: %s\r\n", WIFI_CFG_SSID);
-	// Serial_Printf("Target Host: %s:%d\r\n", WIFI_CFG_HOST, WIFI_CFG_PORT);
 
-	// Serial_Printf("Starting WiFi connection...\r\n");
-	
-	// /* 自动检测ESP8266波特率 */
-	// Serial_Printf("Auto-detecting ESP8266 baudrate...\r\n");
-	// if (WifiSerial_AutoDetectBaudrate()) {
-	// 	Serial_Printf("SUCCESS: ESP8266 baudrate detected\r\n");
-	// } else {
-	// 	Serial_Printf("ERROR: Failed to detect ESP8266 baudrate, using default 115200\r\n");
-	// 	WifiSerial_ReconfigBaudrate(115200);
-	// }
-	
-	// if (Wifi_Connect_AP_TCP(WIFI_CFG_SSID, WIFI_CFG_PWD, WIFI_CFG_HOST, WIFI_CFG_PORT) != 0) {
-	// 	Serial_Printf("ERROR: WiFi connect failed, check SSID/PWD/host.\r\n");
-	// 	while (1);
-	// }
-	// Serial_Printf("SUCCESS: WiFi connected, TCP to %s:%d\r\n", WIFI_CFG_HOST, WIFI_CFG_PORT);
-
-	// Serial_Printf("Initializing OV7670 camera...\r\n");
-	// if (OV7670_Init()) {
-	// 	Serial_Printf("ERROR: OV7670 init failed\r\n");
-	// 	while (1);
-	// }
-	// Serial_Printf("SUCCESS: OV7670 initialized\r\n");
-	// OV7670_Effects_Set();
-	// Serial_Printf("Camera effects set, ready for streaming\r\n");
-	// Serial_Printf("=== System Ready - Starting Video Stream ===\r\n");
-
-	// uint16_t frame_id = 0;
-	// while (1) {
-	// 	if (ov_sta) {
-	// 		Serial_Printf("Frame %d: Starting transmission...\r\n", frame_id);
-	// 		uint8_t result = camera_send_frame_over_wifi(frame_id);
-	// 		if (result == 0) {
-	// 			Serial_Printf("Frame %d: Transmission OK\r\n", frame_id);
-	// 			frame_id++;
-	// 		} else {
-	// 			Serial_Printf("Frame %d: Transmission failed, error=%d\r\n", frame_id, result);
-	// 		}
-	// 	}
-	// }
 
     // while(1)
     // {
