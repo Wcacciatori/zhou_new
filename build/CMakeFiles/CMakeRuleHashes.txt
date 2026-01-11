@@ -1,4 +1,0 @@
-# Hashes of file build rules.
-36e9e92e48bcbc118aed1fb782086cd2 CMakeFiles/flash
-434aa3f281e513b787587ad41e31e4cf CMakeFiles/stlink_flash
-77660a272fd5fad50b830b179bca47b2 CMakeFiles/zhou.bin

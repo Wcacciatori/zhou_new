@@ -1,6 +1,0 @@
-/home/wjy/uestc/grade3/zhou/build/CMakeFiles/zhou.elf.dir
-/home/wjy/uestc/grade3/zhou/build/CMakeFiles/zhou.bin.dir
-/home/wjy/uestc/grade3/zhou/build/CMakeFiles/flash.dir
-/home/wjy/uestc/grade3/zhou/build/CMakeFiles/stlink_flash.dir
-/home/wjy/uestc/grade3/zhou/build/CMakeFiles/edit_cache.dir
-/home/wjy/uestc/grade3/zhou/build/CMakeFiles/rebuild_cache.dir
