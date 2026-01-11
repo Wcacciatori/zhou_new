@@ -2377,7 +2377,8 @@ CMakeFiles/zhou.elf.dir/user/User/stm32f4xx_it.c.o: ../user/User/stm32f4xx_it.c 
   ../user/camera/ov7670.h \
   ../user/camera/sccb.h \
   ../user/software/camera.h \
-  ../user/User/main.h
+  ../user/User/main.h \
+  ../user/software/wifi.h
 
 CMakeFiles/zhou.elf.dir/user/User/task.c.o: ../user/User/task.c \
   ../user/User/main.h \
@@ -2462,7 +2463,8 @@ CMakeFiles/zhou.elf.dir/user/User/task.c.o: ../user/User/task.c \
   ../user/camera/ov7670.h \
   ../user/camera/sccb.h \
   ../user/software/camera.h \
-  ../user/User/main.h
+  ../user/User/main.h \
+  ../user/software/wifi.h
 
 CMakeFiles/zhou.elf.dir/user/camera/main_bak.c.o: ../user/camera/main_bak.c \
   ../STM32_stdlib/Startup/stm32f4xx.h \
@@ -2785,7 +2787,8 @@ CMakeFiles/zhou.elf.dir/user/hardware/PWM.c.o: ../user/hardware/PWM.c \
   ../user/software/PID.h \
   ../user/camera/ov7670.h \
   ../user/camera/sccb.h \
-  ../user/software/camera.h
+  ../user/software/camera.h \
+  ../user/software/wifi.h
 
 CMakeFiles/zhou.elf.dir/user/hardware/Receiver.c.o: ../user/hardware/Receiver.c \
   ../user/User/main.h \
@@ -2869,7 +2872,8 @@ CMakeFiles/zhou.elf.dir/user/hardware/Receiver.c.o: ../user/hardware/Receiver.c 
   ../user/software/PID.h \
   ../user/camera/ov7670.h \
   ../user/camera/sccb.h \
-  ../user/software/camera.h
+  ../user/software/camera.h \
+  ../user/software/wifi.h
 
 CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.o: ../user/hardware/Receiver_L.c \
   ../user/hardware/Receiver_L.h \
@@ -2955,7 +2959,8 @@ CMakeFiles/zhou.elf.dir/user/hardware/Receiver_L.c.o: ../user/hardware/Receiver_
   ../user/software/PID.h \
   ../user/camera/ov7670.h \
   ../user/camera/sccb.h \
-  ../user/software/camera.h
+  ../user/software/camera.h \
+  ../user/software/wifi.h
 
 CMakeFiles/zhou.elf.dir/user/hardware/Serial.c.o: ../user/hardware/Serial.c \
   ../user/hardware/Serial.h \
@@ -3040,7 +3045,8 @@ CMakeFiles/zhou.elf.dir/user/hardware/Serial.c.o: ../user/hardware/Serial.c \
   ../user/software/PID.h \
   ../user/camera/ov7670.h \
   ../user/camera/sccb.h \
-  ../user/software/camera.h
+  ../user/software/camera.h \
+  ../user/software/wifi.h
 
 CMakeFiles/zhou.elf.dir/user/software/PID.c.o: ../user/software/PID.c \
   ../user/User/main.h \
@@ -3209,7 +3215,8 @@ CMakeFiles/zhou.elf.dir/user/software/PoseCalculate.c.o: ../user/software/PoseCa
   ../user/software/PID.h \
   ../user/camera/ov7670.h \
   ../user/camera/sccb.h \
-  ../user/software/camera.h
+  ../user/software/camera.h \
+  ../user/software/wifi.h
 
 CMakeFiles/zhou.elf.dir/user/software/camera.c.o: ../user/software/camera.c \
   ../user/User/main.h \

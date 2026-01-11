@@ -12,7 +12,10 @@
 				todo：yaw pid控制器需要重新考虑，好像不用串级，单级就行了,DONE
 				TODO:检测pwmout按理来说应该输出越来越多才对
 	11.28 问题：遥控器关闭时依然旋转。油门输入输出异常：摇杆在中间时电机不转，摇杆在两边时转的猛烈
+	有个问题：积分是否要清零？还是加个上限？
 */
+
+const float INT_MAX = 40.0f;      // 积分限幅
 
 #define dT 0.01
 
@@ -27,6 +30,7 @@ extern uint8_t pwm_signal_valid[4];
 
 uint16_t pwm_OUT[4]={0};
 
+float limit(float data, float max, float min);
 //ExpAngle exp_angle;
 //uint16_t Speed;//限幅后的油门
 
@@ -256,7 +260,8 @@ void PID_Contral_(float exp_value, float test_value, PIDController_New *PIDContr
 	
 	//计算积分
 	PIDController->integral += err*dT;
-	
+	PIDController->integral = limit(PIDController->integral, INT_MAX, -INT_MAX);
+
 	//计算微分
 	PIDController->differential = err - PIDController->lastErr;
 	
@@ -328,26 +333,22 @@ float PID_Contral(){
 	PitchController.U = limit(PitchController.U += PitchController.deltU_in, 500, -500);
 	YawController.U   = limit(YawController.U 	+= YawController.deltU_in, 500, -500);
 #else
-	//roll角内外环:外环角度，内环角速度。调整策略是外环差不多能恢复了，调内环控制速度。
-	PID_Contral_(roll_Exp,roll,&RollController_out);
-	PID_Contral_(RollController_out.U,gyroData.x, &RollController_in);	
-	
-	//pitch角内外环
-	PID_Contral_(pitch_Exp,pitch,&PitchController_out);
-	PID_Contral_(PitchController_out.U,gyroData.y, &PitchController_in);	
-	
-	//yaw角
-	PID_Contral_(w_yaw_Exp,gyroData.z,&YawController);
-	
+	//roll角内外环:外环角度，内环角速度。调整策略是先调内环，在适度调整一下外环pi。
+	//达到起飞油门后再开始pid
+	if(acc>1100){
+		PID_Contral_(roll_Exp,roll,&RollController_out);
+		PID_Contral_(RollController_out.U,gyroData.x, &RollController_in);	
+		
+		//pitch角内外环
+		PID_Contral_(pitch_Exp,pitch,&PitchController_out);
+		PID_Contral_(PitchController_out.U,gyroData.y, &PitchController_in);	
+		
+		//yaw角
+		PID_Contral_(w_yaw_Exp,gyroData.z,&YawController);
+	}
 	
 #endif
 	
-	//问题：U没东西？？！ 控制器设置的锅；已解决，原因：忘记控制器初始化
-//		Serial_Printf("roll_U%f\r\n ", RollController.U);
-//		Serial_Printf("pitch_U:%f\r\n", PitchController.U);
-//		Serial_Printf("w_yaw_U:%f\r\n ", YawController.U);
-//		Serial_Printf("\r\n");
-//		delay_ms(100);
 	OS_ENTER_CRITICAL();
 	if(pwm_IN[2]>1030)//大于1030说明遥控器打开
 		if(acc>1100){
@@ -361,7 +362,7 @@ float PID_Contral(){
 			pwm_OUT[2] = acc; 
 			pwm_OUT[3] = acc; 
 		}
-	else {//小于1030遥控器关闭或油门太小 各个输出归零,同时重置积分项
+	else {//小于1030遥控器关闭或油门太小 各个输出归零,同时重置控制器(主要是积分项)
 		pwm_OUT[0] =1000;
 		pwm_OUT[1] =1000;
 		pwm_OUT[2] =1000;
