@@ -138,13 +138,13 @@ void Task_PID()
 //				PWM_SetDuty2(pwm_OUT[1]);
 //				PWM_SetDuty1(pwm_OUT[2]);
 //				PWM_SetDuty4(pwm_OUT[3]);		
-		//如何解决信号紊乱？？？？
-		PWM_SetDuty3(pwm_OUT[0]);
+		//pc6789对应通道1234，在飞机上的位置为左上，右上，左下，右下
+		PWM_SetDuty1(pwm_OUT[0]);
 		PWM_SetDuty2(pwm_OUT[1]);
-		PWM_SetDuty1(pwm_OUT[2]);
+		PWM_SetDuty3(pwm_OUT[2]);
 		PWM_SetDuty4(pwm_OUT[3]);	
 		OS_EXIT_CRITICAL();			
-	OSTimeDly(1);//100Hz
+	OSTimeDly(1);//100Hzs
 	}
 }
 void Task_PWM_Signal_Check() {
