@@ -226,7 +226,7 @@ void initializePIDControllers(){
 	PitchController_out.U=0;
 
 	RollController_out.Kp=0.5f;
-	RollController_out.Ki=0.3f;
+	RollController_out.Ki=0.1f;
 	RollController_out.Kd=0.0f;
 	RollController_out.integral=0;
 	RollController_out.differential=0;
@@ -236,7 +236,7 @@ void initializePIDControllers(){
 	
 	PitchController_in.Kp=9.5f;
 	PitchController_in.Ki=0.0f;
-	PitchController_in.Kd=46.0f;
+	PitchController_in.Kd=30.0f;
 	PitchController_in.integral=0;
 	PitchController_in.differential=0;
 	PitchController_in.exp_value=0;
