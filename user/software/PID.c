@@ -15,12 +15,12 @@
 	有个问题：积分是否要清零？还是加个上限？
 */
 
-const float INT_MAX = 40.0f;      // 积分限幅
+const float INT_MAX = 50.0f;      // 积分限幅
 
-#define dT 0.01
+#define dT 0.002
 
 #define pid_version 1 //1是新版本，0是旧版本
-
+#define ERROR_THRESHOLD 0.5
 extern gyro gyroData;
 extern volatile float yaw,pitch,roll;
 float w_yaw_Exp,pitch_Exp,roll_Exp;
@@ -31,6 +31,10 @@ extern uint8_t pwm_signal_valid[4];
 uint16_t pwm_OUT[4]={0};
 
 float limit(float data, float max, float min);
+
+static float filtered_differential = 0.0f; // 上一次滤波后的微分值
+const float alpha = 0.5f;                  // 滤波系数，可根据实际情况调整，越大则越相信当前值
+
 //ExpAngle exp_angle;
 //uint16_t Speed;//限幅后的油门
 
@@ -207,9 +211,9 @@ PIDController_New RollController_in;
 PIDController_New PitchController_out;
 PIDController_New RollController_out;
 void initializePIDControllers(){
-	YawController.Kp=1.0f;
+	YawController.Kp=0.0f;
 	YawController.Ki=0.0f;
-	YawController.Kd=0.5f;
+	YawController.Kd=0.0f;
 	YawController.integral=0;
 	YawController.differential=0;
 	YawController.exp_value=0;
@@ -217,7 +221,7 @@ void initializePIDControllers(){
 	YawController.U=0;
 	
 	PitchController_out.Kp=0.5f;
-	PitchController_out.Ki=0.3f;
+	PitchController_out.Ki=0.0f;
 	PitchController_out.Kd=0.0f;
 	PitchController_out.integral=0;
 	PitchController_out.differential=0;
@@ -234,39 +238,67 @@ void initializePIDControllers(){
 	RollController_out.lastErr=0;
 	RollController_out.U=0;
 	
-	PitchController_in.Kp=9.5f;
+	PitchController_in.Kp=3.0f;
 	PitchController_in.Ki=0.0f;
-	PitchController_in.Kd=30.0f;
+	PitchController_in.Kd=0.0f;
 	PitchController_in.integral=0;
 	PitchController_in.differential=0;
 	PitchController_in.exp_value=0;
 	PitchController_in.lastErr=0;
 	PitchController_in.U=0;
 
-	RollController_in.Kp=9.5f;
-	RollController_in.Ki=0.0f;
-	RollController_in.Kd=46.0f;
+	RollController_in.Kp=4.7f;
+	RollController_in.Ki=0.8f;
+	RollController_in.Kd=15.0f;
 	RollController_in.integral=0;
 	RollController_in.differential=0;
 	RollController_in.exp_value=0;
 	RollController_in.lastErr=0;
 	RollController_in.U=0;
 }
-
-void PID_Contral_(float exp_value, float test_value, PIDController_New *PIDController){
+void PID_Contral_out(float exp_value, float test_value, float diff, PIDController_New *PIDController){
 	float err;
+
 	//计算误差
 	err = exp_value - test_value;
 	
 	//计算积分
-	PIDController->integral += err*dT;
+	PIDController->integral +=  PIDController->Ki * err * dT;
+	PIDController->integral = limit(PIDController->integral, INT_MAX, -INT_MAX);
+	// if (fabs(err) < ERROR_THRESHOLD) {
+	// 	PIDController->integral = 0.0f; // 清除积分项
+	// }
+	//计算微分
+	PIDController->differential = -diff;
+	
+	// 对微分项进行低通滤波
+	filtered_differential = alpha * PIDController->differential + (1 - alpha) * filtered_differential;
+
+	//计算结果
+	PIDController->U = PIDController->Kp * err + PIDController->integral + PIDController->Kd * filtered_differential;
+
+	//存储err
+	PIDController->lastErr = err;
+}
+
+void PID_Contral_in(float exp_value, float test_value, PIDController_New *PIDController){
+	float err;
+
+	//计算误差
+	err = exp_value - test_value;
+	
+	//计算积分
+	PIDController->integral += PIDController->Ki * err * dT;
 	PIDController->integral = limit(PIDController->integral, INT_MAX, -INT_MAX);
 
 	//计算微分
 	PIDController->differential = err - PIDController->lastErr;
 	
+	// 对微分项进行低通滤波
+	filtered_differential = alpha * PIDController->differential + (1 - alpha) * filtered_differential;
+
 	//计算结果
-	PIDController->U = PIDController->Kp*err + PIDController->Ki*PIDController->integral + PIDController->Kd*PIDController->differential;
+	PIDController->U = PIDController->Kp * err + PIDController->integral + PIDController->Kd * filtered_differential;
 
 	//存储err
 	PIDController->lastErr = err;
@@ -323,7 +355,7 @@ float PID_Contral(){
 	} else {
 		acc = limit(pwm_IN[2], 2000, 1000);
 	}
-	OS_EXIT_CRITICAL();
+	//OS_EXIT_CRITICAL();
 #if pid_version == 0
 	RollPID_Contral(roll_Exp, roll, gyroData.x, &RollController);
 	PitchPID_Contral(pitch_Exp, pitch, gyroData.y, &PitchController);
@@ -335,27 +367,31 @@ float PID_Contral(){
 #else
 	//roll角内外环:外环角度，内环角速度。调整策略是先调内环，在适度调整一下外环pi。
 	//达到起飞油门后再开始pid
-	if(acc>1100){
-		PID_Contral_(roll_Exp,roll,&RollController_out);
-		PID_Contral_(RollController_out.U,gyroData.x, &RollController_in);	
+	if(acc>1200){
+		PID_Contral_out(roll_Exp,roll, gyroData.x, &RollController_out);
+		PID_Contral_in(RollController_out.U,gyroData.x, &RollController_in);	
 		
 		//pitch角内外环
-		PID_Contral_(pitch_Exp,pitch,&PitchController_out);
-		PID_Contral_(PitchController_out.U,gyroData.y, &PitchController_in);	
+		PID_Contral_out(pitch_Exp,pitch,gyroData.y,&PitchController_out);
+		PID_Contral_in(PitchController_out.U,gyroData.y, &PitchController_in);	
 		
 		//yaw角
-		PID_Contral_(w_yaw_Exp,gyroData.z,&YawController);
+		PID_Contral_in(w_yaw_Exp,gyroData.z,&YawController);
 	}
 	
 #endif
 	
-	OS_ENTER_CRITICAL();
+	//OS_ENTER_CRITICAL();
 	if(pwm_IN[2]>1030)//大于1030说明遥控器打开
-		if(acc>1100){
-			pwm_OUT[0] = limit(acc +  RollController_in.U - PitchController_in.U + YawController.U, 2000, 1000);
-			pwm_OUT[1] = limit(acc -  RollController_in.U - PitchController_in.U - YawController.U, 2000, 1000);
-			pwm_OUT[2] = limit(acc +  RollController_in.U + PitchController_in.U - YawController.U, 2000, 1000);
-			pwm_OUT[3] = limit(acc -  RollController_in.U + PitchController_in.U + YawController.U, 2000, 1000);
+		if(acc>1200){
+// +  RollController_in.U
+// -  RollController_in.U
+// +  RollController_in.U
+// -  RollController_in.U
+			pwm_OUT[0] = limit(acc  - PitchController_in.U + YawController.U, 2000, 1000);
+			pwm_OUT[1] = limit(acc  - PitchController_in.U - YawController.U, 2000, 1000);
+			pwm_OUT[2] = limit(acc  + PitchController_in.U - YawController.U, 2000, 1000);
+			pwm_OUT[3] = limit(acc  + PitchController_in.U + YawController.U, 2000, 1000);
 		}else{ //保证飞机正常起飞
 			pwm_OUT[0] = acc; 
 			pwm_OUT[1] = acc; 
