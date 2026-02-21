@@ -1,14 +1,14 @@
 #include "main.h"
 /*
-²½Öè
-	0.¶¨ÒåËÄÔªÊý£¬Å·À­½Ç£¬ÊÕ¼¯½ÇËÙ¶È£¬ÊÕ¼¯¼ÓËÙ¶È£¬¶¨ÒådeltT
-	1.Áú¸ñ¿âËþÇóÎ¢·Ö·½³ÌµÃµ½ËÄÔªÊý
-	2.¸ù¾Ý¼ÓËÙ¶È¼ÆµÄÖµÓëËÄÔªÊý×ËÌ¬¾ØÕóÖÐµÄÖØÁ¦·ÖÁ¿Îó²î½øÐÐ½ÃÕý£¨ÈÚºÏËã·¨£©:ÓÃÀ´Ëã¼ÓËÙ¶È¼Æ¶Ô×ËÌ¬ËÄÔªÊýµÄÓ°Ïì£¨ÌÝ¶È£©
-	3.ËÄÔªÊý¹éÒ»»¯£¿£ºÎªÁË±£Ö¤Î¢·Ö·½³ÌÕýÈ·½â£¨ÆäÖÐ½«n*n¿´×÷-1£©
+ï¿½ï¿½ï¿½ï¿½
+	0.ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ôªï¿½ï¿½ï¿½ï¿½Å·ï¿½ï¿½ï¿½Ç£ï¿½ï¿½Õ¼ï¿½ï¿½ï¿½ï¿½Ù¶È£ï¿½ï¿½Õ¼ï¿½ï¿½ï¿½ï¿½Ù¶È£ï¿½ï¿½ï¿½ï¿½ï¿½deltT
+	1.ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Î¢ï¿½Ö·ï¿½ï¿½ÌµÃµï¿½ï¿½ï¿½Ôªï¿½ï¿½
+	2.ï¿½ï¿½ï¿½Ý¼ï¿½ï¿½Ù¶È¼Æµï¿½Öµï¿½ï¿½ï¿½ï¿½Ôªï¿½ï¿½ï¿½ï¿½Ì¬ï¿½ï¿½ï¿½ï¿½ï¿½Ðµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Úºï¿½ï¿½ã·¨ï¿½ï¿½:ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ù¶È¼Æ¶ï¿½ï¿½ï¿½Ì¬ï¿½ï¿½Ôªï¿½ï¿½ï¿½ï¿½Ó°ï¿½ì£¨ï¿½Ý¶È£ï¿½
+	3.ï¿½ï¿½Ôªï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½Ë±ï¿½Ö¤Î¢ï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½È·ï¿½â£¨ï¿½ï¿½ï¿½Ð½ï¿½n*nï¿½ï¿½ï¿½ï¿½-1ï¿½ï¿½
 	else
 */
-//#define beta 0.8f     //Ô½Ð¡Ô½½Ó½üÍÓÂÝÒÇ£¬¼´Ô½ÎÈ¶¨µ«ÊÇÆ¯ÒÆÍ¬Ê±Ô½ÑÏÖØ
-//#define deltT 0.05f  //Ô½Ð¡Ô½²»»Î£¬µ«ÊÇ½Ç¶È±ä»¯Á¿¸ú²»ÉÏ£¬Ô½´ó·´Ó¦Ô½¿ì
+//#define beta 0.8f     //Ô½Ð¡Ô½ï¿½Ó½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç£ï¿½ï¿½ï¿½Ô½ï¿½È¶ï¿½ï¿½ï¿½ï¿½ï¿½Æ¯ï¿½ï¿½Í¬Ê±Ô½ï¿½ï¿½ï¿½ï¿½
+//#define deltT 0.05f  //Ô½Ð¡Ô½ï¿½ï¿½ï¿½Î£ï¿½ï¿½ï¿½ï¿½Ç½Ç¶È±ä»¯ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï£ï¿½Ô½ï¿½ï¿½Ó¦Ô½ï¿½ï¿½
 #define PI 3.14159265358979323846
 
 #define sampleFreq	150.0f		// sample frequency in Hz
@@ -31,9 +31,9 @@ mag magData;//test
 float invSqrt(float x);
 void qAccCompute(float *q0Acc,float *q1Acc,float *q2Acc,float *q3Acc);
 void updateQuaternion(float *q0gyro,float *q1gyro,float *q2gyro,float *q3gyro);
-//Ã¿´Î¸üÐÂÇ°ÐèÒª×ö¹éÒ»ºõ£¿»òÕß¸üÐÂºóµÚÒ»Ê±¼ä×ö¹éÒ»Ò²¿ÉÒÔ£¡
+//Ã¿ï¿½Î¸ï¿½ï¿½ï¿½Ç°ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¸ï¿½ï¿½Âºï¿½ï¿½Ò»Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»Ò²ï¿½ï¿½ï¿½Ô£ï¿½
 
-//ËÄÔªÊý×ªÅ·À­½Ç
+//ï¿½ï¿½Ôªï¿½ï¿½×ªÅ·ï¿½ï¿½ï¿½ï¿½
 void AttitudeSolver_GetEulerAngles(float *roll, float *pitch, float *yaw) {
     *roll = atan2f(2.0f * (q0 * q1 + q2 * q3), 1.0f - 2.0f * (q1 * q1 + q2 * q2)) * 57.2958f;  // ?????
     *pitch = asinf(2.0f * (q0 * q2 - q3 * q1)) * 57.2958f;
@@ -44,9 +44,9 @@ void AttitudeSolver_GetEulerAngles(float *roll, float *pitch, float *yaw) {
 //
 //void madgwick(float *q0,float *q1,float *q2,float *q3){
 //	
-//	//ÌÝ¶ÈÏÂ½µ
+//	//ï¿½Ý¶ï¿½ï¿½Â½ï¿½
 //	int i=0,j=0,k=0;
-//	float recipNorm;//Æ½·½ºÍ¿ª¸ùºÅ·ÖÖ®1
+//	float recipNorm;//Æ½ï¿½ï¿½ï¿½Í¿ï¿½ï¿½ï¿½ï¿½Å·ï¿½Ö®1
 //	float grad[4];
 //	float s0, s1, s2, s3;
 //	float qDot[4];
@@ -106,7 +106,7 @@ void AttitudeSolver_GetEulerAngles(float *roll, float *pitch, float *yaw) {
 //	*q2 += qDot[2]*deltT;
 //	*q3 += qDot[3]*deltT;
 ////	
-////	//¹éÒ»»¯
+////	//ï¿½ï¿½Ò»ï¿½ï¿½
 
 //	recipNorm = invSqrt((*q0) * (*q0) + (*q1) * (*q1) + (*q2) * (*q2) + (*q3) * (*q3));
 //	*q0 *= recipNorm;
@@ -134,7 +134,7 @@ void AttitudeSolver_GetEulerAngles(float *roll, float *pitch, float *yaw) {
 //	pitch = atan2(2*(q0q1+q2q3), 1-2*q2q2-2*q1q1);	
 //	roll = asin(2*(q0q2-q1q3));
 //	yaw = atan2(2*(q0q3+q1q2), (1-2*(q3q3+q2q2)));
-////pÆäÊµÊÇyaw£¬rollÆäÊµÊÇpi
+////pï¿½ï¿½Êµï¿½ï¿½yawï¿½ï¿½rollï¿½ï¿½Êµï¿½ï¿½pi
 ////		yaw *= (180.0/PI);
 ////		pitch *= 0;
 ////		roll *= 0;	
@@ -334,7 +334,7 @@ float invSqrt(float x) {
 
 
 //void qAccCompute(float *q0Acc,float *q1Acc,float *q2Acc,float *q3Acc){
-//	//ÌÝ¶ÈÏÂ½µ
+//	//ï¿½Ý¶ï¿½ï¿½Â½ï¿½
 //	//
 //	int i=0,j=0,k=0;
 //	
@@ -372,15 +372,15 @@ float invSqrt(float x) {
 //     }
 //  }
 //	
-//	//¼ÆËãÌÝ¶È
+//	//ï¿½ï¿½ï¿½ï¿½ï¿½Ý¶ï¿½
 //	for (i = 0; i < 4; i++) {
 //				grad[i]=0;
 //					for (j = 0; j < 3; j++) {
 //									grad[i] += J_T[i][j] * e[j];
 //					}
 //	}
-//	//ÌÝ¶Èµ¥Î»»¯
-//	float quadSum;//Æ½·½ºÍ
+//	//ï¿½Ý¶Èµï¿½Î»ï¿½ï¿½
+//	float quadSum;//Æ½ï¿½ï¿½ï¿½ï¿½
 //	quadSum = (float)sqrt(grad[0] * grad[0] + grad[1] * grad[1] + grad[2] * grad[2] + grad[3] * grad[3]);
 //	grad[0] /= quadSum;
 //	grad[1] /= quadSum;
@@ -411,8 +411,8 @@ float invSqrt(float x) {
 //	*q2gyro += (gyroData.x*(*q3gyro)+gyroData.y*(*q0gyro)-gyroData.z*(*q1gyro))*deltT/2*0.01;
 //	*q3gyro += (-gyroData.x*(*q2gyro)+gyroData.y*(*q1gyro)+gyroData.z*(*q0gyro))*deltT/2*0.01;
 //	
-//	//¹éÒ»»¯
-//	float quadSum;//Æ½·½ºÍ
+//	//ï¿½ï¿½Ò»ï¿½ï¿½
+//	float quadSum;//Æ½ï¿½ï¿½ï¿½ï¿½
 //	quadSum = sqrt((*q0gyro) * (*q0gyro) + (*q1gyro) * (*q1gyro) + (*q2gyro) * (*q2gyro) + (*q3gyro) * (*q3gyro));
 //	*q0gyro /= quadSum;
 //	*q1gyro /= quadSum;
@@ -454,14 +454,14 @@ float invSqrt(float x) {
 //				 }
 //			}
 //			
-//			//¼ÆËãÌÝ¶È
+//			//ï¿½ï¿½ï¿½ï¿½ï¿½Ý¶ï¿½
 //			for (i = 0; i < 4; i++) {
 //						grad[i]=0;
 //							for (j = 0; j < 3; j++) {
 //											grad[i] += J_T[i][j] * e[j];
 //							}
 //			}
-//			//ÌÝ¶Èµ¥Î»»¯
+//			//ï¿½Ý¶Èµï¿½Î»ï¿½ï¿½
 
 //			quadSum = (float)sqrt(grad[0] * grad[0] + grad[1] * grad[1] + grad[2] * grad[2] + grad[3] * grad[3]);
 //			grad[0] /= quadSum;

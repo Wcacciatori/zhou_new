@@ -39,7 +39,7 @@ void DELAY_Init(uint8_t SYSCLK)
 }
 
 // If define OS_CRITICAL_METHOD then use ucosII
-// 裸机延时是通过设置systick寄存器实现的，这样会导致systick中断冲突。现有方案是通过计算systick差值实现的
+// 锟斤拷锟斤拷锟绞憋拷锟酵拷锟斤拷锟斤拷锟絪ystick锟侥达拷锟斤拷实锟街的ｏ拷锟斤拷锟斤拷锟结导锟斤拷systick锟叫断筹拷突锟斤拷锟斤拷锟叫凤拷锟斤拷锟斤拷通锟斤拷锟斤拷锟斤拷systick锟斤拷值实锟街碉拷
 #ifdef OS_CRITICAL_METHOD
 // Delay nus us
 void delay_us(uint32_t nus)
