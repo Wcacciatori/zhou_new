@@ -115,9 +115,7 @@ int main(void)
 		OSTaskCreateExt((void *)Task_PID, (void *)0, &PID[PID_Task_Stack_size-1], 7, 7, &PID[0], PID_Task_Stack_size, (void *)0, OS_TASK_OPT_SAVE_FP | OS_TASK_OPT_STK_CHK | OS_TASK_OPT_STK_CLR);
 		OSTaskCreateExt((void *)Task_BT, (void *)0, &BT[BT_Task_Stack_size-1], 8, 8, &BT[0], BT_Task_Stack_size, (void *)0, OS_TASK_OPT_SAVE_FP | OS_TASK_OPT_STK_CHK | OS_TASK_OPT_STK_CLR);
 		OSTaskCreateExt((void *)Task_PoseCalcu, (void *)0, &PoseCalcu[PoseCalcu_Task_Stack_size-1], 6, 6, &PoseCalcu[0], PoseCalcu_Task_Stack_size, (void *)0, OS_TASK_OPT_SAVE_FP | OS_TASK_OPT_STK_CHK | OS_TASK_OPT_STK_CLR);
-		OSTaskCreateExt((void *)Task_PWM_Signal_Check, (void *)0, &PWM_Check[PWM_Check_Task_Stack_size-1], 5, 5, &PWM_Check[0], PWM_Check_Task_Stack_size, (void *)0, OS_TASK_OPT_SAVE_FP | OS_TASK_OPT_STK_CHK | OS_TASK_OPT_STK_CLR);
 
-		OSTaskNameSet(5, (INT8U *)"PWM_Signal_Check", &errr);
 		OSTaskNameSet(7, (INT8U *)"PID", &errr);
 		OSTaskNameSet(8, (INT8U *)"BT", &errr);
 		OSTaskNameSet(6, (INT8U *)"PoseCalcu", &errr);
