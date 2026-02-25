@@ -15,7 +15,7 @@
 	有个问题：积分是否要清零？还是加个上限？
 */
 
-const float INT_MAX = 50.0f;      // 积分限幅
+const float INT_MAX = 100.0f;      // 积分限幅
 
 #define dT 0.002
 
@@ -27,6 +27,7 @@ float w_yaw_Exp,pitch_Exp,roll_Exp;
 extern uint16_t pwm_IN[4];// 1-roll 2-pitch 3-acc 4-yaw
 extern uint16_t Receicer_lock;
 extern uint8_t pwm_signal_valid[4];
+static int32_t last_time = 0;
 
 uint16_t pwm_OUT[4]={0};
 
@@ -256,45 +257,25 @@ void initializePIDControllers(){
 	RollController_in.lastErr=0;
 	RollController_in.U=0;
 }
-void PID_Contral_out(float exp_value, float test_value, float diff, PIDController_New *PIDController){
+
+void PID_Contral_(float exp_value, float test_value, PIDController_New *PIDController){
 	float err;
 
 	//计算误差
 	err = exp_value - test_value;
+
+    int32_t current_time = OSTimeGet();  // 获取当前系统时间
+    int32_t dt = current_time - last_time;  // 实际dt
+    last_time = current_time;
 	
 	//计算积分
-	PIDController->integral +=  PIDController->Ki * err * dT;
-	PIDController->integral = limit(PIDController->integral, INT_MAX, -INT_MAX);
-	// if (fabs(err) < ERROR_THRESHOLD) {
-	// 	PIDController->integral = 0.0f; // 清除积分项
-	// }
-	//计算微分
-	PIDController->differential = -diff;
-	
-	// 对微分项进行低通滤波
-	filtered_differential = alpha * PIDController->differential + (1 - alpha) * filtered_differential;
-
-	//计算结果
-	PIDController->U = PIDController->Kp * err + PIDController->integral + PIDController->Kd * filtered_differential;
-
-	//存储err
-	PIDController->lastErr = err;
-}
-
-void PID_Contral_in(float exp_value, float test_value, PIDController_New *PIDController){
-	float err;
-
-	//计算误差
-	err = exp_value - test_value;
-	
-	//计算积分
-	PIDController->integral += PIDController->Ki * err * dT;
+	PIDController->integral += PIDController->Ki * err * dt;
 	PIDController->integral = limit(PIDController->integral, INT_MAX, -INT_MAX);
 
 	//计算微分
-	PIDController->differential = err - PIDController->lastErr;
+	PIDController->differential = (err - PIDController->lastErr) / dt;
 	
-	// 对微分项进行低通滤波
+	// 对微分项进行低通滤波:?
 	filtered_differential = alpha * PIDController->differential + (1 - alpha) * filtered_differential;
 
 	//计算结果
@@ -344,6 +325,7 @@ out：motor[4]四个电机输出
 float PID_Contral(){
 	OS_CPU_SR  cpu_sr = 0u;
 	int acc;//油门
+	int cnt = 0;
 	
 	OS_ENTER_CRITICAL();
 	//期望值还没计算,需要通过receiver来计算,done
@@ -367,16 +349,19 @@ float PID_Contral(){
 #else
 	//roll角内外环:外环角度，内环角速度。调整策略是先调内环，在适度调整一下外环pi。
 	//达到起飞油门后再开始pid
+	//外环频率 = 内环频率 * 2
 	if(acc>1200){
-		PID_Contral_out(roll_Exp,roll, gyroData.x, &RollController_out);
-		PID_Contral_in(RollController_out.U,gyroData.x, &RollController_in);	
-		
-		//pitch角内外环
-		PID_Contral_out(pitch_Exp,pitch,gyroData.y,&PitchController_out);
-		PID_Contral_in(PitchController_out.U,gyroData.y, &PitchController_in);	
-		
-		//yaw角
-		PID_Contral_in(w_yaw_Exp,gyroData.z,&YawController);
+		if(++cnt == 2){
+			//外环控制器
+			PID_Contral_(roll_Exp,roll, &RollController_out);
+			PID_Contral_(pitch_Exp,pitch,&PitchController_out);
+			cnt = 0;
+		}
+
+		//内环控制器
+		PID_Contral_(RollController_out.U,gyroData.x, &RollController_in);	
+		PID_Contral_(PitchController_out.U,gyroData.y, &PitchController_in);	
+		PID_Contral_(w_yaw_Exp,gyroData.z,&YawController);
 	}
 	
 #endif

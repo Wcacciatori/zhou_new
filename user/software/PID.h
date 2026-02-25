@@ -27,8 +27,8 @@ typedef struct PID_New{
 	float Ki;
 	float Kd;
 	
-	float differential;//Î¢·Ö
-	float integral;//»ý·Ö
+	float differential;//Î¢ï¿½ï¿½
+	float integral;//ï¿½ï¿½ï¿½ï¿½
 	float lastErr;	
 	float exp_value;
 	
