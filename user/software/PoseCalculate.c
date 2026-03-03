@@ -11,8 +11,8 @@
 //#define deltT 0.05f  //ԽСԽ���Σ����ǽǶȱ仯�������ϣ�Խ��ӦԽ��
 #define PI 3.14159265358979323846
 
-#define sampleFreq	150.0f		// sample frequency in Hz
-#define betaDef		0.8f		// 2 * proportional gain
+#define sampleFreq	5000.0f		// sample frequency in Hz
+#define betaDef		8.0f		// 2 * proportional gain
 
 //---------------------------------------------------------------------------------------------------
 // Variable definitions
@@ -25,7 +25,7 @@ volatile float yaw,pitch,roll;
 float rollOffset = -0.013094f, pitchOffset = -7.447712f;
 
 gyro gyroData;//test
-volatile acc accData;//test
+acc accData;//test
 mag magData;//test
 
 float invSqrt(float x);
