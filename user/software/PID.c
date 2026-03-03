@@ -221,7 +221,7 @@ void initializePIDControllers(){
 	YawController.lastErr=0;
 	YawController.U=0;
 	
-	PitchController_out.Kp=0.5f;
+	PitchController_out.Kp=5.0f;
 	PitchController_out.Ki=0.0f;
 	PitchController_out.Kd=0.0f;
 	PitchController_out.integral=0;
@@ -239,9 +239,9 @@ void initializePIDControllers(){
 	RollController_out.lastErr=0;
 	RollController_out.U=0;
 	
-	PitchController_in.Kp=3.0f;
+	PitchController_in.Kp=0.6f;
 	PitchController_in.Ki=0.0f;
-	PitchController_in.Kd=0.0f;
+	PitchController_in.Kd=0.5f;
 	PitchController_in.integral=0;
 	PitchController_in.differential=0;
 	PitchController_in.exp_value=0;
@@ -250,7 +250,7 @@ void initializePIDControllers(){
 
 	RollController_in.Kp=0.6f;
 	RollController_in.Ki=0.0f;
-	RollController_in.Kd=0.05f;
+	RollController_in.Kd=0.5f;
 	RollController_in.integral=0;
 	RollController_in.differential=0;
 	RollController_in.exp_value=0;
@@ -347,7 +347,7 @@ float PID_Contral(){
 	//达到起飞油门后再开始pid
 	//外环频率 = 内环频率 * 2
 	if(acc>1200){
-		if(++cnt == 2){
+		if(++cnt == 4){
 			//外环控制器
 			PID_Contral_(roll_Exp,roll, &RollController_out);
 			PID_Contral_(pitch_Exp,pitch,&PitchController_out);
@@ -365,14 +365,14 @@ float PID_Contral(){
 	//OS_ENTER_CRITICAL();
 	if(pwm_IN[2]>1030){//大于1030说明遥控器打开
 		if(acc>1200){
-// - PitchController_in.U
-// - PitchController_in.U
-// + PitchController_in.U
-// + PitchController_in.U
-			pwm_OUT[0] = limit(acc +  RollController_in.U  + YawController.U, 2000, 1000);
-			pwm_OUT[1] = limit(acc -  RollController_in.U  - YawController.U, 2000, 1000);
-			pwm_OUT[2] = limit(acc +  RollController_in.U  - YawController.U, 2000, 1000);
-			pwm_OUT[3] = limit(acc -  RollController_in.U  + YawController.U, 2000, 1000);
+// 
+// 
+// 
+// 
+			pwm_OUT[0] = limit(acc +  RollController_in.U - PitchController_in.U + YawController.U, 2000, 1000);
+			pwm_OUT[1] = limit(acc -  RollController_in.U - PitchController_in.U - YawController.U, 2000, 1000);
+			pwm_OUT[2] = limit(acc +  RollController_in.U + PitchController_in.U - YawController.U, 2000, 1000);
+			pwm_OUT[3] = limit(acc -  RollController_in.U + PitchController_in.U + YawController.U, 2000, 1000);
 		}else{ //保证飞机正常起飞
 			pwm_OUT[0] = acc; 
 			pwm_OUT[1] = acc; 
