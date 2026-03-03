@@ -8,7 +8,7 @@ OS_STK USART_RECEIVE[100];//ʧ����������ջ
 #define BT_Task_Stack_size 2048
 #define PoseCalcu_Task_Stack_size 512
 #define PWM_Check_Task_Stack_size 512
-
+#define GYRO_RANGE 500
 
 OS_STK	PID[PID_Task_Stack_size];
 OS_STK	BT[BT_Task_Stack_size];

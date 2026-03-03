@@ -49,6 +49,7 @@
 #include "ov7670.h"
 #include "camera.h"
 #include "wifi.h"
+#include "task.h"
 
 
 //typedef struct{

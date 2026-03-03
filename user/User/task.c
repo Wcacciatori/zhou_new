@@ -15,7 +15,7 @@ extern float q0Acc,q1Acc,q2Acc,q3Acc;//��ʼֵ����Ϊ1,0,0,0
 extern float q0gyro,q1gyro,q2gyro,q3gyro;//��ʼֵ����Ϊ1,0,0,0
 extern float yaw,pitch,roll;
 extern gyro gyroData;
-extern volatile acc accData;
+extern acc accData;
 extern mag magData;
 extern uint32_t Duty[4];
 extern uint16_t pwm_OUT[4];
@@ -83,48 +83,39 @@ void Task_PoseCalcu(){
 	{
 		MPU6050_GetData(&AX, &AY, &AZ, &GX, &GY, &GZ);//��ȡmpu6000ԭʼ����
 		HMC_GetData(&MX, &MZ, &MY);
-			//�ԼӴ���
+			
 		OS_ENTER_CRITICAL();
-			tmp = AX/16384.0;
-			//Serial_Printf("ax:%f\r\n", tmp);
 			Axf=(AX/16384.0-acc_cali.Bx)*acc_cali.Kx;
 			Ayf=(AY/16384.0-acc_cali.By)*acc_cali.Ky;
 			Azf=(AZ/16384.0-acc_cali.Bz)*acc_cali.Kz;
+
+			accData.x = Axf;
+			accData.y = Ayf;
+			accData.z = Azf;
+			gyroData.x = (((float)GX)/65536)*GYRO_RANGE;
+			gyroData.y = (((float)GY)/65536)*GYRO_RANGE;
+			gyroData.z = (((float)GZ)/65536)*GYRO_RANGE;
 		
-			AX = (int16_t)(Axf*100);
-			AY = (int16_t)(Ayf*100);
-			AZ = (int16_t)(Azf*100);
-			GX = (int16_t)(GX/16.384);
-			GY = (int16_t)(GY/16.384);
-			GZ = (int16_t)(GZ/16.384);
-//		accData.x = AX/16384.0f;
-//		accData.y = AY/16384.0f;
-//		accData.z = AZ/16384.0f;
-		
-			accData.x = Axf/100;
-			accData.y = Ayf/100;
-			accData.z = Azf/100;
-			gyroData.x = (GX/16.384);
-			gyroData.y = (GY/16.384);
-			gyroData.z = (GZ/16.384);//+0.0555��������һ��ƫ��
-			
-			//��ȡ����������			
-			MX = (int16_t)(MX/1090.0*100);
-			MY = (int16_t)(MY/1090.0*100);
-			MZ = (int16_t)(MZ/1090.0*100);
-			
+			AX = (int16_t)(accData.x*100);
+			AY = (int16_t)(accData.y*100);
+			AZ = (int16_t)(accData.z*100);
+			GX = (int16_t)(gyroData.x);
+			GY = (int16_t)(gyroData.y);
+			GZ = (int16_t)(gyroData.z);
+					
 			magData.x = (MX/1090.0);
 			magData.y = (MY/1090.0);
 			magData.z = (MZ/1090.0);
 			
+			MX = (int16_t)(magData.x*100);
+			MY = (int16_t)(magData.y*100);
+			MZ = (int16_t)(magData.z*100);
+
 			MadgwickAHRSupdate(gyroData.x, gyroData.y, gyroData.z, accData.x, accData.y, accData.z, magData.x, magData.y, magData.z);
 			AttitudeSolver_GetEulerAngles(&roll, &pitch, &yaw);
 			
-			//madgwick(&q0, &q1, &q2, &q3);
-			//updateAngleTmp(&q0, &q1, &q2, &q3);
-			
 			OS_EXIT_CRITICAL();
-			OSTimeDly(5);//500HZ 
+			OSTimeDly(1);//1000HZ 
 	}
 
 }
@@ -144,7 +135,7 @@ void Task_PID()
 		PWM_SetDuty3(pwm_OUT[2]);
 		PWM_SetDuty4(pwm_OUT[3]);	
 		OS_EXIT_CRITICAL();			
-	OSTimeDly(1);//1000Hz
+	OSTimeDly(2);//500Hz
 	}
 }
 void Task_PWM_Signal_Check() {
@@ -178,7 +169,7 @@ void Task_BT(){
 			ANODT_Send04(q0,q1,q2,q3,1);
 			ANODT_Send20(pwm_IN[0], pwm_IN[1], pwm_IN[2], pwm_IN[3], pwm_OUT[0], pwm_OUT[1], pwm_OUT[2], pwm_OUT[3]);
 	OS_EXIT_CRITICAL();
-	OSTimeDly(100);//20hz
+	OSTimeDly(100);//10hz
 }
 };
 
