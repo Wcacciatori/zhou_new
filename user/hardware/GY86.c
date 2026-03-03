@@ -52,12 +52,12 @@ void MPU6050_Init(void){
 	//todo：加速度计矫正还没改
 	MPU_WriteReg(MPU6050_PWR_MGMT_1, 0x01);
 	MPU_WriteReg(MPU6050_PWR_MGMT_2, 0x00);
-	MPU_WriteReg(MPU6050_SMPLRT_DIV, 0x07);//采样率除的分频系数
+	MPU_WriteReg(MPU6050_SMPLRT_DIV, 0x07);//陀螺仪采样率为1K/(1+0x07)=125Hz
 	MPU_WriteReg(MPU6050_CONFIG, 0x06);//低通滤波器 保留明显好转
-	MPU_WriteReg(MPU6050_GYRO_CONFIG, 0x18);
-	MPU_WriteReg(MPU6050_ACCEL_CONFIG, 0x04);// 6=三周均自检	，高通滤波4=0.63Hz 
-	MPU_WriteReg(MPU6050_INT_PIN_CFG , 0x02);
-	MPU_WriteReg(MPU6050_USER_CTRL , 0x00);
+	MPU_WriteReg(MPU6050_GYRO_CONFIG, 0x00);//陀螺仪满量程范围为±250dps
+	MPU_WriteReg(MPU6050_ACCEL_CONFIG, 0x01);// 加速度计满量程 = 2g
+	MPU_WriteReg(MPU6050_INT_PIN_CFG , 0x02); // 打开旁路模式	
+	MPU_WriteReg(MPU6050_USER_CTRL , 0x00); // 关闭iic主模式
 	
 }
 
