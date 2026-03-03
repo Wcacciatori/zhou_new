@@ -15,7 +15,7 @@
 	有个问题：积分是否要清零？还是加个上限？
 */
 
-const float INT_MAX = 100.0f;      // 积分限幅
+const float INT_MAX = 80.0f;      // 积分限幅
 
 #define dT 0.002
 
@@ -34,7 +34,7 @@ uint16_t pwm_OUT[4]={0};
 float limit(float data, float max, float min);
 
 static float filtered_differential = 0.0f; // 上一次滤波后的微分值
-const float alpha = 0.5f;                  // 滤波系数，可根据实际情况调整，越大则越相信当前值
+const float alpha = 0.8f;                  // 滤波系数，可根据实际情况调整，越大则越相信当前值
 
 //ExpAngle exp_angle;
 //uint16_t Speed;//限幅后的油门
@@ -230,8 +230,8 @@ void initializePIDControllers(){
 	PitchController_out.lastErr=0;
 	PitchController_out.U=0;
 
-	RollController_out.Kp=0.5f;
-	RollController_out.Ki=0.1f;
+	RollController_out.Kp=5.0f;
+	RollController_out.Ki=0.0f;
 	RollController_out.Kd=0.0f;
 	RollController_out.integral=0;
 	RollController_out.differential=0;
@@ -248,9 +248,9 @@ void initializePIDControllers(){
 	PitchController_in.lastErr=0;
 	PitchController_in.U=0;
 
-	RollController_in.Kp=4.7f;
-	RollController_in.Ki=0.8f;
-	RollController_in.Kd=15.0f;
+	RollController_in.Kp=0.6f;
+	RollController_in.Ki=0.0f;
+	RollController_in.Kd=0.05f;
 	RollController_in.integral=0;
 	RollController_in.differential=0;
 	RollController_in.exp_value=0;
@@ -264,16 +264,12 @@ void PID_Contral_(float exp_value, float test_value, PIDController_New *PIDContr
 	//计算误差
 	err = exp_value - test_value;
 
-    int32_t current_time = OSTimeGet();  // 获取当前系统时间
-    int32_t dt = current_time - last_time;  // 实际dt
-    last_time = current_time;
-	
 	//计算积分
-	PIDController->integral += PIDController->Ki * err * dt;
+	PIDController->integral += PIDController->Ki * err * dT;
 	PIDController->integral = limit(PIDController->integral, INT_MAX, -INT_MAX);
 
 	//计算微分
-	PIDController->differential = (err - PIDController->lastErr) / dt;
+	PIDController->differential = (err - PIDController->lastErr);
 	
 	// 对微分项进行低通滤波:?
 	filtered_differential = alpha * PIDController->differential + (1 - alpha) * filtered_differential;
@@ -325,7 +321,7 @@ out：motor[4]四个电机输出
 float PID_Contral(){
 	OS_CPU_SR  cpu_sr = 0u;
 	int acc;//油门
-	int cnt = 0;
+	static int cnt = 0;
 	
 	OS_ENTER_CRITICAL();
 	//期望值还没计算,需要通过receiver来计算,done
@@ -367,23 +363,23 @@ float PID_Contral(){
 #endif
 	
 	//OS_ENTER_CRITICAL();
-	if(pwm_IN[2]>1030)//大于1030说明遥控器打开
+	if(pwm_IN[2]>1030){//大于1030说明遥控器打开
 		if(acc>1200){
-// +  RollController_in.U
-// -  RollController_in.U
-// +  RollController_in.U
-// -  RollController_in.U
-			pwm_OUT[0] = limit(acc  - PitchController_in.U + YawController.U, 2000, 1000);
-			pwm_OUT[1] = limit(acc  - PitchController_in.U - YawController.U, 2000, 1000);
-			pwm_OUT[2] = limit(acc  + PitchController_in.U - YawController.U, 2000, 1000);
-			pwm_OUT[3] = limit(acc  + PitchController_in.U + YawController.U, 2000, 1000);
+// - PitchController_in.U
+// - PitchController_in.U
+// + PitchController_in.U
+// + PitchController_in.U
+			pwm_OUT[0] = limit(acc +  RollController_in.U  + YawController.U, 2000, 1000);
+			pwm_OUT[1] = limit(acc -  RollController_in.U  - YawController.U, 2000, 1000);
+			pwm_OUT[2] = limit(acc +  RollController_in.U  - YawController.U, 2000, 1000);
+			pwm_OUT[3] = limit(acc -  RollController_in.U  + YawController.U, 2000, 1000);
 		}else{ //保证飞机正常起飞
 			pwm_OUT[0] = acc; 
 			pwm_OUT[1] = acc; 
 			pwm_OUT[2] = acc; 
 			pwm_OUT[3] = acc; 
 		}
-	else {//小于1030遥控器关闭或油门太小 各个输出归零,同时重置控制器(主要是积分项)
+	}else {//小于1030遥控器关闭或油门太小 各个输出归零,同时重置控制器(主要是积分项)
 		pwm_OUT[0] =1000;
 		pwm_OUT[1] =1000;
 		pwm_OUT[2] =1000;
